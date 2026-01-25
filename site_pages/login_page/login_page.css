@@ -1,0 +1,108 @@
+/*Importa gli stili comuni di header e footer*/
+@import "controls_style.css";
+
+*{
+    /*Imposta come metodo di calcolo di altezza e larghezza border box per tutti gli
+    elementi*/
+    box-sizing: border-box;
+
+    /*border: 1px solid white;*/
+}
+
+body{
+    /*Imposta la pagina come non scrollabile, impostando come dimensioni le dimensioni
+    della viewport e eliminando i margini di default*/
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+
+    /*Imposta il flex layout e vede la pagina come una colonna con tre elementi:
+    header, main-container e footer*/
+    display: flex;
+    flex-direction: column;
+}
+
+p{
+    margin: 0;
+}
+
+#main-container{
+    /*Indica al main container di prendersi tutto lo spazio rimasto*/
+    flex-grow: 1;
+
+    /*Imposta il pattern di background per lo sfondo, un colore simile per quando
+    l'immagine non è stata ancora completamente caricata*/
+    background-image: url("resources/pattern.jpeg");
+    background-repeat: repeat; /* Si ripete sia in orizzontale che in verticale */
+    background-attachment: scroll; /* Di solito i pattern scorrono con la pagina */
+    background-color: #111111; /* Fondamentale: un colore scuro di backup */
+
+    /*Imposta il contenitore di tipo flex e il suo contenuto come una riga di elementi
+    partendo da destra*/
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+/*---------------------------LOGIN (RIGHT)-----------------------------*/
+
+#login-container{
+    /*Imposta la spaziatura interna*/
+    padding: 20px;
+
+    /*Imposta lo sfondo*/
+    background-color: #111111;
+
+    /*Allinea verticalmente gli elementi*/
+    display: flex;
+    justify-content: center;
+
+    /*Imposta la larghezza minima*/
+    min-width: 30%;
+}
+
+.hidden{
+    display: none;
+}
+
+/*---------------------------TITLE (CENTER)----------------------------*/
+
+#title-container{
+
+    /*Indica al title container di prendersi tutto lo spazio rimasto*/
+    flex-grow: 1;
+
+    /*Imposta il layout flex sul form con posizionamento dei figli in colonna*/
+    display: flex;
+    flex-direction: column;
+
+    /*Imposta l'allineamento dei figli*/
+    align-items: start;    /* orizzontalmente */
+    justify-content: space-around; /* verticalmente */
+
+    /*Imposta il padding*/
+    padding: 50px;
+}
+
+#name-container{
+    /*Imposta la spaziatura interna*/
+    padding: 20px;
+}
+
+#motto-container{
+    /*Indica al motto container di prendersi tutto lo spazio rimasto*/
+    flex-grow: 1;
+
+    /*Imposta il padding del motto*/
+    padding: 20px;
+}
+
+#name{
+    font-size: 5rem;
+    color: aqua;
+}
+
+#motto{
+    font-size: 3rem;
+    color: aquamarine;
+}

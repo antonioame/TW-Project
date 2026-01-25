@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="login_page.css">
+        <script src="login_page.js" defer></script>
+    </head>
+    <body>
+        <div id="main-container">
+            <div id="login-container">
+                <form class="auth-form" id="login-form" action="..." method="post">
+                    <h2 class="form-title">Log in</h2> 
+                    <input type="text" name="username" placeholder="username" class="control characters-input validable">
+                    <input type="password" name="password" placeholder="password" class="control characters-input validable">
+
+                    <p class="error hidden">
+                        Compila tutti i campi
+                        <br>Password:
+                        <br>- almeno un numero
+                        <br>- almeno una lettera
+                        <br>- almeno un carattere speciale
+                        <br>- minimo 8 caratteri
+                    </p>
+
+                    <hr class="divider">
+                    <input type="submit" name="login-button" value="Accedi" class="control button" id="login-button">
+                    <p class="note">Nuovo? <a href="#" class="mode-switcher">Registrati</a></p>
+                </form>
+
+                <form class="auth-form hidden" id="signup-form" action="..." method="post">
+                    <h2 class="form-title">Sign up</h2>
+                    <hr class="divider">
+
+                    <!-- Pagina 1 -->
+                    <fieldset class="auth-form-fieldset" id="personal-details">
+                        <input type="text" name="name" placeholder="name" class="control characters-input validable">
+                        <input type="text" name="surname" placeholder="surname" class="control characters-input validable">
+                        <input type="text" name="birthdate" placeholder="birthdate" class="control date-input validable" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                        <input type="button" class="page-switcher control button" value="Next">
+                    </fieldset>
+                    
+                    <!-- Pagina 2 -->
+                    <fieldset class="auth-form-fieldset hidden" id="account">
+                        <input type="text" name="username" placeholder="username" class="control characters-input validable">
+                        <input type="email" name="email" placeholder="e-mail" class="control characters-input validable">
+                        <input type="password" name="password" placeholder="password" class="control characters-input validable">
+                        <input type="password" name="confirm-password" placeholder="confirm password" class="control characters-input validable">
+                        <input type="button" class="page-switcher control button" value="Back">
+                    </fieldset>
+
+                    <p class="error hidden">
+                        Compila tutti i campi
+                        <br>Password:
+                        <br>- almeno un numero
+                        <br>- almeno una lettera
+                        <br>- almeno un carattere speciale
+                        <br>- minimo 8 caratteri
+                    </p>
+                    <hr class="divider">
+                    <input type="submit" name="login-button" value="Registrati" class="control button" id="signup-button">
+                    <p class="note">Hai già un account? <a href="#" class="mode-switcher">Accedi</a></p>
+                </form>
+            </div>
+            <div id="title-container">
+                <h1 id="name">ByteTheGames</h1>
+                <h2 id="motto">By Gamers, For Gamers</h2>
+            </div>
+        </div>
+    </body>
+</html>
