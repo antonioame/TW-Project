@@ -1,0 +1,61 @@
+.section-showcase {
+    border: 5px solid blue;
+    display: grid;  /*Posso mostrare i blocchi in una griglia*/
+    grid-template-columns: 1fr 2fr; /*unità specifiche per la griglia, fr=fraction*/
+}
+
+.subsection-game-brief {
+    border: 5px solid aqua;
+}
+
+.game-tag {
+    display: inline-block;
+    border: 2px solid black;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.subsection-game-medias {
+    border: 5px solid lightcoral;
+    display: grid;  /*Posso mostrare i blocchi in una griglia*/
+    grid-template-rows: 3fr 1fr; /*unità specifiche per la griglia, fr=fraction*/
+}
+
+.slideshow-container {
+    border: 5px solid lightseagreen;
+}
+
+.slideshow-progress {
+    border: 5px solid lightskyblue;
+}
+
+.section-review {
+    border: 5px solid greenyellow;
+    text-align: center;
+}
+
+.section-review > h2 {
+    border: 5px solid lightgreen;
+    margin: 0;
+}
+
+.stars {
+    border: 5px solid green;
+    font-size: xx-large;
+}
+
+.section-info {
+    border: 5px solid blueviolet;
+    display: grid;  /*Posso mostrare i blocchi in una griglia*/
+    grid-template-columns: 2fr 1fr; /*unità specifiche per la griglia, fr=fraction*/
+}
+
+.subsection-game-long {
+    border: 5px solid violet;
+}
+
+.subsection-game-buying {
+    border: 5px solid purple;
+}
+
