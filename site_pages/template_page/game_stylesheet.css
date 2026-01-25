@@ -1,33 +1,168 @@
+@import url(../main_page/general_style.css);
+
+:root {
+    --cards-gap: 5px; /* gap per le carte */
+}
+
+body {
+    padding-left: 10%;
+    padding-right: 10%;
+}
+
+h2, h3{
+    border: 3px solid lime;
+    padding-left: 10px;
+}
+
+p {
+    border: 3px solid deeppink;
+    font-size: small;
+    line-height: 20px;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
 .section-showcase {
     border: 5px solid blue;
-    display: grid;  /*Posso mostrare i blocchi in una griglia*/
-    grid-template-columns: 1fr 2fr; /*unità specifiche per la griglia, fr=fraction*/
+
+    /*Analogo di display:grid con dichiarazione di colonne*/
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
 }
 
 .subsection-game-brief {
     border: 5px solid aqua;
+
+    /*Serve per determinare la grandezza della colonna nella 
+    griglia definita dal padre attraverso display:flex*/
+    flex: 2;
+}
+
+.game-tags {
+    border: 2px solid slateblue;
+}
+
+.game-tags p {
+    margin-top: auto;
+    margin-bottom: auto;
 }
 
 .game-tag {
-    display: inline-block;
     border: 2px solid black;
-    padding: 10px;
-    border-radius: 8px;
+    display: inline-block;
+    padding: 3px;
+    border-radius: 5px;
+    font-size: x-small;
     text-align: center;
 }
 
 .subsection-game-medias {
     border: 5px solid lightcoral;
-    display: grid;  /*Posso mostrare i blocchi in una griglia*/
-    grid-template-rows: 3fr 1fr; /*unità specifiche per la griglia, fr=fraction*/
+
+    /* serve per determinare la grandezza della colonna nella 
+    griglia definita dal padre attraverso display:flex*/
+    flex: 3;
+
+    /* analogo di display:grid con dichiarazione di righe*/
+    display: flex;
+    flex-direction: column;
+}
+
+.slideshow-focus {
+    border: 5px solid red;
+    
+    /* permette di centrare il contenuto del div*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slideshow-focus img {
+    /* dimensioni in percentuale rispetto a quelle di .slideshow-focus*/
+    width: 100%;
+    height: 100%;
 }
 
 .slideshow-container {
-    border: 5px solid lightseagreen;
+    border: 5px solid green;
+
+    /* permette di centrare il contenuto del div*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* serve a nascondere gli elementi che escono fuori dal container*/
+    overflow: hidden;
+
+    /* serve affinché possa posizionare in modo assoluto i bottoni
+    prev e next dello slideshow al di sopra dello slideshow-track ma
+    rimanendo all'interno dello slideshow-container*/
+    position: relative;
 }
 
-.slideshow-progress {
-    border: 5px solid lightskyblue;
+.slideshow-track {
+    /*border: 5px solid orange;*/
+    display: flex;  /* proprietà necessaria al fine di mostrare le carte in orizzontale */
+    gap: var(--cards-gap);   /* spazio tra gli elementi del track, ovvero le carte */
+
+    transition: var(--transition);
+
+}
+
+/* carta base */
+.slideshow-card {
+    opacity: 0.6;
+ 
+    /* imposta il numero di carte che deve essere visto a schermo alla volta 
+    essendo che ci possono essere solo 5 carte sullo schermo, dovranno essere
+    visibili 4 gap, per cui moltiplichiamo i gap alla loro lunghezza (astratta
+    in una variabile globale css) e la sottraiamo alla grandezza totale dello
+    slideshow-track (100%)*/
+    flex: 0 0 calc((100% - var(--cards-gap)*4)/ 5);  
+}
+
+.card-content {
+    /*border: 5px solid lightcoral;
+    
+    /* permette di centrare il contenuto del div*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-content img {
+    /* dimensioni in percentuale rispetto a quelle di .card-container*/
+    width: 100%;
+    height: 100%;
+}
+
+/* classe generale per i bottoni dello slideshow, viene poi specializzata
+da .prev e .next */
+.slideshow-btn {
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 24px;
+    padding: 10px;
+
+    /* estrae gli elementi appartenenti a questa classe e li pone più
+    vicini al lettore */
+    z-index: 2;
+
+    /* necessario al fine di posizionare i bottoni al di sopra dello
+    slideshow-track */
+    position: absolute;
+}
+
+.slideshow-btn.prev {
+    left: 5px;
+}
+
+.slideshow-btn.next {
+    right: 5px; 
 }
 
 .section-review {
@@ -35,7 +170,7 @@
     text-align: center;
 }
 
-.section-review > h2 {
+.section-review h2 {
     border: 5px solid lightgreen;
     margin: 0;
 }
@@ -59,3 +194,25 @@
     border: 5px solid purple;
 }
 
+.platform {
+    border: 2px solid black;
+    display: inline-block;
+    padding: 3px;
+    border-radius: 5px;
+    font-size: x-small;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+/* Quando la dimensione dello schermo è uguale o più piccola in larghezza di
+768, applica anche i seguenti stili che sovrascrivono alcune proprietà precedenti*/
+@media (max-width: 1024px) {
+    body {
+        padding-left: 2%;
+        padding-right: 2%;
+    }
+
+    p {
+        margin-bottom: 5px;
+    }
+}

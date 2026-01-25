@@ -1,28 +1,4 @@
-/* Reset e Variabili */
-* {
-    margin: 0; /* reset margini */
-    padding: 0; /* reset padding */
-    box-sizing: border-box; /* box-sizing consistente */
-}
-
-:root { /* VARIABILI CSS GLOBALI */
-    --primary-color: #6366f1; /* = Colore primario */
-    --primary-dark: #4f46e5; /* = Variante scura del colore primario (per effetti di hover sui bottoni) */
-    --secondary-color: #ec4899; /* = Colore secondario */
-    --text-light: #ffffff; /* = Testo chiaro */
-    --text-dark: #1f2937; /* = Testo scuro */
-    --bg-dark: #111827; /* = Sfondo scuro */
-    --bg-light: #f9fafb; /* = Sfondo chiaro */
-    --overlay-dark: rgba(0, 0, 0, 0.6); /* = Overlay scuro */
-    --transition: all 0.3s ease; /* = Transizione comune */
-}
-
-body {
-    font-family: 'Helvetica', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    color: var(--text-dark); /* colore di default per il testo */
-    line-height: 1.6; /* interlinea leggibile */
-    overflow-x: hidden; /* evita scroll orizzontale */
-}
+@import url(./general_style.css);
 
 /* STILE HEADER */
 .header {
