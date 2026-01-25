@@ -1,0 +1,631 @@
+/* Reset e Variabili */
+* {
+    margin: 0; /* reset margini */
+    padding: 0; /* reset padding */
+    box-sizing: border-box; /* box-sizing consistente */
+}
+
+:root { /* VARIABILI CSS GLOBALI */
+    --primary-color: #6366f1; /* = Colore primario */
+    --primary-dark: #4f46e5; /* = Variante scura del colore primario (per effetti di hover sui bottoni) */
+    --secondary-color: #ec4899; /* = Colore secondario */
+    --text-light: #ffffff; /* = Testo chiaro */
+    --text-dark: #1f2937; /* = Testo scuro */
+    --bg-dark: #111827; /* = Sfondo scuro */
+    --bg-light: #f9fafb; /* = Sfondo chiaro */
+    --overlay-dark: rgba(0, 0, 0, 0.6); /* = Overlay scuro */
+    --transition: all 0.3s ease; /* = Transizione comune */
+}
+
+body {
+    font-family: 'Helvetica', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    color: var(--text-dark); /* colore di default per il testo */
+    line-height: 1.6; /* interlinea leggibile */
+    overflow-x: hidden; /* evita scroll orizzontale */
+}
+
+/* STILE HEADER */
+.header {
+    position: fixed; /* mantiene l'header fisso durante lo scroll */
+    top: 0; /* posiziona in alto */
+    left: 0; /* allinea a sinistra */
+    right: 0; /* estende a destra */
+    background: rgba(17, 24, 39, 0.95); /* sfondo semi-trasparente */
+    backdrop-filter: blur(10px); /* sfoca contenuto sottostante */
+    z-index: 1000; /* sopra gli altri elementi */
+    padding: 1rem 0; /* spaziatura verticale */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* ombra leggera */
+}
+
+.header-container {
+    max-width: 1400px; /* larghezza massima contenitore */
+    margin: 0 auto; /* centra orizzontalmente */
+    padding: 0 2rem; /* padding laterale */
+    display: flex; /* layout flessibile */
+    justify-content: space-between; /* distribuisce spazio */
+    align-items: center; /* allinea verticalmente */
+}
+
+.logo-section {
+    display: flex; /* logo e testo affiancati */
+    align-items: center; /* centrazione verticale */
+    gap: 1rem; /* spazio tra elementi */
+}
+
+.logo {
+    font-size: 2rem; /* dimensione font del logo testuale */
+}
+
+/* Sizing per immagine del logo */
+.logo-img {
+    width: 48px; /* larghezza immagine */
+    height: 48px; /* altezza immagine */
+    object-fit: contain; /* mantiene proporzioni */
+    display: inline-block; /* comportamento inline */
+}
+
+.site-name {
+    font-size: 1.5rem; /* dimensione testo sito */
+    font-weight: 700; /* grassetto */
+    color: var(--text-light); /* colore testo */
+}
+
+.nav-buttons {
+    display: flex; /* bottoni in fila */
+    gap: 1rem; /* spazio tra bottoni */
+}
+
+.btn-registrati,
+.btn-login {
+    padding: 0.75rem 1.5rem; /* spaziatura interna */
+    font-size: 1rem; /* dimensione testo */
+    font-weight: 600; /* peso testo */
+    border: none; /* nessun bordo */
+    border-radius: 8px; /* angoli arrotondati */
+    cursor: pointer; /* cursore con aspetto "su cliccabile" */
+    transition: var(--transition); /* animazione transizioni */
+}
+
+.btn-registrati {
+    background: transparent; /* sfondo trasparente */
+    color: var(--text-light); /* testo chiaro */
+    border: 2px solid transparent; /* bordo invisibile di default */
+}
+
+.btn-registrati:hover {
+    border-color: var(--primary-color); /* bordo visibile on hover */
+    color: var(--primary-color); /* cambia colore testo */
+}
+
+.btn-login {
+    background: var(--primary-color); /* sfondo primario */
+    color: var(--text-light); /* testo chiaro */
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); /* ombra evidente */
+}
+
+.btn-login:hover {
+    background: var(--primary-dark); /* sfondo scuro on hover */
+    transform: translateY(-2px); /* leggero sollevamento */
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4); /* ombra maggiore */
+}
+
+/* SEZIONE PRINCIPALE CON VIDEO IN BACKGROUND */
+.hero {
+    position: relative; /* contesto posizionamento figli */
+    height: 100vh; /* altezza viewport */
+    display: flex; /* centra contenuti */
+    align-items: center; /* centro verticale */
+    justify-content: center; /* centro orizzontale */
+    overflow: hidden; /* nasconde eccedenze */
+}
+
+.video-background {
+    position: absolute; /* posizionato sotto il contenuto */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* sotto il contenuto */
+}
+
+.video-background video {
+    width: 100%; /* riempie larghezza */
+    height: 100%; /* riempie altezza */
+    object-fit: cover; /* ritaglia proporzionalmente per riempire */
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* scurisce il video */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1; /* sopra il video (il cui z-indez è 0) */
+    text-align: center;
+    color: var(--text-light); /* testo chiaro */
+    width: 60%;
+    padding: 2rem; /* padding interno */
+}
+
+.motto {
+    margin-bottom: 3rem; /* spazio sotto il motto */
+}
+
+.by-gamers,
+.for-gamers {
+    font-size: 3rem; /* dimensione grande */
+    font-weight: 800; /* grassetto */
+    line-height: 1.2; /* altezza riga */
+    text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.5); /* effetto profondità */
+    animation: fadeInUp 1s ease; /* animazione di ingresso */
+}
+
+.by-gamers {
+    color: var(--text-light); /* colore testo chiaro */
+}
+
+.for-gamers {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); /* gradiente per testo */
+    -webkit-background-clip: text; /* clippa sfondo al testo (webkit) */
+    -webkit-text-fill-color: transparent; /* testo trasparente per mostrare gradiente */
+    background-clip: text;
+}
+
+.search-container {
+    position: relative;
+    width: 70%;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease 0.3s both; /* animazione ritardata */
+}
+
+.search-bar {
+    width: 100%;
+    padding: 1.25rem 4rem 1.25rem 1.5rem; /* padding con spazio per bottone */
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    outline: none;
+    transition: var(--transition);
+}
+
+.search-bar:focus {
+    box-shadow: 0 10px 50px rgba(99, 102, 241, 0.4); /* evidenzia al focus */
+    background: rgba(255, 255, 255, 1); /* sfondo pieno */
+}
+
+.search-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--primary-color);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.search-btn svg {
+    width: 20px;
+    height: 20px;
+    color: white;
+}
+
+.search-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* SEZIONE DEI GIOCHI IN EVIDENZA */
+.featured-games {
+    padding: 6rem 2rem;
+    background: var(--bg-light);
+    min-height: 750px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 3rem;
+    color: var(--text-dark);
+}
+
+.carousel-container {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.carousel {
+    flex: 1;
+    overflow: hidden;
+    padding: 2rem 0;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 2rem;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.game-card {
+    position: relative;
+    min-width: 300px;
+    height: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    /* Sfondo di fallback unico per tutte le card dei giochi */
+    background-image: url('https://wallpapercave.com/wp/wp15086386.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.game-card.active {
+    min-width: 500px;
+    height: 450px;
+    box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+}
+
+.game-image,
+.game-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.game-video {
+    opacity: 0; /* video nascosto di default */
+}
+
+.game-card:hover .game-video {
+    opacity: 1; /* mostra il video al hover del mouse */
+}
+
+.game-card:hover .game-image {
+    opacity: 0; /* nasconde immagine al hover del mouse */
+}
+
+.game-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+}
+
+.game-title {
+    color: var(--text-light);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-btn {
+    background: var(--primary-color);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.carousel-btn svg {
+    width: 24px;
+    height: 24px;
+    color: white;
+}
+
+.carousel-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.1);
+}
+
+/* BARRA PROGRESSO DEL CAROSELLO */
+.progress-container {
+    max-width: 400px;
+    margin: 3rem auto 0;
+    text-align: center;
+}
+
+.progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #d1d5db;
+    transition: var(--transition);
+}
+
+.dot.active {
+    background: var(--primary-color);
+    transform: scale(1.3);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: #e5e7eb;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 2px;
+    animation: progressAnimation 5s linear infinite;
+}
+
+@keyframes progressAnimation {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+/* SEZIONE CATEGORIE */
+.browse-categories {
+    padding: 6rem 2rem;
+    background: var(--bg-dark);
+}
+
+.browse-categories .section-title {
+    color: var(--text-light);
+}
+
+.categories-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.category-card {
+    position: relative;
+    height: 200px;
+    border-radius: 15px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    /* Immagine unica per tutte le categorie */
+    background-image: url('https://cdn.tomshw.it/storage/media/2023/11/4967/WALLPAPER.jpg?width=1260&aspect_ratio=16:9');
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    /* Bianco e nero di default */
+    filter: grayscale(100%);
+}
+
+.category-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    transition: var(--transition);
+}
+
+.category-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    /* Colore originale al hover */
+    filter: grayscale(0%);
+}
+
+.category-card:hover .category-overlay {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.category-name {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    color: var(--text-light);
+    font-size: 1.5rem;
+    font-weight: 700;
+    z-index: 1;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* FOOTER */
+.footer {
+    background: #0f172a;
+    color: var(--text-light);
+    padding: 4rem 2rem 2rem;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-section h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section ul li a {
+    color: #9ca3af;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-section ul li a:hover {
+    color: var(--text-light);
+    padding-left: 5px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.footer-logo h3 {
+    font-size: 1.5rem;
+}
+
+.footer-tagline {
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.footer-description {
+    color: #9ca3af;
+    line-height: 1.6;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-bottom p {
+    color: #9ca3af;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a {
+    font-size: 1.5rem;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    transform: translateY(-3px);
+}
+
+/* ANIMAZIONI */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .site-name {
+        font-size: 1.2rem;
+    }
+
+    .nav-buttons {
+        gap: 0.5rem;
+    }
+
+    .btn-registrati,
+    .btn-login {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .by-gamers,
+    .for-gamers {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .game-card {
+        min-width: 250px;
+        height: 350px;
+    }
+
+    .game-card.active {
+        min-width: 300px;
+        height: 400px;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .category-card {
+        height: 150px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
