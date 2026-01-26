@@ -6,30 +6,33 @@
 
 :root {
     --cards-gap: 5px; /* gap per le carte */
+    --def-platform-color: grey;
+    --selected-platform-color: whitesmoke;
 }
 
-body {
-    padding-left: 10%;
-    padding-right: 10%;
+.body {
+    background-color: var(--bg-dark);
+    margin-left: 5%;
+    margin-right: 5%;
 }
 
-h2, h3{
-    border: 3px solid lime;
+.body h2, 
+.body h3 {
     padding-left: 10px;
+    color: var(--primary-color);
 }
 
-p {
-    border: 3px solid deeppink;
+.body p {
     font-size: small;
     line-height: 20px;
     margin-bottom: 10px;
     padding-left: 10px;
     padding-right: 10px;
+    color: var(--text-ternary);
 }
 
 .section-showcase {
-    border: 5px solid blue;
-
+    
     /*Analogo di display:grid con dichiarazione di colonne*/
     display: flex;
     flex-direction: row;
@@ -37,15 +40,17 @@ p {
 }
 
 .subsection-game-brief {
-    border: 5px solid aqua;
-
+    
     /*Serve per determinare la grandezza della colonna nella 
     griglia definita dal padre attraverso display:flex*/
     flex: 2;
+
+    margin-top: 10px;
+    margin-left: 10px;
 }
 
 .game-tags {
-    border: 2px solid slateblue;
+    padding: 10px;
 }
 
 .game-tags p {
@@ -54,7 +59,8 @@ p {
 }
 
 .game-tag {
-    border: 2px solid black;
+    background-color: var(--primary-color);
+    color: var(--text-ternary);
     display: inline-block;
     padding: 3px;
     border-radius: 5px;
@@ -63,8 +69,7 @@ p {
 }
 
 .subsection-game-medias {
-    border: 5px solid lightcoral;
-
+    
     /* serve per determinare la grandezza della colonna nella 
     griglia definita dal padre attraverso display:flex*/
     flex: 3;
@@ -75,7 +80,6 @@ p {
 }
 
 .slideshow-focus {
-    border: 5px solid red;
     
     /* permette di centrare il contenuto del div*/
     display: flex;
@@ -90,8 +94,7 @@ p {
 }
 
 .slideshow-container {
-    border: 5px solid green;
-
+    
     /* permette di centrare il contenuto del div*/
     display: flex;
     justify-content: center;
@@ -145,7 +148,6 @@ p {
 /* classe generale per i bottoni dello slideshow, viene poi specializzata
 da .prev e .next */
 .slideshow-btn {
-    background-color: rgba(0,0,0,0.5);
     color: white;
     border: none;
     border-radius: 4px;
@@ -170,53 +172,121 @@ da .prev e .next */
 }
 
 .section-review {
-    border: 5px solid greenyellow;
     text-align: center;
+    background-color: var(--bg-mid);
 }
 
 .section-review h2 {
-    border: 5px solid lightgreen;
     margin: 0;
+    color: var(--text-light);
 }
 
 .stars {
-    border: 5px solid green;
     font-size: xx-large;
 }
 
 .section-info {
-    border: 5px solid blueviolet;
-    display: grid;  /*Posso mostrare i blocchi in una griglia*/
-    grid-template-columns: 2fr 1fr; /*unità specifiche per la griglia, fr=fraction*/
+    /*Analogo di display:grid con dichiarazione di colonne*/
+    display: flex;
+    flex-direction: row;
+    padding-top: 10px;
 }
 
 .subsection-game-long {
-    border: 5px solid violet;
+    flex: 3;
+    
+    margin-left: 10px;
 }
 
 .subsection-game-buying {
-    border: 5px solid purple;
+    flex: 2;
+
+    background-color: var(--overlay-dark);
+    margin-right: 20px;
+    margin-left: 0px;
+}
+
+.platform-selection-pool {
+    padding: 5px;
+    
+    display: flex;
+    gap: 3%;
+    
+    justify-content: center; /* centrato orizzontale */
+    align-items: center; /* centrato verticale */
 }
 
 .platform {
-    border: 2px solid black;
-    display: inline-block;
-    padding: 3px;
+    height: 45px;
+    padding-top: 10px;
+    padding-left: 4px;
+    padding-right: 5px;
     border-radius: 5px;
-    font-size: x-small;
+}
+
+/* ridondante, ma va bene al fine di semplificare il codice javascript */
+.platform.hovered {
+    background-color: var(--selected-platform-color);
+}
+
+.platform.selected {
+    background-color: var(--selected-platform-color);
+}
+
+.platform img {
+    max-height: 25px;
+    width: auto;
+    max-width: 100%;
+}
+
+.price {
+    min-height: 50px;
+
+    /*Analogo di display:grid con dichiarazione di colonne*/
+    display: flex;
+    flex-direction: row;    
+}
+
+.price-value {
+    width: 33%;
     text-align: center;
+    align-content: center;
+    font-size: large;  
+    color: var(--text-light);
+}
+
+/* tag : serve solo distanziarlo dal prezzo*/
+.price-value span {
+    margin-left: 10px;
+}
+
+.add-to-cart-btn {
+    width: 67%;
+    margin-right: 5%;
+    border-radius: 5px;
+    font-size: medium;
+}
+
+/* carrello : serve solo distanziarlo dalla scritta*/
+.add-to-cart-btn span {
+    margin-right: 5%;
+    font-size: large;
 }
 
 /* RESPONSIVE */
 /* Quando la dimensione dello schermo è uguale o più piccola in larghezza di
 768, applica anche i seguenti stili che sovrascrivono alcune proprietà precedenti*/
-@media (max-width: 1024px) {
-    body {
-        padding-left: 2%;
-        padding-right: 2%;
-    }
-
+@media (max-width: 768px) {
     p {
         margin-bottom: 5px;
+    }
+
+    .price-value {
+        font-size: medium;
+    }
+
+    .price-value span {
+        margin-left: auto;
+        font-size: smaller;
     }
 }

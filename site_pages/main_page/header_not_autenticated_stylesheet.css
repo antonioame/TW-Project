@@ -25,10 +25,6 @@
     gap: 1rem; /* spazio tra elementi */
 }
 
-.logo {
-    font-size: 2rem; /* dimensione font del logo testuale */
-}
-
 /* Sizing per immagine del logo */
 .logo-img {
     width: 48px; /* larghezza immagine */

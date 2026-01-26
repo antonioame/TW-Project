@@ -11,7 +11,9 @@
     --secondary-color: #ec4899; /* = Colore secondario */
     --text-light: #ffffff; /* = Testo chiaro */
     --text-dark: #1f2937; /* = Testo scuro */
+    --text-ternary: #9ca3af; /* = Colore terziario per il testo */
     --bg-dark: #111827; /* = Sfondo scuro */
+    --bg-mid: #354360;
     --bg-light: #f9fafb; /* = Sfondo chiaro */
     --overlay-dark: rgba(0, 0, 0, 0.6); /* = Overlay scuro */
     --transition: all 0.3s ease; /* = Transizione comune */
@@ -23,4 +25,3 @@ body {
     line-height: 1.6; /* interlinea leggibile */
     overflow-x: hidden; /* evita scroll orizzontale */
 }
-

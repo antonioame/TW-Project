@@ -4,23 +4,25 @@
         <meta charset="UTF-8">
         <title>placeholder</title>
 
-        <!-- questa è una libreria di icone presa direttamente da  w3schools-->
+        <!-- questa è una libreria di icone presa direttamente da  w3schools
+        tutte le icone sono che sono incluse in questa libreria vengono richiamate
+        con la classe generale "fa" e poi un'altra classe come ad esempio "fa-cart-plus"-->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
         <link type="text/css" rel="stylesheet" href="./game_stylesheet.css">
     </head>
     <body>
         <!-- HEADER -->
-        <?php # include_once "../main_page/header.html" ?>
+        <?php # include_once "../main_page/header_not_autenticated.html" ?>
 
-        <body>
+        <section class="body">
             <div class="section-showcase">
                 <div class="subsection-game-brief">
                     <div class="game-brief-text">
                         <!--esempio che rimuoverò-->
                         <h2>Placeholder</h2>
                         <p>Placeholder</p>
-                        <p>DATA DI RILASCIO: placeholder<br><br>
-                        NOME DELLO SVILUPPATORE: Placeholder<br>
+                        <p>DATA DI RILASCIO: placeholder</p>
+                        <p>NOME DELLO SVILUPPATORE: Placeholder<br>
                         NOME DELL'EDITORE: Placeholder</p>
                         
                     </div>
@@ -142,22 +144,24 @@
                 <div class="subsection-game-buying">
                     <div class="platform-selection">
                         <h3>Scegli una piattaforma</h3>
-                        <div class="platform">Placeholder</div>
-                        <div class="platform">Placeholder</div>
-                        <div class="platform">Placeholder</div>
-                        <div class="platform">Placeholder</div>
+                        <div class="platform-selection-pool">
+                            <div class="platform xbox"><img src="../../server_configuration/img_resources/xbox_logo_light.png" alt="Xbox"></div>
+                            <div class="platform playstation"><img src="../../server_configuration/img_resources/playstation_logo_light.png" alt="PlayStation"></div>
+                            <div class="platform pc"><img src="../../server_configuration/img_resources/pc_logo_light.png" alt="PC"></div>
+                            <div class="platform nintendo"><img src="../../server_configuration/img_resources/nintendo_logo_light.png" alt="Nintendo"></div>
+                        </div>
                     </div>
                     <div class="price">
-                        <h3>Prezzo</h3>
-                        <p>Placeholder</p>
-                        <p>Aggiungi al carrello</p>
+                        <div class="price-value">100,00€<span class="fa fa-tag"></span></div>
+                        <!--fa fa-cart-plus è l'immagine del carrello-->
+                        <button class="add-to-cart-btn"><span class="fa fa-cart-plus"></span>Aggiungi al carrello</button>
                     </div>
                 </div>
             </div>
-        </body>
-
+        </section>
+    
         <!-- FOOTER -->
-        <?php include_once "../main_page/footer.html" ?>
+        <?php include_once "../main_page/footer.html" ?>        
 
         <script src="game_script.js"></script>
     </body>
