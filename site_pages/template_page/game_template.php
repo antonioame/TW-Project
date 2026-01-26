@@ -9,9 +9,8 @@
         <link type="text/css" rel="stylesheet" href="./game_stylesheet.css">
     </head>
     <body>
-        <header>
-
-        </header>
+        <!-- HEADER -->
+        <?php # include_once "../main_page/header.html" ?>
 
         <body>
             <div class="section-showcase">
@@ -157,9 +156,8 @@
             </div>
         </body>
 
-        <footer>
-
-        </footer>
+        <!-- FOOTER -->
+        <?php # include_once "../main_page/footer.html" ?>
 
         <script src="game_script.js"></script>
     </body>
