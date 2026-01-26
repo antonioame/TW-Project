@@ -157,7 +157,7 @@
         </body>
 
         <!-- FOOTER -->
-        <?php # include_once "../main_page/footer.html" ?>
+        <?php include_once "../main_page/footer.html" ?>
 
         <script src="game_script.js"></script>
     </body>

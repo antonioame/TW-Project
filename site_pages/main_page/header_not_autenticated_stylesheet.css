@@ -1,0 +1,101 @@
+.header {
+    position: fixed; /* mantiene l'header fisso durante lo scroll */
+    top: 0; /* posiziona in alto */
+    left: 0; /* allinea a sinistra */
+    right: 0; /* estende a destra */
+    background: rgba(17, 24, 39, 0.95); /* sfondo semi-trasparente */
+    backdrop-filter: blur(10px); /* sfoca contenuto sottostante */
+    z-index: 1000; /* sopra gli altri elementi */
+    padding: 1rem 0; /* spaziatura verticale */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* ombra leggera */
+}
+
+.header-container {
+    max-width: 1400px; /* larghezza massima contenitore */
+    margin: 0 auto; /* centra orizzontalmente */
+    padding: 0 2rem; /* padding laterale */
+    display: flex; /* layout flessibile */
+    justify-content: space-between; /* distribuisce spazio */
+    align-items: center; /* allinea verticalmente */
+}
+
+.logo-section {
+    display: flex; /* logo e testo affiancati */
+    align-items: center; /* centrazione verticale */
+    gap: 1rem; /* spazio tra elementi */
+}
+
+.logo {
+    font-size: 2rem; /* dimensione font del logo testuale */
+}
+
+/* Sizing per immagine del logo */
+.logo-img {
+    width: 48px; /* larghezza immagine */
+    height: 48px; /* altezza immagine */
+    object-fit: contain; /* mantiene proporzioni */
+    display: inline-block; /* comportamento inline */
+}
+
+.site-name {
+    font-size: 1.5rem; /* dimensione testo sito */
+    font-weight: 700; /* grassetto */
+    color: var(--text-light); /* colore testo */
+}
+
+.nav-buttons {
+    display: flex; /* bottoni in fila */
+    gap: 1rem; /* spazio tra bottoni */
+}
+
+.btn-registrati,
+.btn-login {
+    padding: 0.75rem 1.5rem; /* spaziatura interna */
+    font-size: 1rem; /* dimensione testo */
+    font-weight: 600; /* peso testo */
+    border: none; /* nessun bordo */
+    border-radius: 8px; /* angoli arrotondati */
+    cursor: pointer; /* cursore con aspetto "su cliccabile" */
+    transition: var(--transition); /* animazione transizioni */
+}
+
+.btn-registrati {
+    background: transparent; /* sfondo trasparente */
+    color: var(--text-light); /* testo chiaro */
+    border: 2px solid transparent; /* bordo invisibile di default */
+}
+
+.btn-registrati:hover {
+    border-color: var(--primary-color); /* bordo visibile on hover */
+    color: var(--primary-color); /* cambia colore testo */
+}
+
+.btn-login {
+    background: var(--primary-color); /* sfondo primario */
+    color: var(--text-light); /* testo chiaro */
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); /* ombra evidente */
+}
+
+.btn-login:hover {
+    background: var(--primary-dark); /* sfondo scuro on hover */
+    transform: translateY(-2px); /* leggero sollevamento */
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4); /* ombra maggiore */
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .site-name {
+        font-size: 1.2rem;
+    }
+
+    .nav-buttons {
+        gap: 0.5rem;
+    }
+
+    .btn-registrati,
+    .btn-login {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}

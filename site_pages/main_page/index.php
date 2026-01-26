@@ -8,7 +8,7 @@
 </head>
 <body>
     <!-- HEADER -->
-    <?php include_once "./header.html" ?>
+    <?php include_once "./header_not_autenticated.html" ?>
 
     <!-- SEZIONE PRINCIPALE CON VIDEO IN BACKGROUND -->
     <section class="hero">
