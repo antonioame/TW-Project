@@ -2,15 +2,15 @@
 <html>
     <head>
         <link rel="stylesheet" href="login_page.css">
-        <script src="login_page.js" defer></script>
+        <script type="module" src="init.js" defer></script>
     </head>
     <body>
         <div id="main-container">
             <div id="login-container">
                 <form class="auth-form" id="login-form" action="..." method="post">
                     <h2 class="form-title">Log in</h2> 
-                    <input type="text" name="username" placeholder="username" class="control characters-input validable">
-                    <input type="password" name="password" placeholder="password" class="control characters-input validable">
+                    <input type="text" name="username" data-not-empty placeholder="username" class="control characters-input validable">
+                    <input type="password" name="password" data-not-empty data-password-format placeholder="password" class="control characters-input validable">
 
                     <p class="error hidden">
                         Compila tutti i campi
@@ -30,25 +30,26 @@
                     <h2 class="form-title">Sign up</h2>
                     <hr class="divider">
 
-                    <!-- Pagina 1 -->
                     <fieldset class="auth-form-fieldset" id="personal-details">
-                        <input type="text" name="name" placeholder="name" class="control characters-input validable">
-                        <input type="text" name="surname" placeholder="surname" class="control characters-input validable">
-                        <input type="text" name="birthdate" placeholder="birthdate" class="control date-input validable" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                        <input type="text" name="name" data-not-empty placeholder="name" class="control characters-input validable">
+                        <input type="text" name="surname" data-not-empty placeholder="surname" class="control characters-input validable">
+                        <input type="text" name="birthdate" data-date-in-range placeholder="birthdate" class="control date-input validable" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
                         <input type="button" class="page-switcher control button" value="Next">
                     </fieldset>
                     
-                    <!-- Pagina 2 -->
                     <fieldset class="auth-form-fieldset hidden" id="account">
-                        <input type="text" name="username" placeholder="username" class="control characters-input validable">
-                        <input type="email" name="email" placeholder="e-mail" class="control characters-input validable">
-                        <input type="password" name="password" placeholder="password" class="control characters-input validable">
-                        <input type="password" name="confirm-password" placeholder="confirm password" class="control characters-input validable">
+                        <input type="text" name="username" data-not-empty placeholder="username" class="control characters-input validable">
+                        <input type="email" name="email" data-email-format placeholder="e-mail" class="control characters-input validable">
+                        
+                        <input type="password" id="signup-pass" name="password" data-password-format placeholder="password" class="control characters-input validable">
+                        
+                        <input type="password" name="confirm-password" data-password-identical="signup-pass" placeholder="confirm password" class="control characters-input validable">
+                        
                         <input type="button" class="page-switcher control button" value="Back">
                     </fieldset>
 
                     <p class="error hidden">
-                        Compila tutti i campi
+                        Compila tutti i campi correttamente
                         <br>Password:
                         <br>- almeno un numero
                         <br>- almeno una lettera
