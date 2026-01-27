@@ -129,21 +129,22 @@ SET default_table_access_method = heap;
 --
 
 CREATE TABLE public.games (
-    title "char"[] NOT NULL,
+    title "text" NOT NULL,
     price double precision NOT NULL,
-    brief_description "char"[] NOT NULL,
-    long_description "char"[] NOT NULL,
-    cover_image "char"[] NOT NULL,
+    brief_description "text" NOT NULL,
+    long_description "text" NOT NULL,
+    cover_image "text" NOT NULL,
     playstation_supported boolean DEFAULT false NOT NULL,
     xbox_supported boolean DEFAULT false NOT NULL,
     nintendo_supported boolean DEFAULT false NOT NULL,
     pc_supported boolean DEFAULT false NOT NULL,
-    languages "char"[] NOT NULL,
-    genres "char"[] NOT NULL,
+    languages "text"[] NOT NULL,
+    genres "text"[] NOT NULL,
     rating integer DEFAULT 0 NOT NULL,
     release_date date NOT NULL,
-    developer "char"[] NOT NULL,
-    media "char"[] NOT NULL
+    developer "text" NOT NULL,
+    publisher "text" NOT NULL,
+    media "text"[] NOT NULL
 );
 
 
@@ -154,11 +155,11 @@ ALTER TABLE public.games OWNER TO postgres;
 --
 
 CREATE TABLE public.users (
-    username "char"[] NOT NULL,
-    password "char"[] NOT NULL,
-    mail "char"[] NOT NULL,
-    name "char"[] NOT NULL,
-    surname "char"[] NOT NULL,
+    username "text" NOT NULL,
+    password "text" NOT NULL,
+    mail "text" NOT NULL,
+    name "text" NOT NULL,
+    surname "text" NOT NULL,
     birthdate date NOT NULL
 );
 
