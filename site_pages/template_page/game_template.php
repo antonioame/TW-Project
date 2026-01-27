@@ -58,7 +58,7 @@
                     <!--parte del carosello di immagini e video-->
                     <div class="slideshow-focus">
                         <!--numero di immagini recuperato dal database-->
-                        <img src="<?php echo $pathToWorkingDirectory ?>/server_configuration/resources/media_imgs/placeholder_img.jpg" alt="img">
+                        <img src="<?php echo $pathToWorkingDirectory ?>/assets/games_media/placeholder_img.jpg" alt="img">
                     </div>
                     <div class="slideshow-container">
 
@@ -140,13 +140,13 @@
                                     // Per questo motivo utilizzo il triplo uguale per constatare che sia una
                                     // stringa e che il suo valore sia 't'
                                     if($game['xbox_supported'] === 't') 
-                                        echo "<div class=\"platform xbox\"><img src=\"" . $pathToWorkingDirectory . "server_configuration/resources/logo_imgs/xbox_logo_light.png\" alt=\"Xbox\"></div>\n";
+                                        echo "<div class=\"platform xbox\"><img src=\"" . $pathToWorkingDirectory . "/assets/logo_imgs/xbox_logo_light.png\" alt=\"Xbox\"></div>\n";
                                     if($game['playstation_supported'] === 't') 
-                                        echo "<div class=\"platform playstation\"><img src=\"" . $pathToWorkingDirectory . "server_configuration/resources/logo_imgs/playstation_logo_light.png\" alt=\"PlayStation\"></div>\n";
+                                        echo "<div class=\"platform playstation\"><img src=\"" . $pathToWorkingDirectory . "/assets/logo_imgs/playstation_logo_light.png\" alt=\"PlayStation\"></div>\n";
                                     if($game['pc_supported'] === 't') 
-                                        echo "<div class=\"platform pc\"><img src=\"" . $pathToWorkingDirectory . "server_configuration/resources/logo_imgs/pc_logo_light.png\" alt=\"PC\"></div>\n";
+                                        echo "<div class=\"platform pc\"><img src=\"" . $pathToWorkingDirectory . "/assets/logo_imgs/pc_logo_light.png\" alt=\"PC\"></div>\n";
                                     if($game['nintendo_supported'] === 't') 
-                                        echo "<div class=\"platform nintendo\"><img src=\"" . $pathToWorkingDirectory . "server_configuration/resources/logo_imgs/nintendo_logo_light.png\" alt=\"Nintendo\"></div>\n";
+                                        echo "<div class=\"platform nintendo\"><img src=\"" . $pathToWorkingDirectory . "assets/logo_imgs/nintendo_logo_light.png\" alt=\"Nintendo\"></div>\n";
                                 ?>
     
                             </div>
