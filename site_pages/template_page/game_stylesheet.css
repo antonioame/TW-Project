@@ -6,7 +6,6 @@
 
 :root {
     --cards-gap: 5px; /* gap per le carte */
-    --def-platform-color: grey;
     --selected-platform-color: whitesmoke;
 }
 
@@ -17,7 +16,8 @@
 }
 
 .body h2, 
-.body h3 {
+.body h3, 
+.body h4 {
     padding-left: 10px;
     color: var(--primary-color);
 }
@@ -32,7 +32,8 @@
 }
 
 .section-showcase {
-    
+    margin-bottom: 10px;
+
     /*Analogo di display:grid con dichiarazione di colonne*/
     display: flex;
     flex-direction: row;
@@ -49,6 +50,15 @@
     margin-left: 10px;
 }
 
+.cover-image {
+    text-align: center;
+}
+
+.cover-image img {
+    width: 80%;
+    height: 80%;
+}
+
 .game-tags {
     padding: 10px;
 }
@@ -58,18 +68,42 @@
     margin-bottom: auto;
 }
 
+.game-tags-pool {
+    margin-top: 5px;
+}
+
 .game-tag {
+    /* maschera trasparente per evitare il ridimensionamento 
+    quando si mostra il bordo una volta che si va sopra al 
+    tag con il cursore */
+    border: 3px solid rgba(0,0,0,0);        
+    
     background-color: var(--primary-color);
-    color: var(--text-ternary);
+    color: var(--text-dark);
     display: inline-block;
     padding: 3px;
     border-radius: 5px;
-    font-size: x-small;
+    font-size: smaller;
     text-align: center;
+
+    /* evitando così di selezionare il testo */
+    user-select: none;
+}
+
+.game-tag:hover {
+    cursor: pointer;
+    color: var(--text-light);
+    border: 3px solid var(--text-light);
+}
+
+.game-tag:active {
+    cursor: default;
 }
 
 .subsection-game-medias {
-    
+    margin-top: 10px;
+    margin-right: 10px;
+
     /* serve per determinare la grandezza della colonna nella 
     griglia definita dal padre attraverso display:flex*/
     flex: 3;
@@ -80,7 +114,8 @@
 }
 
 .slideshow-focus {
-    
+    margin-bottom: 10px;
+
     /* permette di centrare il contenuto del div*/
     display: flex;
     justify-content: center;
@@ -120,7 +155,7 @@
 
 /* carta base */
 .slideshow-card {
-    opacity: 0.6;
+    opacity: 0.4;
  
     /* imposta il numero di carte che deve essere visto a schermo alla volta 
     essendo che ci possono essere solo 5 carte sullo schermo, dovranno essere
@@ -140,7 +175,7 @@
 }
 
 .card-content img {
-    /* dimensioni in percentuale rispetto a quelle di .card-container*/
+    /* dimensioni in percentuale rispetto a quelle di .slideshow-card*/
     width: 100%;
     height: 100%;
 }
@@ -148,9 +183,10 @@
 /* classe generale per i bottoni dello slideshow, viene poi specializzata
 da .prev e .next */
 .slideshow-btn {
-    color: white;
+    color: var(--text-light);
+    background-color: rgba(97, 97, 97, 0.4);
     border: none;
-    border-radius: 4px;
+    border-radius: 10px;
     font-size: 24px;
     padding: 10px;
 
@@ -161,6 +197,16 @@ da .prev e .next */
     /* necessario al fine di posizionare i bottoni al di sopra dello
     slideshow-track */
     position: absolute;
+}
+
+.slideshow-btn:hover {
+    cursor: pointer;
+    color: var(--text-dark);
+    background-color: rgba(255, 255, 255, 0.814);
+}
+
+.slideshow-btn:active {
+    cursor: default;
 }
 
 .slideshow-btn.prev {
@@ -185,6 +231,22 @@ da .prev e .next */
     font-size: xx-large;
 }
 
+.star {
+    /* al fine di sovrapporre le stelle a metà e le stelle 
+    complete c'è bisogno di usare la combinazione di attributi
+        position: relative; nel container
+        position: absolute: nel contenuto
+    in particolare, basta solo che la posizione sia assoluta per
+    lo strato sovrastante, costituito dalle mezze stelle*/
+    position: relative;
+}
+
+.star .fa-star-half {
+    position: absolute;
+    align-self: center;
+    z-index: 2;
+}
+
 .section-info {
     /*Analogo di display:grid con dichiarazione di colonne*/
     display: flex;
@@ -198,12 +260,19 @@ da .prev e .next */
     margin-left: 10px;
 }
 
-.subsection-game-buying {
+.subsection-extra {
     flex: 2;
 
-    background-color: var(--overlay-dark);
     margin-right: 20px;
-    margin-left: 0px;
+    margin-left: 20px;
+}
+
+.game-buying {
+
+    background-color: var(--overlay-dark);
+
+    padding-top: 2px;
+    padding-bottom: 8px;
 }
 
 .platform-selection-pool {
@@ -214,6 +283,9 @@ da .prev e .next */
     
     justify-content: center; /* centrato orizzontale */
     align-items: center; /* centrato verticale */
+
+    /* non puoi selezionare le immagini */
+    user-select: none;
 }
 
 .platform {
@@ -222,6 +294,14 @@ da .prev e .next */
     padding-left: 4px;
     padding-right: 5px;
     border-radius: 5px;
+}
+
+.platform:hover {
+    cursor: pointer;
+}
+
+.platform:active {
+    cursor: default;
 }
 
 /* ridondante, ma va bene al fine di semplificare il codice javascript */
@@ -248,11 +328,14 @@ da .prev e .next */
 }
 
 .price-value {
+    margin-left: 5%;
+    border-radius: 3px;
     width: 33%;
     text-align: center;
     align-content: center;
     font-size: large;  
     color: var(--text-light);
+    background-color: rgba(129, 129, 129, 0.362);
 }
 
 /* tag : serve solo distanziarlo dal prezzo*/
@@ -263,6 +346,7 @@ da .prev e .next */
 .add-to-cart-btn {
     width: 67%;
     margin-right: 5%;
+    margin-left: 2%;
     border-radius: 5px;
     font-size: medium;
 }
@@ -273,12 +357,48 @@ da .prev e .next */
     font-size: large;
 }
 
+.language-pool {
+    background-color: var(--overlay-dark);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+}
+
+.languages {
+    margin-left: 20px;
+}
+
+.languages li {
+    list-style:none;
+}
+
+.languages li::before {
+    content: "✔️";
+}
+
+.languages p {
+    display: inline;    /* necessario in quanto p è un elemento blocco, ciò significa che
+                            va d'accapo se c'è un elemento prima di lui, in questo caso il 
+                            tick. Per avere che la lingua e il tick stiano sulla stessa riga
+                            devo forzare l'attributo display associando il valore inline */
+}
+
 /* RESPONSIVE */
 /* Quando la dimensione dello schermo è uguale o più piccola in larghezza di
 768, applica anche i seguenti stili che sovrascrivono alcune proprietà precedenti*/
 @media (max-width: 768px) {
     p {
         margin-bottom: 5px;
+    }
+
+    /* nascondi l'immagine di copertina se la pagina è troppo stretta */
+    .cover-image {
+        display: none;
+    }
+
+    .slideshow-btn {    
+        height: 80%;
+        padding: 0px 5px 5px 5px;
     }
 
     .price-value {
@@ -290,3 +410,5 @@ da .prev e .next */
         font-size: smaller;
     }
 }
+
+
