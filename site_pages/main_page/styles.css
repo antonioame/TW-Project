@@ -149,12 +149,16 @@
     display: flex;
     align-items: center;
     gap: 2rem;
+    height: 550px; /* Altezza fissa per evitare ridimensionamenti causati dalla transizione del carosello */
 }
 
 .carousel {
     flex: 1;
     overflow: hidden;
     padding: 2rem 0;
+    height: 100%; /* Usa tutta l'altezza del contenitore */
+    display: flex;
+    align-items: center; /* Centra verticalmente il contenuto */
 }
 
 .carousel-track {

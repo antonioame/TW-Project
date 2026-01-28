@@ -49,9 +49,39 @@ class GameCarousel {
         this.cards.forEach(card => {
             const video = card.querySelector('.game-video'); // video della card
             
+            if (!video) return;
+            
+            // Forza muted per Chrome
+            video.muted = true;
+            
             card.addEventListener('mouseenter', () => {
-                if (video && video.src) {
-                    video.play().catch(e => console.log('Autoplay video bloccato'));
+                // Ferma l'autoplay del carosello
+                clearInterval(this.autoplayInterval);
+                
+                // Ferma l'animazione della barra di progresso
+                this.progressFill.style.animationPlayState = 'paused';
+                
+                if (video && (video.src || video.querySelector('source'))) {
+                    // Assicura che il video sia muted (per Chrome)
+                    video.muted = true;
+                    
+                    // Prova a fare play direttamente
+                    const playPromise = video.play();
+                    
+                    if (playPromise !== undefined) {
+                        playPromise
+                            .then(() => {
+                                // Play riuscito
+                            })
+                            .catch(error => {
+                                // Se fallisce, prova a ricaricare e riprovare
+                                console.log('Primo tentativo fallito, ricarico:', error.message);
+                                video.load();
+                                setTimeout(() => {
+                                    video.play().catch(e => console.log('Secondo tentativo fallito:', e.message));
+                                }, 100);
+                            });
+                    }
                 }
             });
 
@@ -60,6 +90,9 @@ class GameCarousel {
                     video.pause(); // ferma video
                     video.currentTime = 0; // riporta all'inizio
                 }
+                
+                // Riavvia l'autoplay del carosello
+                this.startAutoplay();
             });
         });
     }
@@ -328,9 +361,6 @@ class ScrollAnimations {
     new GameCarousel(); // carosello
     new SearchBar(); // ricerca
     new HeroVideo(); // video hero
-    // Carica un video remoto di esempio come sorgente alternativa
-    const remoteHeroUrl = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
-    new RemoteVideoLoader(document.getElementById('heroVideo')).load(remoteHeroUrl);
     new CategoryCards(); // effetti categorie
     new SmoothScroll(); // scrolling fluido
     new HeaderScroll(); // header shadow

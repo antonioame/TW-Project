@@ -1,3 +1,44 @@
+<?php
+// Include il file di connessione al database PostgreSQL
+require_once __DIR__ . "/../database/db_connection.php";
+
+// Inizializza un array vuoto per memorizzare i dati dei giochi
+$games = [];
+
+// Tenta di recuperare i 5 giochi con il rating più alto dal database
+try {
+    $query = "SELECT title, cover_image FROM public.games ORDER BY rating DESC LIMIT 5";
+    $result = @pg_query($db, $query);
+
+    // Se la query è riuscita, il codice popola l'array dei giochi
+    if ($result) {
+        while ($row = pg_fetch_assoc($result)) {
+            $games[] = $row;
+        }
+        // Libera le risorse della query eseguita
+        pg_free_result($result);
+    }
+} catch (Exception $e) {
+    // Il codice ignora gli errori di connessione al database
+}
+
+// Se non sono stati recuperati giochi dal database, il codice utilizza dati hardcoded come fallback
+if (empty($games)) {
+    $games = [
+        ['title' => 'Call of Duty: Black Ops 7', 'cover_image' => 'assets/games_media/Call_of_Duty_Black_Ops_7/main.jpg'],
+        ['title' => 'Dead by Daylight', 'cover_image' => 'assets/games_media/Dead_by_Daylight/main.jpg'],
+        ['title' => 'Red Dead Redemption 2', 'cover_image' => 'assets/games_media/Red_Dead_Redemption_2/main.jpg'],
+        ['title' => 'Forza Horizon 6', 'cover_image' => 'assets/games_media/Forza_Horizon_6/main.jpg'],
+        ['title' => 'Geometry Dash', 'cover_image' => 'assets/games_media/Geometry_Dash/main.jpg'],
+    ];
+}
+
+// Funzione che genera il percorso del trailer a partire dal percorso della copertina
+function getTrailerPath($coverImagePath) {
+    // Il codice sostituisce "main.jpg" con "trailer.mp4" nello stesso percorso
+    return str_replace('main.jpg', 'trailer.mp4', $coverImagePath);
+}
+?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -14,7 +55,7 @@
     <section class="hero">
         <div class="video-background">
             <video autoplay muted loop playsinline id="heroVideo">
-                <source src="../../assets/hero-video.mp4" type="video/mp4">
+                <source src="../../assets/site_media/main_page_video.mp4" type="video/mp4">
             </video>
             <div class="video-overlay"></div>
         </div>
@@ -51,51 +92,29 @@
             
             <div class="carousel">
                 <div class="carousel-track">
-                    <div class="game-card" data-game="0">
-                        <img src="../../assets/game1.jpg" alt="The Witcher 3" class="game-image">
-                        <video class="game-video" muted loop>
-                            <source src="../../assets/game1-trailer.mp4" type="video/mp4">
-                        </video>
-                        <div class="game-info">
-                            <h3 class="game-title">The Witcher 3</h3>
-                        </div>
-                    </div>
-                    <div class="game-card" data-game="1">
-                        <img src="../../assets/game2.jpg" alt="Cyberpunk 2077" class="game-image">
-                        <video class="game-video" muted loop>
-                            <source src="../../assets/game2-trailer.mp4" type="video/mp4">
-                        </video>
-                        <div class="game-info">
-                            <h3 class="game-title">Cyberpunk 2077</h3>
-                        </div>
-                    </div>
-                    <div class="game-card active" data-game="2">
-                        <img src="../../assets/game3.jpg" alt="Red Dead Redemption 2" class="game-image">
-                        <video class="game-video" muted loop>
-                            <source src="../../assets/game3-trailer.mp4" type="video/mp4">
-                        </video>
-                        <div class="game-info">
-                            <h3 class="game-title">Red Dead Redemption 2</h3>
-                        </div>
-                    </div>
-                    <div class="game-card" data-game="3">
-                        <img src="../../assets/game4.jpg" alt="Elden Ring" class="game-image">
-                        <video class="game-video" muted loop>
-                            <source src="../../assets/game4-trailer.mp4" type="video/mp4">
-                        </video>
-                        <div class="game-info">
-                            <h3 class="game-title">Elden Ring</h3>
-                        </div>
-                    </div>
-                    <div class="game-card" data-game="4">
-                        <img src="../../assets/game5.jpg" alt="God of War" class="game-image">
-                        <video class="game-video" muted loop>
-                            <source src="../../assets/game5-trailer.mp4" type="video/mp4">
-                        </video>
-                        <div class="game-info">
-                            <h3 class="game-title">God of War</h3>
-                        </div>
-                    </div>
+                    <?php 
+                    // Itera su ogni gioco nell'array per generare una card nel carosello
+                    foreach ($games as $index => $game) {
+                        // Assegna la classe "active" alla prima card (indice 0)
+                        $activeClass = ($index === 0) ? 'active' : '';
+                        // Genera il percorso del trailer sostituendo main.jpg con trailer.mp4
+                        $trailerPath = getTrailerPath($game['cover_image']);
+                        // Genera l'elemento HTML della card con attributo data-game per identificazione
+                        echo '<div class="game-card ' . $activeClass . '" data-game="' . $index . '">';
+                        // Inserisce l'immagine di copertina (con protezione da injection)
+                        echo '  <img src="../../' . htmlspecialchars($game['cover_image']) . '" alt="' . htmlspecialchars($game['title']) . '" class="game-image">';
+                        // Genera l'elemento video con autoplay, loop e precaricamento
+                        echo '  <video class="game-video" muted loop playsinline preload="auto">';
+                        // Specifica il percorso del trailer video
+                        echo '    <source src="../../' . htmlspecialchars($trailerPath) . '" type="video/mp4">';
+                        echo '  </video>';
+                        // Aggiunge la sezione informazioni con il titolo del gioco
+                        echo '  <div class="game-info">';
+                        echo '    <h3 class="game-title">' . htmlspecialchars($game['title']) . '</h3>';
+                        echo '  </div>';
+                        echo '</div>';
+                    }
+                    ?>
                 </div>
             </div>
 
@@ -113,11 +132,15 @@
         <!-- BARRA DI PROGRESSO -->
         <div class="progress-container">
             <div class="progress-dots">
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
+                <?php 
+                // Genera un numero di indicatori puntini uguale al numero di giochi nel carosello
+                for ($i = 0; $i < count($games); $i++) {
+                    // Assegna la classe "active" al primo puntino
+                    $activeClass = ($i === 0) ? 'active' : '';
+                    // Crea un elemento span per ogni gioco nella lista
+                    echo '<span class="dot ' . $activeClass . '"></span>';
+                }
+                ?>
             </div>
             <div class="progress-bar">
                 <div class="progress-fill"></div>
@@ -129,43 +152,43 @@
     <section class="browse-categories">
         <h2 class="section-title">Sfoglia per categoria</h2>
         <div class="categories-grid">
-            <a href="#" class="category-card">
+            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/action.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Action</span>
             </a>
-            <a href="#" class="category-card">
+            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/rpg.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">RPG</span>
             </a>
-            <a href="#" class="category-card">
+            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/adventure.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Adventure</span>
             </a>
-            <a href="#" class="category-card">
+            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/sports.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Sports</span>
             </a>
-            <a href="#" class="category-card">
+            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/strategy.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Strategy</span>
             </a>
-            <a href="#" class="category-card">
+            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/horror.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Horror</span>
             </a>
-            <a href="#" class="category-card">
+            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/racing.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Racing</span>
             </a>
-            <a href="#" class="category-card">
+            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/indie.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Indie</span>
             </a>
-            <a href="#" class="category-card">
+            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/simulation.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Simulation</span>
             </a>
-            <a href="#" class="category-card">
+            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/fps.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">FPS</span>
             </a>
