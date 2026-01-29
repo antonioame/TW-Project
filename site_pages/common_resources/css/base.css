@@ -1,0 +1,16 @@
+:root {
+    --primary-color: aqua;
+    --secondary-color: aquamarine;
+    --bg-dark: #111111;
+    --error-color: red;
+    --text-light: white;
+    --text-dark: black;
+    --border-color: darkgray;
+}
+
+* {
+    box-sizing: border-box;
+
+    /* Bordo di debug */
+    /*border: 2px solid red;*/
+}

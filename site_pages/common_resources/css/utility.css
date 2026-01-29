@@ -1,0 +1,71 @@
+/* Rendering */
+.hidden {
+    display: none !important;
+}
+
+/* Container */
+.v-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.h-box {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.expansive {
+    flex-grow: 1; /*Usabile solo in contenitori di tipo flex*/
+}
+
+.equal-expansive {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.full {
+    height: 100%;
+    width: 100%;
+}
+
+/* Allineamento */
+
+/* Asse principale */
+.justify-center {
+    justify-content: center;
+}
+
+.justify-around {
+    justify-content: space-around;
+}
+
+.justify-start {
+    justify-content: start;
+}
+
+.justify-end {
+    justify-content: end;
+}
+
+/* Asse incrociato */
+.align-center {
+    align-items: center;
+}
+
+.align-around {
+    align-items: space-around;
+}
+
+.align-start {
+    align-items: start;
+}
+
+.align-end {
+    align-items: end;
+}
+
+.align-stretch {
+    align-items: stretch;
+}

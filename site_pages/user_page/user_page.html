@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="user_page.css">
+        <script type="module" src="user_page_init.js" defer></script>
+    </head>
+    <body>
+        <div class="v-box full justify-start" id="main-container">
+            <div id="username-container">
+                <h2 id="account">Lorem Ipsum</h2>
+            </div>
+            <div class="h-box expansive justify-around align-stretch" id="data-container">
+                <div class="v-box equal-expansive align-center" id="personal-details-container">
+                    <form class="v-box full align-center" method="post">
+                        <h2 class="form-title">Personal details</h2>
+                        <hr>
+                        <input disabled data-not-empty placeholder="name" id="name" name="name" class="control" type="text">
+                        <input disabled data-not-empty placeholder="surname" id="surname" name="surname" class="control" type="text">
+                        <input disabled data-not-empty data-date-in-range placeholder="birthdate" class="control" type="date" name="birthdate" id="birthdate" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                        <input disabled data-not-empty data-email-format placeholder="email" id="email" name="email" class="control" type="email">
+                        <hr>
+                        <button id="personal-details-saver" class="control hidden" type="button">Salva</button>
+                        <button id="modify-enabler" class="control" type="button">Modifica</button>
+                    </form>
+                </div>
+
+                <div class="v-box equal-expansive align-center" id="account-security-container">
+                    <form class="v-box full align-center" method="post">
+                        <h2 class="form-title">Account security</h2>
+                        <hr>
+                        <button id="change-password-enabler" class="control" type="button">Modifica password</button>
+                        <div class="v-box hidden align-center" id="change-password-container">
+                            <hr>
+                            <input data-not-empty data-password-format placeholder="old password" class="control" type="password" name="old-password" id="old-password">
+                            <input data-not-empty data-password-format placeholder="new password" class="control" type="password" name="new-password" id="new-password">
+                            <input data-not-empty data-password-format data-password-identical="new-password" placeholder="confirm new password" class="control" type="password" name="confirm-new-password" id="confirm-new-password">
+                            <button id="change-password-saver" class="control" type="button">Save</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="v-box equal-expansive align-center" id="personal-library-container">
+                    <form class="v-box full align-center" method="post">
+                        <h2 class="form-title">Personal library</h2>
+                        <hr>
+                        <button class="control" type="button">Library</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

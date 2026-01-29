@@ -34,17 +34,18 @@ export function initValidation() {
             }
         }
     });
+}
 
-    const forms = document.querySelectorAll("#login-form, #signup-form");
-    forms.forEach(form => {
-        form.addEventListener("submit", (e) => {
-            // Selezioniamo solo gli input interni a QUESTO form specifico
-            const formInputs = form.querySelectorAll("[data-not-empty], [data-email-format], [data-date-in-range], [data-password-format], [data-password-identical]");
-            if (!validateAllFields(Array.from(formInputs))) {
-                e.preventDefault();
-            }
-        });
-    });
+export function isFormValid(form) {
+    const formInputs = form.querySelectorAll("[data-not-empty], [data-email-format], [data-date-in-range], [data-password-format], [data-password-identical]");
+    
+    // validateAllFields deve restituire true o false
+    const valid = validateAllFields(Array.from(formInputs));
+    
+    if (!valid) {
+        console.log("Validazione fallita, invio bloccato.");
+    }
+    return valid; // Restituisce il risultato per decidere se fare la fetch
 }
 
 function validateAllFields(fields) {
