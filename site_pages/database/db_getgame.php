@@ -1,8 +1,12 @@
 <?php
 require_once "db_connection.php"; //stabilisci la connessione
 
-// $title = $_GET['title']; // ottieni il titolo da un'interazione con l'utente
-// $title = "Placeholder";
+// Ottiene il titolo dal parametro GET
+if (!isset($_GET['title'])) {
+    die("Errore: titolo del gioco non specificato");
+}
+
+$title = $_GET['title'];
 
 $query = "SELECT * FROM games WHERE title = $1";
 pg_prepare($db, "getgame", $query);                 // prepara la query parametrizzata per evitare una SQL injection

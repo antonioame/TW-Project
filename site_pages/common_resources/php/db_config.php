@@ -2,7 +2,7 @@
 
 $host = "localhost";
 $port = "5432";
-$dbname = "postgres";
+$dbname = "TW";
 $user = "www";
 $password = "www";
 
