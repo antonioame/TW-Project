@@ -1,5 +1,5 @@
-import { formSubmit } from "../common_resources/javascript/database_handler";
-import { isFormValid } from "../common_resources/javascript/form_validation";
+import { formSubmit } from "../common_resources/javascript/database_handler.js";
+import { isFormValid } from "../common_resources/javascript/form_validation.js";
 
 export function formInit() {
     const loginForm = document.getElementById("login-form");
@@ -10,7 +10,7 @@ export function formInit() {
             event.preventDefault(); // Blocca sempre l'invio standard subito
             // Passiamo 'this' che in una function classica è il form
             if (isFormValid(this)) { 
-                formSubmit(this, "login.php", "index.html");
+                formSubmit(this, "login.php", "...");
             }
         });
     }
@@ -19,7 +19,7 @@ export function formInit() {
         signupForm.addEventListener("submit", function(event) {
             event.preventDefault();
             if (isFormValid(this)) {
-                formSubmit(this, "signup.php", "index.html");
+                formSubmit(this, "signup.php", "...");
             }
         });
     }

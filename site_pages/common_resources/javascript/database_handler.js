@@ -25,3 +25,25 @@ export function formSubmit(form, action, redirectPage) {
     })
     .catch(err => console.error("Errore invio:", err));
 }
+
+/**
+ * Recupera i dati utente e restituisce la Promise.
+ * @param {string} url - L'URL del file PHP.
+ * @returns {Promise} - La promessa della fetch
+ */
+export function fetchUserData(url) {
+    // Aggiungi 'return' all'inizio per passare la promessa all'esterno
+    return fetch(url)
+        .then(response => {
+            if (!response.ok) throw new Error("Errore nella risposta del server");
+            return response.json(); 
+        })
+        .then(data => {
+            if (data.error) {
+                // Lanciamo un errore così viene catturato dal .catch esterno
+                throw new Error(data.error);
+            }
+            return data; // Questo dato finirà nel .then di initProfile
+        });
+        // Rimosso il .catch qui per gestirlo centralmente in initProfile
+}

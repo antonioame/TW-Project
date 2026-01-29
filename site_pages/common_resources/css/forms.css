@@ -24,6 +24,9 @@ fieldset > .control{
 .control:disabled {
     /*Disattiva gli eventi attivabili con il mouse come hover*/
     pointer-events: none;
+
+    /*Imposta il colore del testo*/
+    color: var(--text-light);
 }
 
 .control:hover, .control:focus{
