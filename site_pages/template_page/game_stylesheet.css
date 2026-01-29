@@ -150,7 +150,6 @@
     gap: var(--cards-gap);   /* spazio tra gli elementi del track, ovvero le carte */
 
     transition: var(--transition);
-
 }
 
 /* carta base */
@@ -162,11 +161,28 @@
     visibili 4 gap, per cui moltiplichiamo i gap alla loro lunghezza (astratta
     in una variabile globale css) e la sottraiamo alla grandezza totale dello
     slideshow-track (100%)*/
-    flex: 0 0 calc((100% - var(--cards-gap)*4)/ 5);  
+    flex: 0 0 calc((100% - var(--cards-gap)*4)/ 5); 
+    
+    /* la dimensione del del div viene calcolata mettendo in conto anche il bordo */
+    box-sizing: border-box;
+}
+
+.slideshow-card:hover {
+    cursor: pointer;
+}
+
+.slideshow-card:active {
+    cursor: default;
+}
+
+/* la classe viene aggiunta all'elemento con classe slideshow-card solo quando è
+sotto focus (selezionata) */
+.card-focused {
+    opacity: 1;
+    border: 3px solid var(--text-light);
 }
 
 .card-content {
-    /*border: 5px solid lightcoral;
     
     /* permette di centrare il contenuto del div*/
     display: flex;
@@ -176,8 +192,8 @@
 
 .card-content img {
     /* dimensioni in percentuale rispetto a quelle di .slideshow-card*/
-    width: 100%;
-    height: 100%;
+    width: 95%;
+    height: 95%;
 }
 
 /* classe generale per i bottoni dello slideshow, viene poi specializzata
@@ -211,10 +227,12 @@ da .prev e .next */
 
 .slideshow-btn.prev {
     left: 5px;
+    margin-left: 5px;
 }
 
 .slideshow-btn.next {
     right: 5px; 
+    margin-right: 5px;
 }
 
 .section-review {
@@ -239,6 +257,7 @@ da .prev e .next */
     in particolare, basta solo che la posizione sia assoluta per
     lo strato sovrastante, costituito dalle mezze stelle*/
     position: relative;
+    display: inline;
 }
 
 .star .fa-star-half {
@@ -351,7 +370,12 @@ da .prev e .next */
     font-size: medium;
 }
 
-/* carrello : serve solo distanziarlo dalla scritta*/
+.add-to-cart-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* icona del carrello : serve solo distanziarlo dalla scritta*/
 .add-to-cart-btn span {
     margin-right: 5%;
     font-size: large;

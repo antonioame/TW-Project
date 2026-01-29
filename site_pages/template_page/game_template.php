@@ -55,10 +55,9 @@
                     </div>
                 </div>
                 <div class="subsection-game-medias">
-                    <!--parte del carosello di immagini e video-->
+                    <!--parte dello slideshow di immagini e video-->
                     <div class="slideshow-focus">
-                        <!--numero di immagini recuperato dal database-->
-                        <img src="<?php echo $pathToWorkingDirectory ?>/assets/games_media/placeholder_img.jpg" alt="img">
+                        <img src="" alt="img">
                     </div>
                     <div class="slideshow-container">
 
@@ -77,10 +76,20 @@
                                 // attraverso la funzione explode
                                 $media = explode(',', trim($game['media'], '{}'));
 
+                                /*
                                 foreach($media as $value) {
                                     echo    "<div class=\"slideshow-card\" data-card=\"". $mediaIndex++ . "\">\n" .
                                                 "<div class=\"card-content\">\n" .
                                                     "<img src=\"" . $pathToWorkingDirectory . $value . "\" alt=\"img\">\n" .
+                                                "</div>" .
+                                            "</div>\n" ;
+                                }*/
+
+                                // Codice di prova da eliminare
+                                for($i = 0; $i < 10; $i++) {
+                                    echo    "<div class=\"slideshow-card\" data-card-index=\"". $mediaIndex++ . "\">\n" .
+                                                "<div class=\"card-content\">\n" .
+                                                    "<img src=\"" . $pathToWorkingDirectory . $game['cover_image'] . "\" alt=\"img\">\n" .
                                                 "</div>" .
                                             "</div>\n" ;
                                 }
@@ -96,7 +105,8 @@
                 <div class="stars">
 
                     <?php 
-                        $rating = $game['rating'] > 10 ? 10 : $game['rating'];
+                        $numberRating = $game['rating'];
+                        $rating = floor($game['rating'] / 10);
 
                         for($i = 1; $i <= 5; $i++) {
                             $htmlCode = "<span class=\"star\">\n";
@@ -116,6 +126,8 @@
 
                             echo $htmlCode . "</span>\n";
                         }
+                    
+                        echo "<span style=\"color:var(--text-light);\">" . $numberRating . "</span>\n";
                     ?>
 
                 </div>
@@ -181,6 +193,8 @@
         <!-- FOOTER -->
         <?php include_once "../main_page/footer.html" ?>        
 
-        <script src="game_script.js"></script>
+        
+        <script src="game_script_slideshow.js"></script>
+        <script src="game_script_platforms.js"></script>
     </body>
 </html>

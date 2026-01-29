@@ -1,7 +1,9 @@
-
 // + Cambia l'immagine della piattaforma quando ci vado sopra con il cursore
 // + Seleziona una singola piattaforma
+// + Sblocca il pulsante di aggiunta al carrello se è selezionata almeno una 
+// piattaforma
 const platforms = document.querySelectorAll('.platform');
+const cartButton = document.querySelector('.add-to-cart-btn');
 
 // In questo modo, cioè rimpiazziando una parola, possiamo usufruire del fatto che le
 // immagini in questione abbiano un nome standard definito come "piattaforma_logo_light/dark.png"
@@ -12,6 +14,9 @@ function setDark(img) {
 function setLight(img) {
   img.src = img.src.replace('_dark', '_light');
 }
+
+// Imposta a disabilitato di default il bottone
+cartButton.disabled = true;
 
 platforms.forEach(platform => {
   const img = platform.querySelector('img');
@@ -37,6 +42,7 @@ platforms.forEach(platform => {
     if(platform.classList.contains('selected')) {
       platform.classList.remove('selected');
       setLight(img);
+      cartButton.disabled = true;   
       return;
     } 
 
@@ -48,5 +54,6 @@ platforms.forEach(platform => {
 
     platform.classList.add('selected');
     setDark(img);
+    cartButton.disabled = false;   
   });
 });
