@@ -20,14 +20,16 @@ function toggleModifyMode(){
 
     let modifyEnabler = document.getElementById("modify-enabler");
     let personalDetailsSaver = document.getElementById("personal-details-saver");
+    let personalDetailsForm = document.getElementById("personal-details-form");
 
     nameControl.disabled = !nameControl.disabled;
     surnameControl.disabled = !surnameControl.disabled;
     birthdateControl.disabled = !birthdateControl.disabled;
     emailControl.disabled = !emailControl.disabled;
 
+    modifyEnabler.textContent = !personalDetailsSaver.classList.contains("hidden") ? "Modifica" : "Annulla";
+    if(!personalDetailsSaver.classList.contains("hidden")) personalDetailsForm.reset();
     personalDetailsSaver.classList.toggle("hidden");
-    modifyEnabler.textContent = personalDetailsSaver.classList.contains("hidden") ? "Modifica" : "Annulla";
 
     return;
 }
