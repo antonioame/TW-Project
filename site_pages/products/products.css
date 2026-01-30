@@ -1,0 +1,623 @@
+/* ===== LAYOUT GENERALE ===== */
+/* Azzera margini e padding per tutti gli elementi */
+* {
+    margin: 0;
+    padding: 0;
+    /* usa box sizing border box per tutte le dimensioni */
+    box-sizing: border-box;
+}
+
+/* stile generale area body generale */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    /* altezza minima viewport completa */
+    min-height: 100vh;
+    /* spazio superiore per compensare header fisso */
+    padding-top: 6rem;
+    /* nessun padding inferiore (fa si che non ci sia spazio sotto al footer) */
+    padding-bottom: 0;
+}
+
+/* contenitore centrale con larghezza massima */
+.container {
+    /* larghezza massima del layout */
+    max-width: 1400px;
+    /* centra orizzontalmente il contenuto */
+    margin: 0 auto;
+    /* padding interno per separare contenuti dai bordi */
+    padding: 2rem 1.5rem 2rem 1.5rem;
+}
+
+/* ===== TITOLO PAGINA ===== */
+/* stile titolo (header) della pagina prodotti */
+.products-page-header {
+    /* centra testi orizzontalmente */
+    text-align: center;
+    /* spazio inferiore per separare dai filtri e contenuto */
+    margin-bottom: 3rem;
+    /* colore testo principale */
+    color: white;
+}
+
+/* titolo principale pagina catalogo */
+.products-page-header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    /* spazio sotto titolo */
+    margin-bottom: 0.5rem;
+    /* ombra per leggibilita su sfondo */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* sottotitolo */
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* ===== FILTRI GENERE ===== */
+/* contenitore griglia per i filtri di genere */
+.genre-filters {
+    /* layout grid per disposizione ordinata dei filtri (che sarano bottoni) */
+    display: grid;
+    /* crea 5 colonne di larghezza uguale */
+    grid-template-columns: repeat(5, 1fr);
+    /* crea 2 righe di altezza uguale */
+    grid-template-rows: repeat(2, 1fr);
+    /* spaziatura tra i filtri */
+    gap: 1rem;
+    /* margine superiore per separare dal titolo */
+    margin-top: 2rem;
+    /* padding interno del contenitore */
+    padding: 1.5rem;
+    /* sfondo scuro e semitrasparente */
+    background: rgba(0, 0, 0, 0.2);
+    /* angoli arrotondati */
+    border-radius: 16px;
+    /* effetto sfocatura */
+    backdrop-filter: blur(10px);
+}
+
+/* singolo bottone per filtro genere */
+.genre-filter {
+    /* posizionamento relativo per pseudo-elementi */
+    position: relative;
+    /* centra contenuto sia orizzontalmente che verticalmente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* padding interno del filtro */
+    padding: 1rem 1.5rem;
+    /* immagine di sfondo (come copertina genere) */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* bordo bianco semitrasparente */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    /* angoli arrotondati */
+    border-radius: 12px;
+    /* indica che elemento è clickabile (dal cursore) */
+    cursor: pointer;
+    /* transizione fluida su tutti i cambiamenti */
+    transition: all 0.3s ease;
+    /* altezza minima del filtro */
+    min-height: 60px;
+    /* consente ai bordi di estendersi oltre i limiti */
+    overflow: visible;
+}
+
+/* pseudo-elemento (before) per overlay scuro */
+.genre-filter::before {
+    /* contenuto vuoto decorativo */
+    content: '';
+    /* posizionamento assoluto per coprire intero filtro */
+    position: absolute;
+    /* estende il raggio di 2px oltre i bordi */
+    inset: -2px;
+    /* sfondo scuro semitrasparente */
+    background: rgba(0, 0, 0, 0.25);
+    /* angoli arrotondati uguali al filtro */
+    border-radius: 12px;
+    /* permette interazione con elementi sottostanti */
+    pointer-events: none;
+    /* transizione fluida per gli effetti */
+    transition: all 0.3s ease;
+    /* strato dietro il contenuto */
+    z-index: 0;
+}
+
+/* pseudo-elemento (after) per effetto immagine sfocata */
+.genre-filter::after {
+    /* contenuto vuoto per lo sfondo */
+    content: '';
+    /* posizionamento assoluto */
+    position: absolute;
+    /* estende oltre i bordi del filtro */
+    inset: -2px;
+    /* eredita immagine di sfondo dal filtro */
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    /* angoli arrotondati */
+    border-radius: 12px;
+    /* rende immagine in bianco/nero e più scura */
+    filter: grayscale(100%) brightness(0.6);
+    /* transizione per effetto hover */
+    transition: filter 0.3s ease;
+    /* strato dietro tutto */
+    z-index: -1;
+}
+
+/* testo per etichetta del genere */
+.genre-filter span {
+    /* posizionamento sopra gli altri elementi */
+    position: relative;
+    z-index: 2;
+    /* dimensione grande per visibilità */
+    font-size: 1.2rem;
+    /* grassetto per enfasi */
+    font-weight: 800;
+    /* colore bianco per contrasto */
+    color: white;
+    /* ombra per leggibilità su immagini */
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+    /* transizione fluida */
+    transition: all 0.3s ease;
+    /* spaziatura aumentata tra caratteri */
+    letter-spacing: 1px;
+}
+
+/* effetto al passaggio del mouse sul bottone del filtro */
+.genre-filter:hover {
+    /* solleva bottone */
+    transform: translateY(-2px);
+    /* bordo più visibile */
+    border-color: rgba(255, 255, 255, 0.5);
+    /* aggiunge ombra (per effetto rilievo) */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* overlay per filtro attivo */
+.genre-filter.active::before {
+    /* sfondo semitrasparente e colorato quando filtro è attivo */
+    background: rgba(102, 126, 234, 0.25);
+}
+
+/* immagine di sfondo per filtro attivo */
+.genre-filter.active::after {
+    /* rimuove il filtro bianco e nero ed aumenta luminosità immagine */
+    filter: grayscale(0%) brightness(0.9);
+}
+
+/* stile del filtro quando è attivo */
+.genre-filter.active {
+    /* bordo colorato come il gradiente della pagina */
+    border-color: #667eea;
+    /* ombra colorata */
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.5);
+}
+
+/* testo del genere quando il filtro è attivo */
+.genre-filter.active span {
+    /* mantiene il colore bianco */
+    color: white;
+    /* ombra leggermente ridotta per contrasto */
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* ===== GRIGLIA PRODOTTI ===== */
+/* griglia responsive per le schede dei giochi */
+.products-grid {
+    /* CSS grid per layout flessibile */
+    display: grid;
+    /* colonne responsive con min width 350px */
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); /* minmax(min, max) : imposta una dimensione tra min e max */
+    /* spaziatura tra le card */
+    gap: 2rem;
+    /* spazio sotto la griglia */
+    margin-bottom: 3rem;
+}
+
+/* ===== SCHEDA GIOCO ===== */
+/* stile singola scheda gioco */
+.game-card {
+    /* posizionamento per elementi figli */
+    position: relative;
+    /* altezza fissa della card */
+    height: 500px;
+    /* angoli arrotondati */
+    border-radius: 16px;
+    /* nasconde overflow per mantenere bordi puliti (altrimenti è mal gestita l'ombra) */
+    overflow: hidden;
+    /* ombra generale della card */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    /* transizione per hover */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* ease = transizione naturale e fluida */
+    /* cursore clickabile */
+    cursor: pointer;
+}
+
+/* comportamento hover della card */
+.game-card:hover {
+    /* solleva leggermente la card */
+    transform: translateY(-8px);
+    /* aumenta ombra */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Immagine di sfondo della card */
+.game-card-background {
+    /* posizionata in maniera assoluta per coprire la card */
+    position: absolute;
+    /* allineamento superiore e sinistro */
+    top: 0;
+    left: 0;
+    /* occupa intera area della card */
+    width: 100%;
+    height: 100%;
+    /* copre l'area mantenendo proporzioni */
+    background-size: cover;
+    /* centra il punto focale dell'immagine */
+    background-position: center;
+    /* evita ripetizioni dell'immagine */
+    background-repeat: no-repeat;
+    /* transizione per effetto zoom (su hover) */
+    transition: transform 0.3s ease;
+}
+
+/* effetto zoom dell'immagine al passaggio del mouse */
+.game-card:hover .game-card-background {
+    /* scala leggermente */
+    transform: scale(1.05);
+}
+
+/* overlay di gradiente sulla scheda per migliorare leggibilita testo */
+.game-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* gradiente che scurisce verso il basso */
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.3) 0%,
+        rgba(0, 0, 0, 0.6) 50%,
+        rgba(0, 0, 0, 0.9) 100%
+    );
+    /* posizionato sotto il contenuto della scheda */
+    z-index: 1;
+        /* esempio: .game-card-content { z-index: 2; }*/
+}
+
+/* contenuto testuale sovrapposto all'immagine */
+.game-card-content {
+    /* posizionamento sopra overlay */
+    position: relative;
+    z-index: 2;
+    /* occupa tutta l'altezza della card */
+    height: 100%;
+    /* layout verticale */
+    display: flex;
+    flex-direction: column;
+    /* allinea il contenuto verso il basso della card */
+    justify-content: flex-end; /* considerando che l'header della scheda è stato separato dal content */
+    /* padding interno per separare testo dai bordi */
+    padding: 1.5rem;
+    /* colore testo */
+    color: white;
+}
+
+/* ===== HEADER SCHEDA ===== */
+/* area che contiene titolo e prezzo del gioco nella singola card */
+.game-card-header {
+    /* spazio sotto header della card */
+    margin-bottom: 1rem;
+}
+
+/* titolo del gioco nella card */
+.game-title {
+    /* dimensione del titolo */
+    font-size: 1.5rem;
+    /* peso del font */
+    font-weight: 700;
+    /* spazio inferiore */
+    margin-bottom: 0.5rem;
+    /* ombra per contrasto su immagini */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    /* interlinea stretta */
+    line-height: 1.2;
+}
+
+/* badge che mostra il prezzo del gioco */
+.game-price {
+    /* rende il prezzo come elemento inline con padding */
+    display: inline-block;
+    /* sfondo gradiente per evidenziare il prezzo */
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    /* padding interno */
+    padding: 0.4rem 1rem;
+    /* bordi arrotondati */
+    border-radius: 20px;
+    /* dimensione testo del prezzo */
+    font-size: 1.2rem;
+    /* peso del prezzo */
+    font-weight: 700;
+    /* leggera ombra per rilievo */
+    box-shadow: 0 4px 10px rgba(245, 87, 108, 0.4);
+}
+
+/* ===== DESCRIZIONE ===== */
+/* testo breve della descrizione */
+.game-description {
+    /* dimensione e interlinea del testo descrittivo */
+    font-size: 0.95rem;
+    line-height: 1.5;
+    /* spazio sotto la descrizione */
+    margin-bottom: 1rem;
+    /* leggera trasparenza per tono */
+    opacity: 0.95;
+    /* ombra per rendere testo leggibile su immagini */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* ===== INFO AGGIUNTIVE ===== */
+.game-info {
+    /* separazione dalle sezioni superiori */
+    margin-bottom: 1rem;
+}
+
+.game-rating {
+    /* spazio sotto il blocco rating */
+    margin-bottom: 0.5rem;
+    /* dimensione testo rating */
+    font-size: 0.9rem;
+}
+
+.rating-label {
+    /* opacità etichetta */
+    opacity: 0.8;
+    /* separazione dal valore */
+    margin-right: 0.3rem;
+}
+
+.rating-value {
+    /* sfondo leggero per evidenziare il valore */
+    background: rgba(255, 193, 7, 0.2);
+    /* padding interno */
+    padding: 0.2rem 0.5rem;
+    /* angoli arrotondati */
+    border-radius: 8px;
+    /* proprietà font */
+    color: #ffc107;
+}
+
+/* Generi */
+.game-genres {
+    /* container flessibile per tag dei generi */
+    display: flex;
+    /* a capo (se necessario) */
+    flex-wrap: wrap;
+    /* distanza tra i vari tag */
+    gap: 0.5rem;
+    /* margine superiore per separare dalla sezione precedente */
+    margin-top: 0.5rem;
+}
+
+.genre-tag {
+    /* sfondo per i badge/etichette di genere */
+    background: rgba(255, 255, 255, 0.2);
+    /* sfocatura dietro etichetta */
+    backdrop-filter: blur(10px);
+    /* padding interno */
+    padding: 0.3rem 0.8rem;
+    /* angoli arrotondati */
+    border-radius: 12px;
+    /* proprietà testo del tag */
+    font-size: 0.8rem;
+    font-weight: 500;
+    /* bordo solid per contrasto */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ===== PIATTAFORME SUPPORTATE ===== */
+.game-platforms {
+    /* margine inferiore */
+    margin-bottom: 0.8rem;
+    /* porta la sezione piattaforme verso il basso della card */
+    margin-top: auto;
+    /* padding interno */
+    padding: 0.8rem;
+    /* sfondo scuro semitrasparente */
+    background: rgba(0, 0, 0, 0.3);
+    /* angoli arrotondati */
+    border-radius: 10px;
+    /* sfocatura del retro per profondità */
+    backdrop-filter: blur(5px);
+}
+
+.platforms-label {
+    /* etichetta display block per posizionamento */
+    display: block;
+    /* proprietà testo */
+    font-size: 0.85rem;
+    font-weight: 500;
+    /* opacita moderata */
+    opacity: 0.8;
+    /* separazione dall'elenco icone */
+    margin-bottom: 0.5rem;
+}
+
+.platform-icons {
+    /* container flex per icone piattaforme */
+    display: flex;
+    /* distanza tra icone */
+    gap: 0.8rem;
+    /* allinea verticalmente icone */
+    align-items: center;
+}
+
+.platform-icon {
+    /* altezza fissa dell'icona piattaforma */
+    height: 24px;
+    /* larghezza automatica per mantenere proporzioni */
+    width: auto;
+    /* ombra per separare icona dallo sfondo */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    /* transizione per effetto hover */
+    transition: transform 0.2s ease;
+}
+
+.platform-icon:hover {
+    /* scaling dell'icona al passaggio del mouse (effetto ingrandimento) */
+    transform: scale(1.15);
+}
+
+/* ===== FOOTER DELLA SCHEDA ===== */
+/* container del footer della card con bottoni */
+.game-card-footer {
+    display: flex;
+    /* spazio orizzontale tra bottoni */
+    gap: 0.8rem;
+}
+
+.game-card-footer button {
+    /* ogni bottone occupa spazio disponibile */
+    flex: 1;
+    /* padding interno */
+    padding: 0.8rem 1rem;
+    /* rimuove bordo di default */
+    border: none;
+    /* angoli arrotondati */
+    border-radius: 10px;
+    /* dimensione testo */
+    font-size: 0.9rem;
+    /* peso del font */
+    font-weight: 600;
+    /* cursore indicante presenza azione cliccabile */
+    cursor: pointer;
+    /* transizione per hover */
+    transition: all 0.3s ease;
+    /* testo reso in maiuscolo */
+    text-transform: uppercase;
+    /* spaziatura tra caratteri */
+    letter-spacing: 0.5px;
+}
+
+.btn-view-details {
+    /* sfondo gradiente per il pulsante "vedi dettagli" */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* colore testo */
+    color: white;
+    /* ombra del pulsante */
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* PROPRIETA' PER EFFETTO ALL'HOVER SUL BOTTONE */
+.btn-view-details:hover {
+    /* inverti gradiente su hover */
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    /* solleva il pulsante su hover */
+    transform: translateY(-2px);
+    /* aumenta ombra su hover */
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-full-width {
+    /* forza larghezza piena del bottone */
+    width: 100%;
+}
+
+/* ===== STATO VUOTO ===== */
+/* stile per stato senza prodotti */
+.no-products {
+    /* occupa tutte le colonne della griglia */
+    grid-column: 1 /* = inizia dalla prima colonna */ / -1 /* = termina su ultima colonna disponibile */ ;
+    /* centra testo */
+    text-align: center;
+    /* padding per area vuota */
+    padding: 4rem 2rem;
+    /* sfondo leggero */
+    background: rgba(255, 255, 255, 0.1);
+    /* arrotonda i bordi del riquadro */
+    border-radius: 16px;
+    /* sfocatura dietro il riquadro */
+    backdrop-filter: blur(10px);
+}
+
+.no-products p {
+    /* colore testo per messaggio vuoto */
+    color: white;
+    /* dimensione del messaggio */
+    font-size: 1.2rem;
+    /* opacita marcata */
+    opacity: 0.8;
+}
+
+/* ===== RESPONSIVE ===== */
+/* regole per larghezze inferiori a 1200px */
+@media (max-width: 1200px) {
+    /* riduce la larghezza minima delle colonne della griglia */
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+/* regole per schermi piccoli (es: tablet/mobile) */
+@media (max-width: 768px) {
+    /* diminuisce dimensione del titolo principale */
+    .products-page-header h1 {
+        font-size: 2rem;
+    }
+
+    /* imposta griglia a colonna singola */
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    /* riduce altezza delle card */
+    .game-card {
+        height: 450px;
+    }
+
+    /* disposizione bottoni in colonna nel footer della card (verticalmente invece che orizzontalmente) */
+    .game-card-footer {
+        flex-direction: column;
+    }
+
+    /* bottoni a piena larghezza su dispositivi stretti */
+    .game-card-footer button {
+        width: 100%;
+    }
+}
+
+/* regole per schermi stretti */
+@media (max-width: 480px) {
+    /* riduce padding del container */
+    .container {
+        padding: 0 1rem;
+    }
+
+    /* riduce ulteriormente il titolo */
+    .products-page-header h1 {
+        font-size: 1.75rem;
+    }
+
+    /* dimensione sottotitolo più piccola */
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    /* altezza card ridotta */
+    .game-card {
+        height: 400px;
+    }
+
+    /* dimensione del titolo della card ridotta */
+    .game-title {
+        font-size: 1.3rem;
+    }
+}
