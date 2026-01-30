@@ -2,29 +2,73 @@
  * Gestione della pagina dei prodotti (catalogo)
  */
 
-// Visualizza i dettagli del gioco
+// Reindirizza alla pagina specifica del gioco selezionato
 function viewGameDetails(gameId) {
     console.log('Visualizzazione dettagli per il gioco:', gameId);
-    // Reindirizza alla pagina singola del gioco
-    // gameId contiene il titolo del gioco
+    // Reindirizza passando il titolo come parametro 
     window.location.href = `../template_page/game_template.php?title=${encodeURIComponent(gameId)}`;
 }
 
-// Funzione per filtrare i giochi (per prossima implementazione)
-function filterGames(criteria) {
-    const cards = document.querySelectorAll('.game-card');
+// Array per tenere traccia dei generi selezionati dall'utente
+let selectedGenres = [];
+
+// Inizializzazione al caricamento della pagina
+document.addEventListener('DOMContentLoaded', function() {
+    // Configura i listener per i filtri di genere 
+    initGenreFilters();
+});
+
+// Inizializza i listener di click sui filtri di genere
+function initGenreFilters() {
+    // Seleziona tutti gli elementi filtro genere dalla pagina
+    const genreFilters = document.querySelectorAll('.genre-filter');
     
-    cards.forEach(card => {
-        // Logica di filtraggio in base ai criteri
-        // TODO
+    genreFilters.forEach(filter => {
+        // Aggiunge listener di click a ogni filtro
+        filter.addEventListener('click', function() {
+            // Estrae il nome del genere dall'attributo data
+            const genre = this.getAttribute('data-genre');
+            
+            // Attiva o disattiva la classe active sul filtro
+            this.classList.toggle('active');
+            
+            // Aggiunge il genere all'array se non presente, altrimenti lo rimuove
+            if (selectedGenres.includes(genre)) {
+                selectedGenres = selectedGenres.filter(g => g !== genre);
+            } else {
+                selectedGenres.push(genre);
+            }
+            
+            // Applica il filtro alla visualizzazione
+            filterGamesByGenre();
+        });
     });
 }
 
-// Funzione per ordinare i giochi (per prossima implementazione)
-function sortGames(sortBy) {
-    const grid = document.querySelector('.products-grid');
-    const cards = Array.from(document.querySelectorAll('.game-card'));
+// Filtra le schede dei giochi in base ai generi selezionati
+function filterGamesByGenre() {
+    // Seleziona tutte le schede gioco della griglia
+    const gameCards = document.querySelectorAll('.game-card');
     
-    // Logica di ordinamento in base al criterio
-    // Da implementare in base alle esigenze
+    gameCards.forEach(card => {
+        // Se nessun genere è selezionato, mostra tutte le schede
+        if (selectedGenres.length === 0) {
+            card.style.display = '';
+            return;
+        }
+        
+        // Estrae i generi della scheda dal testo dei tag
+        const gameGenreTags = card.querySelectorAll('.genre-tag');
+        const gameGenres = Array.from(gameGenreTags).map(tag => tag.textContent.trim());
+        
+        // Verifica se almeno un genere della scheda corrisponde ai filtri selezionati
+        const hasMatchingGenre = selectedGenres.some(selectedGenre => 
+            gameGenres.some(gameGenre => 
+                gameGenre.toLowerCase() === selectedGenre.toLowerCase()
+            )
+        );
+        
+        // Mostra o nascondi la scheda in base al risultato del filtro
+        card.style.display = hasMatchingGenre ? '' : 'none';
+    });
 }
