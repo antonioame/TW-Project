@@ -94,6 +94,8 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    /* filtro bianco e nero fisso per i bottoni non attivi */
+    filter: grayscale(100%) brightness(0.8);
     /* bordo bianco semitrasparente */
     border: 2px solid rgba(255, 255, 255, 0.3);
     /* angoli arrotondati */
@@ -142,8 +144,6 @@ body {
     background-position: center;
     /* angoli arrotondati */
     border-radius: 12px;
-    /* rende immagine in bianco/nero e più scura */
-    filter: grayscale(100%) brightness(0.6);
     /* transizione per effetto hover */
     transition: filter 0.3s ease;
     /* strato dietro tutto */
@@ -185,14 +185,11 @@ body {
     background: rgba(102, 126, 234, 0.25);
 }
 
-/* immagine di sfondo per filtro attivo */
-.genre-filter.active::after {
-    /* rimuove il filtro bianco e nero ed aumenta luminosità immagine */
-    filter: grayscale(0%) brightness(0.9);
-}
 
 /* stile del filtro quando è attivo */
 .genre-filter.active {
+    /* rimuove il filtro bianco e nero */
+    filter: grayscale(0%) brightness(1);
     /* bordo colorato come il gradiente della pagina */
     border-color: #667eea;
     /* ombra colorata */
