@@ -52,6 +52,40 @@ $games = pg_fetch_all($result);
         <header class="products-page-header">
             <h1>Catalogo Giochi</h1>
             <p class="subtitle">Scopri tutti i nostri titoli disponibili</p>
+            
+            <!-- Filtri per genere -->
+            <div class="genre-filters">
+                <button class="genre-filter" data-genre="Action" style="background-image: url('../../assets/site_media/genre_covers/action.png');">
+                    <span>Action</span>
+                </button>
+                <button class="genre-filter" data-genre="Adventure" style="background-image: url('../../assets/site_media/genre_covers/adventure.png');">
+                    <span>Adventure</span>
+                </button>
+                <button class="genre-filter" data-genre="FPS" style="background-image: url('../../assets/site_media/genre_covers/fps.png');">
+                    <span>FPS</span>
+                </button>
+                <button class="genre-filter" data-genre="Horror" style="background-image: url('../../assets/site_media/genre_covers/horror.png');">
+                    <span>Horror</span>
+                </button>
+                <button class="genre-filter" data-genre="Indie" style="background-image: url('../../assets/site_media/genre_covers/indie.png');">
+                    <span>Indie</span>
+                </button>
+                <button class="genre-filter" data-genre="Racing" style="background-image: url('../../assets/site_media/genre_covers/racing.png');">
+                    <span>Racing</span>
+                </button>
+                <button class="genre-filter" data-genre="RPG" style="background-image: url('../../assets/site_media/genre_covers/rpg.png');">
+                    <span>RPG</span>
+                </button>
+                <button class="genre-filter" data-genre="Simulation" style="background-image: url('../../assets/site_media/genre_covers/simulation.png');">
+                    <span>Simulation</span>
+                </button>
+                <button class="genre-filter" data-genre="Sports" style="background-image: url('../../assets/site_media/genre_covers/sports.png');">
+                    <span>Sports</span>
+                </button>
+                <button class="genre-filter" data-genre="Strategy" style="background-image: url('../../assets/site_media/genre_covers/strategy.png');">
+                    <span>Strategy</span>
+                </button>
+            </div>
         </header>
 
         <main class="products-grid">

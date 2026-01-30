@@ -57,6 +57,156 @@ body {
     font-weight: 300;
 }
 
+/* ===== FILTRI GENERE ===== */
+/* contenitore griglia per i filtri di genere */
+.genre-filters {
+    /* layout grid per disposizione ordinata dei filtri (che sarano bottoni) */
+    display: grid;
+    /* crea 5 colonne di larghezza uguale */
+    grid-template-columns: repeat(5, 1fr);
+    /* crea 2 righe di altezza uguale */
+    grid-template-rows: repeat(2, 1fr);
+    /* spaziatura tra i filtri */
+    gap: 1rem;
+    /* margine superiore per separare dal titolo */
+    margin-top: 2rem;
+    /* padding interno del contenitore */
+    padding: 1.5rem;
+    /* sfondo scuro e semitrasparente */
+    background: rgba(0, 0, 0, 0.2);
+    /* angoli arrotondati */
+    border-radius: 16px;
+    /* effetto sfocatura */
+    backdrop-filter: blur(10px);
+}
+
+/* singolo bottone per filtro genere */
+.genre-filter {
+    /* posizionamento relativo per pseudo-elementi */
+    position: relative;
+    /* centra contenuto sia orizzontalmente che verticalmente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* padding interno del filtro */
+    padding: 1rem 1.5rem;
+    /* immagine di sfondo (come copertina genere) */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* bordo bianco semitrasparente */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    /* angoli arrotondati */
+    border-radius: 12px;
+    /* indica che elemento è clickabile (dal cursore) */
+    cursor: pointer;
+    /* transizione fluida su tutti i cambiamenti */
+    transition: all 0.3s ease;
+    /* altezza minima del filtro */
+    min-height: 60px;
+    /* consente ai bordi di estendersi oltre i limiti */
+    overflow: visible;
+}
+
+/* pseudo-elemento (before) per overlay scuro */
+.genre-filter::before {
+    /* contenuto vuoto decorativo */
+    content: '';
+    /* posizionamento assoluto per coprire intero filtro */
+    position: absolute;
+    /* estende il raggio di 2px oltre i bordi */
+    inset: -2px;
+    /* sfondo scuro semitrasparente */
+    background: rgba(0, 0, 0, 0.25);
+    /* angoli arrotondati uguali al filtro */
+    border-radius: 12px;
+    /* permette interazione con elementi sottostanti */
+    pointer-events: none;
+    /* transizione fluida per gli effetti */
+    transition: all 0.3s ease;
+    /* strato dietro il contenuto */
+    z-index: 0;
+}
+
+/* pseudo-elemento (after) per effetto immagine sfocata */
+.genre-filter::after {
+    /* contenuto vuoto per lo sfondo */
+    content: '';
+    /* posizionamento assoluto */
+    position: absolute;
+    /* estende oltre i bordi del filtro */
+    inset: -2px;
+    /* eredita immagine di sfondo dal filtro */
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    /* angoli arrotondati */
+    border-radius: 12px;
+    /* rende immagine in bianco/nero e più scura */
+    filter: grayscale(100%) brightness(0.6);
+    /* transizione per effetto hover */
+    transition: filter 0.3s ease;
+    /* strato dietro tutto */
+    z-index: -1;
+}
+
+/* testo per etichetta del genere */
+.genre-filter span {
+    /* posizionamento sopra gli altri elementi */
+    position: relative;
+    z-index: 2;
+    /* dimensione grande per visibilità */
+    font-size: 1.2rem;
+    /* grassetto per enfasi */
+    font-weight: 800;
+    /* colore bianco per contrasto */
+    color: white;
+    /* ombra per leggibilità su immagini */
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+    /* transizione fluida */
+    transition: all 0.3s ease;
+    /* spaziatura aumentata tra caratteri */
+    letter-spacing: 1px;
+}
+
+/* effetto al passaggio del mouse sul bottone del filtro */
+.genre-filter:hover {
+    /* solleva bottone */
+    transform: translateY(-2px);
+    /* bordo più visibile */
+    border-color: rgba(255, 255, 255, 0.5);
+    /* aggiunge ombra (per effetto rilievo) */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* overlay per filtro attivo */
+.genre-filter.active::before {
+    /* sfondo semitrasparente e colorato quando filtro è attivo */
+    background: rgba(102, 126, 234, 0.25);
+}
+
+/* immagine di sfondo per filtro attivo */
+.genre-filter.active::after {
+    /* rimuove il filtro bianco e nero ed aumenta luminosità immagine */
+    filter: grayscale(0%) brightness(0.9);
+}
+
+/* stile del filtro quando è attivo */
+.genre-filter.active {
+    /* bordo colorato come il gradiente della pagina */
+    border-color: #667eea;
+    /* ombra colorata */
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.5);
+}
+
+/* testo del genere quando il filtro è attivo */
+.genre-filter.active span {
+    /* mantiene il colore bianco */
+    color: white;
+    /* ombra leggermente ridotta per contrasto */
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+}
+
 /* ===== GRIGLIA PRODOTTI ===== */
 /* griglia responsive per le schede dei giochi */
 .products-grid {
