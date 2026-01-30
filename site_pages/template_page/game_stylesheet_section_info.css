@@ -1,0 +1,161 @@
+/* GENERAL STYLE */
+@import url(../main_page/general_style.css);
+
+:root {
+    --selected-platform-color: whitesmoke;
+}
+
+.section-info {
+    /*Analogo di display:grid con dichiarazione di colonne*/
+    display: flex;
+    flex-direction: row;
+    padding-top: 10px;
+}
+
+.subsection-game-long {
+    flex: 3;
+    
+    margin-left: 10px;
+}
+
+.subsection-extra {
+    flex: 2;
+
+    margin-right: 20px;
+    margin-left: 20px;
+}
+
+.game-buying {
+
+    background-color: var(--overlay-dark);
+
+    padding-top: 2px;
+    padding-bottom: 8px;
+}
+
+.platform-selection-pool {
+    padding: 5px;
+    
+    display: flex;
+    gap: 3%;
+    
+    justify-content: center; /* centrato orizzontale */
+    align-items: center; /* centrato verticale */
+
+    /* non puoi selezionare le immagini */
+    user-select: none;
+}
+
+.platform {
+    height: 45px;
+    padding-top: 10px;
+    padding-left: 4px;
+    padding-right: 5px;
+    border-radius: 5px;
+}
+
+.platform:hover {
+    cursor: pointer;
+}
+
+.platform:active {
+    cursor: default;
+}
+
+/* ridondante, ma va bene al fine di semplificare il codice javascript */
+.platform.hovered {
+    background-color: var(--selected-platform-color);
+}
+
+.platform.selected {
+    background-color: var(--selected-platform-color);
+}
+
+.platform img {
+    max-height: 25px;
+    width: auto;
+    max-width: 100%;
+}
+
+.price {
+    min-height: 50px;
+
+    /*Analogo di display:grid con dichiarazione di colonne*/
+    display: flex;
+    flex-direction: row;    
+}
+
+.price-value {
+    margin-left: 5%;
+    border-radius: 3px;
+    width: 33%;
+    text-align: center;
+    align-content: center;
+    font-size: large;  
+    color: var(--text-light);
+    background-color: rgba(129, 129, 129, 0.362);
+}
+
+/* tag : serve solo distanziarlo dal prezzo*/
+.price-value span {
+    margin-left: 10px;
+}
+
+.add-to-cart-btn {
+    width: 67%;
+    margin-right: 5%;
+    margin-left: 2%;
+    border-radius: 5px;
+    font-size: medium;
+}
+
+.add-to-cart-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* icona del carrello : serve solo distanziarlo dalla scritta*/
+.add-to-cart-btn span {
+    margin-right: 5%;
+    font-size: large;
+}
+
+.language-pool {
+    background-color: var(--overlay-dark);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+}
+
+.languages {
+    margin-left: 20px;
+}
+
+.languages li {
+    list-style:none;
+}
+
+.languages li::before {
+    content: "✔️";
+}
+
+.languages p {
+    display: inline;    /* necessario in quanto p è un elemento blocco, ciò significa che
+                            va d'accapo se c'è un elemento prima di lui, in questo caso il 
+                            tick. Per avere che la lingua e il tick stiano sulla stessa riga
+                            devo forzare l'attributo display associando il valore inline */
+}
+
+/* RESPONSIVE */
+/* Quando la dimensione dello schermo è uguale o più piccola in larghezza di
+768, applica anche i seguenti stili che sovrascrivono alcune proprietà precedenti*/
+@media (max-width: 768px) {
+    .price-value {
+        font-size: medium;
+    }
+
+    .price-value span {
+        margin-left: auto;
+        font-size: smaller;
+    }
+}

@@ -1,0 +1,145 @@
+/* GENERAL STYLE */
+@import url(../main_page/general_style.css);
+
+.overlay {
+    position: fixed;    /* rende l'overlay immobile nonostante lo scorrimento verticale */
+    background-color: rgba(0,0,0, 0.3); /* lo sfondo deve essere oscurato, alpha=0.3*/
+    inset: 0;   /* shortcut per i seguenti attributi
+                    top: 0
+                    right: 0
+                    bottom: 0
+                    left: 0
+                    Questo significa che l'elemento con classe overlay occuperà tutto lo
+                    spazio del contenitore, in questo caso del viewport in quanto position ha
+                    valore fixed. */
+
+    z-index: 10;   /* il popup ha priorità su tutto e deve essere presentato
+                        il più vicino all'utente */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* quando è presente il popup a schermo, la pagina viene sfocata */
+.blur { 
+    filter: blur(6px);
+    
+}
+
+/* Riusabile per qualsiasi sia la nostra necessità di nascondere dinamicamente 
+un elemento html */
+.hidden {
+    display: none;
+}
+
+.popup-add-to-cart {
+    width: 38em;
+    height: 14em;
+    padding-left: 3em;
+    padding-right: 3em;
+    padding-bottom: 1em;
+    background-color: var(--bg-mid);
+    border: 10px solid var(--text-dark);
+    border-radius: 10px;
+
+    display: flex;
+    flex-wrap:wrap;     /* controlla se un container di tipo flex
+                            è multilinea o a singola linea. Con il
+                            valore "wrap" esso è multilinea */
+    align-items: center;
+
+    position: relative;
+}
+
+.popup-add-to-cart h2 {
+    flex: 100%;         /* occupa il 100% della riga */
+    color: var(--text-light);
+}
+
+.popup-game-brief {
+    color: var(--text-light);
+    background-color: var(--bg-dark);
+
+    display: flex;
+    align-items: center;
+}
+
+.popup-game-brief img{
+    width: 30%;
+    height: auto;
+    display: inline;
+    border: 5px solid var(--primary-color);
+}
+
+.popup-game-info {
+    padding: 10px;
+}
+
+.popup-game-info img {
+    border: none;
+    display: block;
+    margin-top: 10px;
+    margin-left: 20px;
+    width: 15%;
+}
+
+.popup-price {
+    padding: 10px;
+    margin-left: auto;
+    margin-right: 1em;
+    border-radius: 5px;
+    background-color: rgba(129, 129, 129, 0.362);
+}
+
+#close-button {
+    top: 0.5rem;
+    right: 0.5rem;
+    
+    margin-left: auto;  /* metti il bottone completamente a destra */
+    margin-bottom: 0px;
+    background-color: transparent;
+    color: var(--text-light);
+
+    font-size: 50px;
+    line-height: 25px;
+
+    /* evitando così di selezionare il testo */
+    user-select: none;
+
+    position: absolute;
+}
+
+#close-button:hover {
+    cursor: pointer;
+}   
+
+#close-button:active {
+    cursor: default;
+}
+
+.popup-actions {
+    flex: 100%;
+
+    font-size: 15px;
+
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+#continue-shopping-button {
+    padding: 10px;
+    flex: 1;
+
+    font-size: inherit;
+
+    background-color: rgba(129, 129, 129, 0.362);
+}
+
+#go-to-cart-button {
+    padding: 10px;
+    flex: 1;
+
+    font-size: inherit;
+}

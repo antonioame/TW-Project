@@ -1,0 +1,32 @@
+/* GENERAL STYLE */
+@import url(../main_page/general_style.css);
+
+.section-review {
+    text-align: center;
+    background-color: var(--bg-mid);
+}
+
+.section-review h2 {
+    margin: 0;
+    color: var(--text-light);
+}
+
+.stars {
+    font-size: xx-large;
+}
+
+.star {
+    /* al fine di sovrapporre le stelle a metà e le stelle 
+    complete c'è bisogno di usare la combinazione di attributi
+        position: relative; nel container
+        position: absolute: nel contenuto
+    in particolare, basta solo che la posizione sia assoluta per
+    lo strato sovrastante, costituito dalle mezze stelle*/
+    position: relative;
+}
+
+.star .fa-star-half {
+    position: absolute;
+    align-self: center;
+    z-index: 2;
+}

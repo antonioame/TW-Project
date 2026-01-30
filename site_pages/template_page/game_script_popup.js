@@ -5,12 +5,12 @@ const overlay = document.querySelector('.overlay');
 const closeBtn = document.querySelector('#close-button');
 
 function lockPage() {
-    body.style.overflow = 'hidden';     /* non puoi scrollare mentre il popup è sullo schermo */ 
+    body.style.overflowY = 'hidden';     /* non puoi scrollare mentre il popup è sullo schermo */ 
     baseLayer.classList.add('blur');
 }
 
 function unlockPage() {
-    body.style.overflow = 'initial';
+    body.style.overflowY = 'initial';
     baseLayer.classList.remove('blur');    
 }
 

@@ -1,0 +1,240 @@
+/* GENERAL STYLE */
+@import url(../main_page/general_style.css);
+
+:root {
+    --cards-gap: 5px; /* gap per le carte */
+}
+
+.section-showcase {
+    margin-bottom: 10px;
+
+    /*Analogo di display:grid con dichiarazione di colonne*/
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.subsection-game-brief {
+    
+    /*Serve per determinare la grandezza della colonna nella 
+    griglia definita dal padre attraverso display:flex*/
+    flex: 2;
+
+    margin-top: 10px;
+    margin-left: 10px;
+}
+
+.cover-image {
+    text-align: center;
+}
+
+.cover-image img {
+    width: 80%;
+    height: 80%;
+}
+
+.game-tags {
+    padding: 10px;
+}
+
+.game-tags p {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.game-tags-pool {
+    margin-top: 5px;
+}
+
+.game-tag {
+    /* maschera trasparente per evitare il ridimensionamento 
+    quando si mostra il bordo una volta che si va sopra al 
+    tag con il cursore */
+    border: 3px solid rgba(0,0,0,0);        
+    
+    background-color: var(--primary-color);
+    color: var(--text-dark);
+    display: inline-block;
+    padding: 3px;
+    border-radius: 5px;
+    font-size: smaller;
+    text-align: center;
+
+    /* evitando così di selezionare il testo */
+    user-select: none;
+}
+
+.game-tag:hover {
+    cursor: pointer;
+    color: var(--text-light);
+    border: 3px solid var(--text-light);
+}
+
+.game-tag:active {
+    cursor: default;
+}
+
+.subsection-game-medias {
+    margin-top: 10px;
+    margin-right: 10px;
+
+    /* serve per determinare la grandezza della colonna nella 
+    griglia definita dal padre attraverso display:flex*/
+    flex: 3;
+
+    /* analogo di display:grid con dichiarazione di righe*/
+    display: flex;
+    flex-direction: column;
+}
+
+.slideshow-focus {
+    margin-bottom: 10px;
+
+    /* permette di centrare il contenuto del div*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slideshow-focus img {
+    /* dimensioni in percentuale rispetto a quelle di .slideshow-focus*/
+    width: 100%;
+    height: 100%;
+}
+
+.slideshow-focus video {
+    width: 100%;
+    height: 100%;
+}
+
+.focus-hidden {
+    display: none;
+}
+
+.slideshow-container {
+    
+    /* permette di centrare il contenuto del div*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* serve a nascondere gli elementi che escono fuori dal container*/
+    overflow: hidden;
+
+    /* serve affinché possa posizionare in modo assoluto i bottoni
+    prev e next dello slideshow al di sopra dello slideshow-track ma
+    rimanendo all'interno dello slideshow-container*/
+    position: relative;
+}
+
+.slideshow-track {
+    /*border: 5px solid orange;*/
+    display: flex;  /* proprietà necessaria al fine di mostrare le carte in orizzontale */
+    gap: var(--cards-gap);   /* spazio tra gli elementi del track, ovvero le carte */
+
+    transition: var(--transition);
+}
+
+/* carta base */
+.slideshow-card {
+    opacity: 0.4;
+ 
+    /* imposta il numero di carte che deve essere visto a schermo alla volta 
+    essendo che ci possono essere solo 5 carte sullo schermo, dovranno essere
+    visibili 4 gap, per cui moltiplichiamo i gap alla loro lunghezza (astratta
+    in una variabile globale css) e la sottraiamo alla grandezza totale dello
+    slideshow-track (100%)*/
+    flex: 0 0 calc((100% - var(--cards-gap)*4)/ 5); 
+    
+    /* la dimensione del del div viene calcolata mettendo in conto anche il bordo */
+    box-sizing: border-box;
+}
+
+.slideshow-card:hover {
+    cursor: pointer;
+}
+
+.slideshow-card:active {
+    cursor: default;
+}
+
+/* la classe viene aggiunta all'elemento con classe slideshow-card solo quando è
+sotto focus (selezionata) */
+.card-focused {
+    opacity: 1;
+    border: 3px solid var(--text-light);
+}
+
+.card-content {
+    
+    /* permette di centrare il contenuto del div*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-content img {
+    /* dimensioni in percentuale rispetto a quelle di .slideshow-card*/
+    width: 100%;
+    height: 100%;
+}
+
+.video-thumbnail {
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+}
+
+/* classe generale per i bottoni dello slideshow, viene poi specializzata
+da .prev e .next */
+.slideshow-btn {
+    color: var(--text-light);
+    background-color: rgba(97, 97, 97, 0.4);
+    border: none;
+    border-radius: 10px;
+    font-size: 24px;
+    padding: 10px;
+
+    /* estrae gli elementi appartenenti a questa classe e li pone più
+    vicini al lettore */
+    z-index: 2;
+
+    /* necessario al fine di posizionare i bottoni al di sopra dello
+    slideshow-track */
+    position: absolute;
+}
+
+.slideshow-btn:hover {
+    cursor: pointer;
+    color: var(--text-dark);
+    background-color: rgba(255, 255, 255, 0.814);
+}
+
+.slideshow-btn:active {
+    cursor: default;
+}
+
+.slideshow-btn.prev {
+    left: 5px;
+    margin-left: 5px;
+}
+
+.slideshow-btn.next {
+    right: 5px; 
+    margin-right: 5px;
+}
+
+/* RESPONSIVE */
+/* Quando la dimensione dello schermo è uguale o più piccola in larghezza di
+768, applica anche i seguenti stili che sovrascrivono alcune proprietà precedenti*/
+@media (max-width: 768px) {
+    /* nascondi l'immagine di copertina se la pagina è troppo stretta */
+    .cover-image {
+        display: none;
+    }
+
+    .slideshow-btn {    
+        height: 80%;
+        padding: 0px 5px 5px 5px;
+    }
+}
