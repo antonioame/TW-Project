@@ -5,12 +5,16 @@
         <script type="module" src="init.js" defer></script>
     </head>
     <body>
-        <div id="main-container">
-            <div id="login-container">
-                <form class="auth-form" id="login-form" action="..." method="post">
+        <div class="h-box full justify-end" id="main-container">
+            <div class="v-box expansive justify-around align-start" id="title-container">
+                <h1 id="name">ByteTheGames</h1>
+                <h2 id="motto">By Gamers, For Gamers</h2>
+            </div>
+            <div class="v-box justify-center align-center" id="login-container">
+                <form class="v-box justify-center align-center" id="login-form" method="post">
                     <h2 class="form-title">Log in</h2> 
-                    <input type="text" name="username" data-not-empty placeholder="username" class="control characters-input validable">
-                    <input type="password" name="password" data-not-empty data-password-format placeholder="password" class="control characters-input validable">
+                    <input type="text" name="username" data-not-empty placeholder="username" class="control">
+                    <input type="password" name="password" data-not-empty data-password-format placeholder="password" class="control">
 
                     <p class="error hidden">
                         Compila tutti i campi
@@ -21,31 +25,31 @@
                         <br>- minimo 8 caratteri
                     </p>
 
-                    <hr class="divider">
-                    <input type="submit" name="login-button" value="Accedi" class="control button" id="login-button">
-                    <p class="note">Nuovo? <a href="#" class="mode-switcher">Registrati</a></p>
+                    <hr>
+                    <button type="submit" name="login-button" class="control" id="login-button">Accedi</button>
+                    <p>Nuovo? <a href="#" class="mode-switcher">Registrati</a></p>
                 </form>
 
-                <form class="auth-form hidden" id="signup-form" action="..." method="post">
+                <form class="v-box justify-center align-center hidden" id="signup-form" method="post">
                     <h2 class="form-title">Sign up</h2>
-                    <hr class="divider">
+                    <hr>
 
-                    <fieldset class="auth-form-fieldset" id="personal-details">
-                        <input type="text" name="name" data-not-empty placeholder="name" class="control characters-input validable">
-                        <input type="text" name="surname" data-not-empty placeholder="surname" class="control characters-input validable">
-                        <input type="text" name="birthdate" data-date-in-range placeholder="birthdate" class="control date-input validable" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
-                        <input type="button" class="page-switcher control button" value="Next">
+                    <fieldset class="v-box justify-center align-center" id="personal-details">
+                        <input type="text" name="name" data-not-empty placeholder="name" class="control">
+                        <input type="text" name="surname" data-not-empty placeholder="surname" class="control">
+                        <input type="text" name="birthdate" placeholder="birthdate" class="control" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                        <button type="button" class="page-switcher control">Next</button>
                     </fieldset>
                     
-                    <fieldset class="auth-form-fieldset hidden" id="account">
-                        <input type="text" name="username" data-not-empty placeholder="username" class="control characters-input validable">
-                        <input type="email" name="email" data-email-format placeholder="e-mail" class="control characters-input validable">
+                    <fieldset class="v-box justify-center align-center hidden" id="account">
+                        <input type="text" name="username" data-not-empty placeholder="username" class="control">
+                        <input type="email" name="email" data-email-format placeholder="e-mail" class="control">
                         
-                        <input type="password" id="signup-pass" name="password" data-password-format placeholder="password" class="control characters-input validable">
+                        <input type="password" id="signup-pass" name="password" data-password-format placeholder="password" class="control">
                         
-                        <input type="password" name="confirm-password" data-password-identical="signup-pass" placeholder="confirm password" class="control characters-input validable">
+                        <input type="password" name="confirm-password" data-password-identical="signup-pass" placeholder="confirm password" class="control">
                         
-                        <input type="button" class="page-switcher control button" value="Back">
+                        <button type="button" class="page-switcher control">Back</button>
                     </fieldset>
 
                     <p class="error hidden">
@@ -56,14 +60,10 @@
                         <br>- almeno un carattere speciale
                         <br>- minimo 8 caratteri
                     </p>
-                    <hr class="divider">
-                    <input type="submit" name="login-button" value="Registrati" class="control button" id="signup-button">
-                    <p class="note">Hai già un account? <a href="#" class="mode-switcher">Accedi</a></p>
+                    <hr>
+                    <button type="submit" name="login-button" class="control" id="signup-button">Registrati</button>
+                    <p>Hai già un account? <a href="#" class="mode-switcher">Accedi</a></p>
                 </form>
-            </div>
-            <div id="title-container">
-                <h1 id="name">ByteTheGames</h1>
-                <h2 id="motto">By Gamers, For Gamers</h2>
             </div>
         </div>
     </body>

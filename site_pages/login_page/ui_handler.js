@@ -1,4 +1,4 @@
-// Definisci una funzione che "attacca" i listener
+// Definisce una funzione che "attacca" i listener
 export const initUIEvents = () => {
     
     // Switch di modalità

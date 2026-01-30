@@ -1,0 +1,66 @@
+/*Importa le regole di base*/
+@import "../common_resources/css/base.css";
+/*Importa le classi di utilità*/
+@import "../common_resources/css/utility.css";
+/*Importa gli stili dei controlli e dei form*/
+@import "../common_resources/css/forms.css";
+
+/* Nota: gli import seguono un ordine preciso, dal più generale al più specifico.
+A parità di valore di specificità verrebbe conservata l'ultima dichiarazione trovata
+ovvero la più semanticamente specifica*/
+
+body{
+    /*Imposta la pagina come non scrollabile, impostando come dimensioni le dimensioni
+    della viewport e eliminando i margini di default*/
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+}
+
+p{
+    /*Elimina l'interlinea superiore e inferiore che hanno di default i paragrafi*/
+    margin: 0;
+
+    /*Forza il colore del testo*/
+    color: var(--text-light);
+}
+
+#main-container{
+    /*Imposta il padding generale della pagina*/
+    padding: 2rem;
+
+    /*Imposta il pattern di background per lo sfondo, un colore simile per quando
+    l'immagine non è stata ancora completamente caricata*/
+    background-image: url("../common_resources/images/pattern.jpeg");
+    background-repeat: repeat; /* Si ripete sia in orizzontale che in verticale */
+    background-attachment: scroll; /* Di solito i pattern scorrono con la pagina */
+    background-color: var(--bg-dark); /* Fondamentale: un colore scuro di backup */
+}
+
+/*-------------------------------USERNAME (TOP)-------------------------------*/
+
+#account {
+    /*Allinea il testo al centro*/
+    text-align: center;
+
+    /*Imposta il colore del testo*/
+    color: var(--text-light);
+
+    /*Imposta la grandezza del font*/
+    font-size: 3rem;
+}
+
+/*-------------------------------DATA (BOTTOM)-------------------------------*/
+
+#personal-details-container, #account-security-container, #personal-library-container{
+    /*Imposta i bordi della sezione*/
+    border: 2px solid var(--border-color);
+    border-radius: 5px;
+
+    /*Imposta il colore dello sfondo*/
+    background-color: var(--bg-dark);
+
+    /*Imposta il padding*/
+    padding: 2rem;
+}

@@ -309,18 +309,16 @@ class HeaderScroll {
     }
 
     init() {
-        let lastScroll = 0; // variabile non usata ma lasciata per possibile estensione
-
         window.addEventListener('scroll', () => {
             const currentScroll = window.pageYOffset; // posizione verticale corrente
 
-            if (currentScroll <= 0) {
-                this.header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            if (currentScroll > 0) {
+                // Aggiunge la classe scrolled quando l'utente scorre verso il basso
+                this.header.classList.add('scrolled');
             } else {
-                this.header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
+                // Rimuove la classe scrolled quando la visualizzazione torna in alto
+                this.header.classList.remove('scrolled');
             }
-
-            lastScroll = currentScroll; // aggiorna ultimo scroll
         });
     }
 }

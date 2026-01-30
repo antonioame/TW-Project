@@ -1,0 +1,85 @@
+/*Importa le regole di base*/
+@import "base.css";
+
+.control{
+    /*Imposta la dimensione dei controlli*/
+    width: 80%;
+
+    /*Imposta il bordo*/
+    border: 2px solid var(--border-color);
+    border-radius: 5px;
+
+    /*Imposta il padding nei controlli*/
+    padding: 0.5rem;
+
+    /*Imposta la grandezza del font dei controlli*/
+    font-size: 1.5rem;
+}
+
+fieldset > .control{
+    /*Rende i controlli dei fieldset meno larghi*/
+    width: 70%;
+}
+
+.control:disabled {
+    /*Disattiva gli eventi attivabili con il mouse come hover*/
+    pointer-events: none;
+
+    /*Imposta il colore del testo*/
+    color: var(--text-light);
+}
+
+.control:hover, .control:focus{
+    /*Rimuove l'outline di focus di default del browser*/
+    outline: none;
+
+    /*Imposta il colore del bordo*/
+    border-color: var(--primary-color);
+}
+
+form hr{
+    /*Imposta la larghezza del divisore*/
+    width: 80%;
+}
+
+.form-title {
+    /*Imposta la grandezza del titolo del form*/
+    font-size: 2rem;
+
+    /*Imposta il colore del titolo del form*/
+    color: var(--text-light);
+}
+
+button {
+    /*Forza l'allineamento del testo al centro*/
+    text-align: center;
+
+    /*Imposta il colore di sfondo del bottone*/
+    background-color: var(--secondary-color);
+
+    /*Imposta il colore del testo*/
+    color: var(--text-light);
+
+    /*Imposta il cursore su pointer*/
+    cursor: pointer;
+}
+
+button:hover {
+    /*Imposta il colore di sfondo del bottone*/
+    background-color: var(--primary-color);
+}
+
+fieldset{
+    /*Elimina il bordo di default dei fieldset*/
+    border: none;
+    padding: 0;
+    margin: 0;
+
+    /*Sovrascrive il la spaziatura tra gli elementi definita dalle classi di utilità*/
+    gap: 10px;
+}
+
+.control.invalid-value{
+    /*Imposta il colore del bordo per segnalare un controllo con valore non valido*/
+    border-color: red;
+}

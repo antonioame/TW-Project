@@ -3,11 +3,20 @@
     top: 0; /* posiziona in alto */
     left: 0; /* allinea a sinistra */
     right: 0; /* estende a destra */
-    background: rgba(17, 24, 39, 0.95); /* sfondo semi-trasparente */
-    backdrop-filter: blur(10px); /* sfoca contenuto sottostante */
+    background: rgba(17, 24, 39, 0) !important; /* sfondo trasparente di default */
+    backdrop-filter: blur(0px) !important; /* nessun blur di default */
+        /* !important => Impone la massima priorità a una dichiarazione CSS (sovrascrive tutte le altre regole, indipendentemente dalla specificità) */
     z-index: 1000; /* sopra gli altri elementi */
     padding: 1rem 0; /* spaziatura verticale */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* ombra leggera */
+    box-shadow: none !important; /* nessuna ombra (prima dello scorrimento) */
+    transition: all 0.3s ease !important; /* transizione smooth per tutte le proprietà */
+}
+
+/* Header diventa opaco quando si scorre la pagina */
+.header.scrolled {
+    background: rgba(17, 24, 39, 0.95) !important; /* sfondo semi-trasparente dell'header */
+    backdrop-filter: blur(10px) !important; /* sfoca contenuto sottostante */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important; /* ombra più marcata */
 }
 
 .header-container {
