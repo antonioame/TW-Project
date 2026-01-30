@@ -1,0 +1,170 @@
+<?php
+// Include la configurazione del database
+require_once '../common_resources/php/db_config.php';
+
+// Costruisce la query SQL che seleziona i campi e ordina per titolo
+$query = "SELECT 
+    title, 
+    price, 
+    brief_description, 
+    cover_image,
+    playstation_supported, 
+    xbox_supported, 
+    nintendo_supported, 
+    pc_supported,
+    genres,
+    rating,
+    release_date
+FROM games
+ORDER BY title ASC";
+
+// Memorizza il risultato della query in $result
+$result = pg_query($dbconn, $query);
+
+// Se l'esecuzione fallisce, interrompe l'esecuzione mostrando l'errore restituito dal server PostgreSQL
+if (!$result) {
+    die("Errore nella query: " . pg_last_error($dbconn));
+}
+
+// Recupera tutte le righe del result set come array associativo
+    // $games sarà un array di righe oppure `false` se vuoto
+$games = pg_fetch_all($result);
+?>
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo Giochi - GameStore</title>
+    <link rel="stylesheet" href="../common_resources/css/base.css">
+    <link rel="stylesheet" href="../common_resources/css/utility.css">
+    <link rel="stylesheet" href="../main_page/header_not_autenticated_stylesheet.css">
+    <link rel="stylesheet" href="../main_page/footer_stylesheet.css">
+    <link rel="stylesheet" href="products.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <?php // Include il frammento HTML dell'header
+    include_once "../main_page/header_not_autenticated.html"; ?>
+
+    <div class="container">
+        <header class="products-page-header">
+            <h1>Catalogo Giochi</h1>
+            <p class="subtitle">Scopri tutti i nostri titoli disponibili</p>
+        </header>
+
+        <main class="products-grid">
+            <?php // Verifica che array $games non sia vuoto
+            if ($games && count($games) > 0): ?>
+                <?php // Itera su ogni elemento dell'array $games, assegnando la riga corrente a $game
+                foreach ($games as $game): ?>
+                    <article class="game-card" data-game-id="<?php // Stampa il titolo come identificatore della card
+                    echo htmlspecialchars($game['title']); ?>">
+                        <!-- Immagine di sfondo -->
+                        <div class="game-card-background" style="background-image: url('../../<?php // Stampa il percorso dell'immagine di copertina
+                        echo htmlspecialchars($game['cover_image']); ?>');"></div>
+                        
+                        <!-- Overlay scuro per migliorare la leggibilità -->
+                        <div class="game-card-overlay"></div>
+                        
+                        <!-- Contenuto della scheda -->
+                        <div class="game-card-content">
+                            <!-- Header con titolo e prezzo -->
+                            <div class="game-card-header">
+                                <h2 class="game-title"><?php
+                                echo htmlspecialchars($game['title']); ?></h2>
+                                <span class="game-price">€<?php echo number_format($game['price'], 2, ',', ''); /* Formattazione del Prezzo */?></span>
+                            </div>
+
+                            <!-- Descrizione breve -->
+                            <p class="game-description"><?php // Echo della descrizione breve dopo escaping
+                            echo htmlspecialchars($game['brief_description']); ?></p>
+
+                            <!-- Info aggiuntive -->
+                            <div class="game-info">
+                                <?php if ($game['rating']): ?>
+                                    <div class="game-rating">
+                                        <span class="rating-label">Valutazione:</span>
+                                        <span class="rating-value"><?= htmlspecialchars($game['rating']) ?>/100</span>
+                                    </div>
+                                <?php endif; ?>
+
+                                <?php if ($game['genres']): ?>
+                                    <div class="game-genres">
+                                        <?php 
+                                        // Converti l'array PostgreSQL in array PHP
+                                        $genres_string = trim($game['genres'], '{}');
+                                        $genres = explode(',', $genres_string);
+                                        foreach ($genres as $genre): 
+                                            $genre = trim($genre, '"');
+                                        ?>
+                                            <span class="genre-tag"><?= htmlspecialchars($genre) ?></span>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+
+                            <!-- Piattaforme supportate -->
+                            <div class="game-platforms">
+                                <span class="platforms-label">Disponibile su:</span>
+                                <div class="platform-icons">
+                                    <?php if ($game['playstation_supported'] === 't'): ?>
+                                        <img src="../../assets/logo_imgs/playstation_logo_light.png" 
+                                             alt="PlayStation" 
+                                             class="platform-icon"
+                                             title="PlayStation">
+                                    <?php endif; ?>
+                                    
+                                    <?php if ($game['xbox_supported'] === 't'): ?>
+                                        <img src="../../assets/logo_imgs/xbox_logo_light.png" 
+                                             alt="Xbox" 
+                                             class="platform-icon"
+                                             title="Xbox">
+                                    <?php endif; ?>
+                                    
+                                    <?php if ($game['nintendo_supported'] === 't'): ?>
+                                        <img src="../../assets/logo_imgs/nintendo_logo_light.png" 
+                                             alt="Nintendo" 
+                                             class="platform-icon"
+                                             title="Nintendo">
+                                    <?php endif; ?>
+                                    
+                                    <?php if ($game['pc_supported'] === 't'): ?>
+                                        <img src="../../assets/logo_imgs/pc_logo_light.png" 
+                                             alt="PC" 
+                                             class="platform-icon"
+                                             title="PC">
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+
+                            <!-- Bottone di azione -->
+                            <div class="game-card-footer">
+                                <button class="btn-view-details btn-full-width" onclick="viewGameDetails('<?php // Passa il titolo escapato alla funzione JS per la pagina del prodotto
+                                echo htmlspecialchars($game['title']); ?>')">
+                                    Vedi Dettagli
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="no-products">
+                    <p>Nessun gioco disponibile al momento.</p>
+                </div>
+            <?php endif; ?>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <?php include_once "../main_page/footer.html" ?>
+
+    <script src="products.js"></script>
+</body>
+</html>
+
+<?php
+// Chiudi la connessione al database
+pg_close($dbconn);
+?>
