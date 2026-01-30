@@ -83,3 +83,29 @@ fieldset{
     /*Imposta il colore del bordo per segnalare un controllo con valore non valido*/
     border-color: red;
 }
+
+/*Pulsanti distruttivi*/
+button.danger {
+    /*Imposta il colore di background*/
+    background-color: transparent;
+
+    /* Imposta il bordo */
+    border: 1px solid var(--error-color);
+
+    /* Imposta il colore del testo */
+    color: var(--error-color);
+
+    /* Imposta la larghezza minima */
+    min-width: 100px;
+}
+
+button.danger:hover, button.danger:focus {
+    /*Modifica il colore di background*/
+    background-color: var(--error-color);
+
+    /*Modifica il colore del bordo*/
+    border-color: var(--text-light);
+
+    /*Modifica il colore del testo*/
+    color: white;
+}

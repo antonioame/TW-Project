@@ -14,7 +14,7 @@ if (!isset($_SESSION['username'])) {
 $username = $_SESSION['username'];
 
 // Selezioniamo i campi richiesti
-$query = "SELECT name, surname, birthdate, mail, username, password FROM users WHERE username = $1";
+$query = "SELECT name, surname, birthdate, mail, username FROM users WHERE username = $1";
 pg_prepare($dbconn, "get_user_data", $query);
 $result = pg_execute($dbconn, "get_user_data", array($username));
 

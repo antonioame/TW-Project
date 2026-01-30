@@ -49,6 +49,10 @@
     justify-content: end;
 }
 
+.justify-between {
+    justify-content: space-between;
+}
+
 /* Asse incrociato */
 .align-center {
     align-items: center;

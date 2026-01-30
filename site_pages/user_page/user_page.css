@@ -40,6 +40,12 @@ p{
 
 /*-------------------------------USERNAME (TOP)-------------------------------*/
 
+#username-container {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border-color); /* Per separare l'header dal resto */
+    margin-bottom: 20px;
+}
+
 #account {
     /*Allinea il testo al centro*/
     text-align: center;

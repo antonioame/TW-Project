@@ -17,7 +17,7 @@ export const initUIEvents = () => {
     });
 };
 
-function toggleSignUpMode(){
+export function toggleSignUpMode(){
     let loginForm = document.getElementById("login-form");
     let signupForm = document.getElementById("signup-form");
     

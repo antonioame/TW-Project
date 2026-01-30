@@ -1,10 +1,20 @@
 <?php
 session_start();
 require_once '../common_resources/php/db_config.php';
+require_once '../common_resources/php/validators.php'; // Includiamo i validatori
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
+
+    // 1. Validazione Server-side (Sicurezza)
+    if (!validateNotEmpty([$username, $password])) {
+        die("Errore: Compila tutti i campi obbligatori.");
+    }
+
+    if (!validatePasswordFormat($password)) {
+        die("Errore: La password non rispetta i requisiti di sicurezza.");
+    }
 
     $query = "SELECT username, password FROM users WHERE username = $1";
     pg_prepare($dbconn, "check_login", $query);
@@ -15,10 +25,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION['username'] = $row['username'];
             echo "successo: Login autorizzato";
         } else {
-            echo "Password errata. Riprova.";
+            // 2. Messaggio generico per sicurezza
+            echo "Errore: Credenziali non corrette.";
         }
     } else {
-        echo "Utente non trovato.";
+        // 2. Messaggio generico identico al precedente
+        echo "Errore: Credenziali non corrette.";
     }
 }
 ?>

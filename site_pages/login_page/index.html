@@ -15,16 +15,6 @@
                     <h2 class="form-title">Log in</h2> 
                     <input type="text" name="username" data-not-empty placeholder="username" class="control">
                     <input type="password" name="password" data-not-empty data-password-format placeholder="password" class="control">
-
-                    <p class="error hidden">
-                        Compila tutti i campi
-                        <br>Password:
-                        <br>- almeno un numero
-                        <br>- almeno una lettera
-                        <br>- almeno un carattere speciale
-                        <br>- minimo 8 caratteri
-                    </p>
-
                     <hr>
                     <button type="submit" name="login-button" class="control" id="login-button">Accedi</button>
                     <p>Nuovo? <a href="#" class="mode-switcher">Registrati</a></p>
@@ -37,7 +27,7 @@
                     <fieldset class="v-box justify-center align-center" id="personal-details">
                         <input type="text" name="name" data-not-empty placeholder="name" class="control">
                         <input type="text" name="surname" data-not-empty placeholder="surname" class="control">
-                        <input type="text" name="birthdate" placeholder="birthdate" class="control" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                        <input type="text" name="birthdate" data-date-in-range placeholder="birthdate" class="control" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
                         <button type="button" class="page-switcher control">Next</button>
                     </fieldset>
                     
@@ -51,15 +41,6 @@
                         
                         <button type="button" class="page-switcher control">Back</button>
                     </fieldset>
-
-                    <p class="error hidden">
-                        Compila tutti i campi correttamente
-                        <br>Password:
-                        <br>- almeno un numero
-                        <br>- almeno una lettera
-                        <br>- almeno un carattere speciale
-                        <br>- minimo 8 caratteri
-                    </p>
                     <hr>
                     <button type="submit" name="login-button" class="control" id="signup-button">Registrati</button>
                     <p>Hai già un account? <a href="#" class="mode-switcher">Accedi</a></p>

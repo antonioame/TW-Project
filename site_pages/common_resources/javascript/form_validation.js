@@ -1,12 +1,13 @@
 import * as v from "./validators.js";
+import { showToast } from "./alert.js";
 
 export function initValidation() {
     const inputs = document.querySelectorAll("[data-not-empty], [data-email-format], [data-date-in-range], [data-password-format], [data-password-identical]");
     
     inputs.forEach(input => {
-        // Usiamo un array locale o assicuriamoci che sia definito
         input.validations = input.validations || [];
 
+        // Nota: i nomi dei campi nel dataset sono camelCase (es: notEmpty per data-not-empty)
         if ('notEmpty' in input.dataset) {
             input.validations.push(() => v.validateNotNull(input.value));
         }
@@ -26,11 +27,8 @@ export function initValidation() {
         if ('passwordIdentical' in input.dataset) {
             const targetId = input.dataset.passwordIdentical;
             const targetInput = document.getElementById(targetId);
-            // Sicurezza: aggiungi la validazione solo se il target esiste davvero
             if (targetInput) {
                 input.validations.push(() => v.validateIdentical(input.value, targetInput.value));
-            } else {
-                console.warn(`Validation Error: Target #${targetId} non trovato.`);
             }
         }
     });
@@ -39,35 +37,45 @@ export function initValidation() {
 export function isFormValid(form) {
     const formInputs = form.querySelectorAll("[data-not-empty], [data-email-format], [data-date-in-range], [data-password-format], [data-password-identical]");
     
-    // validateAllFields deve restituire true o false
-    const valid = validateAllFields(Array.from(formInputs));
+    // Ora prendiamo l'oggetto con l'esito e il messaggio
+    const result = validateAllFields(Array.from(formInputs));
     
-    if (!valid) {
-        console.log("Validazione fallita, invio bloccato.");
+    if (!result.isValid) {
+        showToast(result.errorMessage, "error");
+        console.log("Validazione fallita:", result.errorMessage);
     }
-    return valid; // Restituisce il risultato per decidere se fare la fetch
+    
+    return result.isValid;
 }
 
 function validateAllFields(fields) {
     let allOk = true;
-    fields.forEach(field => {
-        // Sicurezza: se validations non esiste, consideriamolo un array vuoto
-        const validations = field.validations || [];
-        const isValid = validations.every(fn => fn());
+    let firstErrorFound = "";
 
-        if (!isValid) {
+    fields.forEach(field => {
+        const validations = field.validations || [];
+        let fieldErrorMessage = "";
+
+        for (const validateFn of validations) {
+            const res = validateFn();
+            if (res !== true) {
+                fieldErrorMessage = res; // Salviamo la stringa d'errore (es: "Password troppo corta")
+                break; // Ci fermiamo al primo errore di questo campo
+            }
+        }
+
+        if (fieldErrorMessage !== "") {
             field.classList.add("invalid-value");
             allOk = false;
+            // Salviamo solo il primo errore in assoluto del form per il Toast
+            if (!firstErrorFound) firstErrorFound = fieldErrorMessage;
         } else {
             field.classList.remove("invalid-value");
         }
     });
 
-    // Sicurezza: concatenazione opzionale per evitare crash se manca il form o l'errorMsg
-    const errorMsg = fields[0]?.closest('form')?.querySelector(".error");
-    if (errorMsg) {
-        errorMsg.classList.toggle("hidden", allOk);
-    }
-
-    return allOk;
+    return {
+        isValid: allOk,
+        errorMessage: firstErrorFound
+    };
 }

@@ -1,0 +1,73 @@
+/* Contenitore dei messaggi - posizionato in alto a destra */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none; /* Permette di cliccare ciò che sta sotto se non si tocca il toast */
+}
+
+/* Stile base del Toast */
+.toast {
+    pointer-events: auto; /* Riattiva il click sul toast stesso */
+    min-width: 250px;
+    max-width: 350px;
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    font-family: inherit;
+    font-weight: bold;
+    color: var(--text-light);
+    background-color: var(--bg-dark);
+    
+    /* Bordo laterale */
+    border-left: 5px solid var(--primary-color);
+    
+    /* Ombra profonda per staccarsi dallo sfondo */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 
+                inset 0 0 10px rgba(255, 255, 255, 0.05);
+    
+    /* Animazione di entrata */
+    animation: toast-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    opacity: 0;
+}
+
+/* Variante Errore */
+.toast.error {
+    border-left-color: var(--error-color);
+}
+
+/* Variante Successo */
+.toast.success {
+    border-left-color: var(--secondary-color);
+}
+
+/* Animazione di uscita (aggiunta via JS) */
+.toast.fade-out {
+    animation: toast-out 0.5s ease-in forwards;
+}
+
+/* Keyframes */
+@keyframes toast-in {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-out {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+}

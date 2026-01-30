@@ -12,7 +12,7 @@ export const initUIEvents = () => {
     });
 };
 
-function toggleModifyMode(){
+export function toggleModifyMode(){
     let nameControl = document.getElementById("name");
     let surnameControl = document.getElementById("surname");
     let birthdateControl = document.getElementById("birthdate");
@@ -27,6 +27,12 @@ function toggleModifyMode(){
     birthdateControl.disabled = !birthdateControl.disabled;
     emailControl.disabled = !emailControl.disabled;
 
+    //Pulizia errori
+    const allControls = personalDetailsForm.querySelectorAll(".control");
+    allControls.forEach(control => {
+        control.classList.remove("invalid-value");
+    });
+
     modifyEnabler.textContent = !personalDetailsSaver.classList.contains("hidden") ? "Modifica" : "Annulla";
     if(!personalDetailsSaver.classList.contains("hidden")) personalDetailsForm.reset();
     personalDetailsSaver.classList.toggle("hidden");
@@ -34,12 +40,33 @@ function toggleModifyMode(){
     return;
 }
 
-function toggleChangePasswordMode(){
+export function toggleChangePasswordMode(){
     let changePasswordContainer = document.getElementById("change-password-container");
     let changePasswordEnabler = document.getElementById("change-password-enabler");
+
+    // Se stiamo chiudendo il pannello, puliamo tutto
+    if (!changePasswordContainer.classList.contains("hidden")) {
+        changePasswordForm.reset();
+        changePasswordForm.querySelectorAll(".control").forEach(i => i.classList.remove("invalid-value"));
+    }
 
     changePasswordContainer.classList.toggle("hidden");
     changePasswordEnabler.textContent = changePasswordContainer.classList.contains("hidden") ? "Modifica" : "Annulla";
 
     return;
+}
+
+export function commitNewValues() {
+    const fields = ["name", "surname", "birthdate", "email"];
+    
+    fields.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+            // Trasforma il valore attuale nel valore di default per il prossimo reset()
+            input.defaultValue = input.value;
+        }
+    });
+
+    // Dopo aver salvato i valori, chiudiamo la modalità modifica
+    toggleModifyMode();
 }

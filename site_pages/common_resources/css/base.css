@@ -1,3 +1,6 @@
+/*Importa gli stili degli alert*/
+@import "alert.css";
+
 :root {
     --primary-color: aqua;
     --secondary-color: aquamarine;
