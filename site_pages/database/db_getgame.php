@@ -2,7 +2,7 @@
 require_once "db_connection.php"; //stabilisci la connessione
 
 // $title = $_GET['title']; // ottieni il titolo da un'interazione con l'utente
-// $title = "Placeholder";
+$title = "Call of Duty: Black Ops 7";
 
 $query = "SELECT * FROM games WHERE title = $1";
 pg_prepare($db, "getgame", $query);                 // prepara la query parametrizzata per evitare una SQL injection
