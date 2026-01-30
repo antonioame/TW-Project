@@ -36,8 +36,8 @@
 
 /* Sizing per immagine del logo */
 .logo-img {
-    width: 48px; /* larghezza immagine */
-    height: 48px; /* altezza immagine */
+    width: 80px; /* larghezza immagine */
+    height: 80px; /* altezza immagine */
     object-fit: contain; /* mantiene proporzioni */
     display: inline-block; /* comportamento inline */
 }
