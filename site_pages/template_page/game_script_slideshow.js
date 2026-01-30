@@ -1,10 +1,11 @@
 // + Logica di scorrimento dello slideshow
 const focusImg = document.querySelector('.slideshow-focus img');
+const focusVideo = document.querySelector('.slideshow-focus video');
 
 const track = document.querySelector('.slideshow-track');
 const cards = document.querySelectorAll('.slideshow-card');
 const prevBtn = document.querySelector('.prev');
-const nextBrn = document.querySelector('.next');
+const nextBtn = document.querySelector('.next');
 
 // Quando viene caricata la pagina, la prima carta da sinistra deve 
 // essere selezionata
@@ -64,11 +65,28 @@ function updateFocusedCard() {
   
   // Se l'elemento corrente non è nullo, allora aggiungi la classe che lo
   // evidenzia
-  if(currElem) {
-    currElem.classList.add('card-focused');
-    
-    // Cambia immagine in focus ogni volta che cambia l'elemento selezionato
-    focusImg.src = currElem.querySelector('.card-content img').src;
+  if(!currElem) return;
+
+  currElem.classList.add('card-focused');
+
+  if(currElem.classList.contains('video')) {
+    focusImg.classList.add('focus-hidden');
+    focusVideo.classList.remove('focus-hidden');
+
+    const sourceElem = currElem.querySelector('source');
+    if(sourceElem) {
+      focusVideo.querySelector('source').src = sourceElem.src;
+      focusVideo.load();
+      focusVideo.play();
+    }
+  } else {
+    focusImg.classList.remove('focus-hidden');
+    focusVideo.classList.add('focus-hidden');
+    focusVideo.pause();
+
+    const imgElm = currElem.querySelector('img');
+    if(imgElm)
+      focusImg.src = imgElm.src;
   }
 }
 
@@ -80,7 +98,7 @@ prevBtn.addEventListener('click', () => {
   } 
 });
 
-nextBrn.addEventListener('click', () => {
+nextBtn.addEventListener('click', () => {
   if(currIndex+1 < cards.length) {
     currIndex++;
     updateFocusedCard();
