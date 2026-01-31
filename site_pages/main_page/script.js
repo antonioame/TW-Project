@@ -191,12 +191,12 @@ class SearchBar {
         });
     }
 
-    // Esegue azione di ricerca minimale (placeholder per integrazione reale)
+    // Reindirizza alla pagina catalogo con la query di ricerca
     handleSearch() {
         const query = this.searchBar.value.trim();
         if (query) {
-            console.log('Ricerca per:', query); // log di debug
-            alert(`Ricerca per: "${query}"`); // notifica semplice
+            // Reindirizza alla pagina catalogo con parametro search (Metodo GET)
+            window.location.href = `../products/products.php?search=${encodeURIComponent(query)}`;
         }
     }
 }

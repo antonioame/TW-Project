@@ -42,10 +42,29 @@ document.addEventListener('DOMContentLoaded', function() {
             if (genreFilter) {
                 genreFilter.classList.add('active');
             }
-            
-            // Applica il filtro alla visualizzazione
-            filterGames();
         }
+    }
+    
+    // Verifica se è stata passata una query di ricerca iniziale via URL (Metodo GET)
+    const initialSearchElement = document.getElementById('initialSearch');
+    if (initialSearchElement) {
+        const initialSearchQuery = initialSearchElement.getAttribute('data-search');
+        
+        if (initialSearchQuery) {
+            // Imposta la query di ricerca
+            searchQuery = initialSearchQuery.toLowerCase();
+            
+            // Imposta il valore nella barra di ricerca
+            const searchBar = document.querySelector('.search-bar');
+            if (searchBar) {
+                searchBar.value = initialSearchQuery;
+            }
+        }
+    }
+    
+    // Applica i filtri se presenti (genere o ricerca)
+    if (selectedGenres.length > 0 || searchQuery) {
+        filterGames();
     }
 });
 
