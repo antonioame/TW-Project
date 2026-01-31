@@ -1,0 +1,94 @@
+/* Componente Barra di Ricerca */
+
+/* Contenitore della barra di ricerca */
+.search-container {
+    /* Abilita il posizionamento assoluto per il bottone interno */
+    position: relative;
+    /* Imposta larghezza al 70% del contenitore padre */
+    width: 70%;
+    /* Centra il componente orizzontalmente */
+    margin: 0 auto;
+}
+
+/* Spazio per input di ricerca */
+.search-bar {
+    /* Occupa l'intera larghezza del contenitore */
+    width: 100%;
+    /* Padding: riserva spazio a destra per ospitare il bottone di ricerca */
+    padding: 1.25rem 4rem 1.25rem 1.5rem;
+    /* Dimensione del testo all'interno dell'input */
+    font-size: 1.1rem;
+    /* Rimuove il bordo predefinito */
+    border: none;
+    /* Angoli arrotondati */
+    border-radius: 50px;
+    /* Sfondo bianco e semi-trasparente */
+    background: rgba(255, 255, 255, 0.95);
+    /* Effetto blur al background */
+    backdrop-filter: blur(10px);
+    /* Ombra sottile intorno all'input */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    /* Rimuove l'outline predefinito al focus */
+        /* outline = bordo di colore che il browser aggiunge quando un elemento riceve il focus */
+    outline: none;
+    /* Transizioni fluide (per colore e ombra) */
+    transition: all 0.3s ease;
+}
+
+/* Stato focus dell'input */
+.search-bar:focus {
+    /* Aumenta l'ombra con colore primario al focus */
+    box-shadow: 0 10px 50px rgba(99, 102, 241, 0.4);
+    /* Sfondo completamente opaco al focus */
+    background: rgba(255, 255, 255, 1);
+}
+
+/* Bottone di ricerca */
+.search-btn {
+    /* Posiziona il bottone in modo assoluto rispetto al contenitore */
+    position: absolute;
+    /* Distanza dal bordo destro dell'input */
+    right: 8px;
+    /* Posiziona verticalmente nel mezzo */
+    top: 50%;
+    /* Trasla l'elemento verso l'alto (del 50% della sua altezza) per allinearlo al centro */
+    transform: translateY(-50%);
+    /* Colore di sfondo primario */
+    background: #6366f1;
+    /* Rimuove il bordo predefinito del bottone */
+    border: none;
+    /* Dimensione della larghezza del bottone */
+    width: 45px;
+    /* Dimensione dell'altezza del bottone */
+    height: 45px;
+    /* Rende il bottone perfettamente circolare */
+    border-radius: 50%;
+    /* Usa flexbox per allineare l'icona internamente */
+    display: flex;
+    /* Centra verticalmente il contenuto */
+    align-items: center;
+    /* Centra orizzontalmente il contenuto */
+    justify-content: center;
+    /* Cambia il cursore al passaggio del mouse */
+    cursor: pointer;
+    /* Anima le transizioni di colore e scala */
+    transition: all 0.3s ease;
+}
+
+/* Icona SVG dentro il bottone */
+.search-btn svg {
+    /* Imposta la larghezza dell'icona */
+    width: 20px;
+    /* Imposta l'altezza dell'icona */
+    height: 20px;
+    /* Rende l'icona bianca */
+    color: white;
+}
+
+/* Stato hover del bottone */
+.search-btn:hover {
+    /* Applica un colore più scuro al passaggio del mouse */
+    background: #4f46e5;
+    /* Centra rispetto alla linea verticale e ingrandisce il bottone */
+    transform: translateY(-50%) scale(1.1);
+}

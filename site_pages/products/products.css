@@ -57,6 +57,14 @@ body {
     font-weight: 300;
 }
 
+/* ===== BARRA DI RICERCA ===== */
+/* Adattamento della barra di ricerca per la pagina dei prodotti */
+.products-page-header .search-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 3rem auto 1rem auto;
+}
+
 /* ===== FILTRI GENERE ===== */
 /* contenitore griglia per i filtri di genere */
 .genre-filters {
