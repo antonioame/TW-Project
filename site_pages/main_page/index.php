@@ -1,4 +1,7 @@
 <?php
+// Avvia la sessione per verificare se l'utente è loggato
+session_start();
+
 // Include il file di connessione al database PostgreSQL
 require_once __DIR__ . "/../database/db_connection.php";
 
@@ -46,10 +49,22 @@ function getTrailerPath($coverImagePath) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ByteTheGames - By Gamers. For Gamers.</title>
     <link rel="stylesheet" href="styles.css">
+    <!-- Include il frammento HTML dell'header appropriato in base allo stato di login dell'utente (per la sessione corrente) -->
+    <?php if (isset($_SESSION['username'])): ?>
+        <link rel="stylesheet" href="header_autenticated_stylesheet.css">
+    <?php else: ?>
+        <link rel="stylesheet" href="header_not_autenticated_stylesheet.css">
+    <?php endif; ?>
 </head>
 <body>
     <!-- HEADER -->
-    <?php include_once "./header_not_autenticated.html" ?>
+    <?php 
+    if (isset($_SESSION['username'])) {
+        include_once "./header_autenticated.php";
+    } else {
+        include_once "./header_not_autenticated.html";
+    }
+    ?>
 
     <!-- SEZIONE PRINCIPALE CON VIDEO IN BACKGROUND -->
     <section class="hero">

@@ -1,4 +1,7 @@
 <?php
+// Avvia la sessione per verificare se l'utente è loggato
+session_start();
+
 // Include la configurazione del database
 require_once '../common_resources/php/db_config.php';
 
@@ -39,14 +42,24 @@ $games = pg_fetch_all($result);
     <title>Catalogo Giochi - GameStore</title>
     <link rel="stylesheet" href="../common_resources/css/base.css">
     <link rel="stylesheet" href="../common_resources/css/utility.css">
-    <link rel="stylesheet" href="../main_page/header_not_autenticated_stylesheet.css">
+    <?php if (isset($_SESSION['username'])): ?>
+        <link rel="stylesheet" href="../main_page/header_autenticated_stylesheet.css">
+    <?php else: ?>
+        <link rel="stylesheet" href="../main_page/header_not_autenticated_stylesheet.css">
+    <?php endif; ?>
     <link rel="stylesheet" href="../main_page/footer_stylesheet.css">
     <link rel="stylesheet" href="products.css">
 </head>
 <body>
     <!-- HEADER -->
-    <?php // Include il frammento HTML dell'header
-    include_once "../main_page/header_not_autenticated.html"; ?>
+    <?php 
+    // Include il frammento HTML dell'header appropriato in base allo stato di login
+    if (isset($_SESSION['username'])) {
+        include_once "../main_page/header_autenticated.php";
+    } else {
+        include_once "../main_page/header_not_autenticated.html";
+    }
+    ?>
 
     <div class="container">
         <header class="products-page-header">
