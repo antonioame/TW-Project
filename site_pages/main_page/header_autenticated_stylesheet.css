@@ -2,15 +2,15 @@
 
 /* ===== STILI SPECIFICI PER HEADER DELL'UTENTE AUTENTICATO ===== */
 
-/* Bottone Catalogo */
-.btn-catalog {
+/* Bottone Carrello */
+.btn-cart {
     background: transparent; /* sfondo trasparente */
     color: var(--text-light); /* testo chiaro */
     border: 2px solid transparent; /* bordo invisibile di default */
 }
 
 /* Proprietà on hover */
-.btn-catalog:hover {
+.btn-cart:hover {
     border-color: var(--primary-color); /* bordo visibile */
     color: var(--primary-color); /* cambia colore testo */
 }

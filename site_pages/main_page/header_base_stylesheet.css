@@ -60,7 +60,7 @@
 /* Stile base per tutti i bottoni dell'header */
 .btn-registrati,
 .btn-login,
-.btn-catalog,
+.btn-cart,
 .btn-profile,
 .btn-logout {
     padding: 0.75rem 1.5rem; /* spaziatura interna */
@@ -88,7 +88,7 @@
     /* Riduce il padding e la dimensione del testo di tutti i bottoni su schermi piccoli */
     .btn-registrati,
     .btn-login,
-    .btn-catalog,
+    .btn-cart,
     .btn-profile,
     .btn-logout {
         padding: 0.5rem 1rem;
