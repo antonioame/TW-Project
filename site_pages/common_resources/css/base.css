@@ -9,6 +9,7 @@
     --text-light: white;
     --text-dark: black;
     --border-color: darkgray;
+    --bg-dark-translucent: #111111AA;
 }
 
 * {

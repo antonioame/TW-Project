@@ -53,10 +53,6 @@ p{
 /*---------------------------TITLE (CENTER)----------------------------*/
 
 #title-container{
-    /*Sovrascrive l'allineamento dei figli definito dalle classi di utilità*/
-    align-items: start;    /* orizzontalmente */
-    justify-content: space-around; /* verticalmente */
-    
     /*Imposta il padding*/
     padding: 2rem;
 }
@@ -68,27 +64,101 @@ p{
 }
 
 #main-logo {
-    width: 120px; /* Logo più grande e d'impatto */
+    width: 240px; /* Logo più grande e d'impatto */
     height: auto;
     /* Rende il logo "nitido" se è una piccola immagine pixel art */
     image-rendering: pixelated; 
 }
 
-#name {
-    font-family: 'Press Start 2P', cursive;
-    font-size: 3rem; /* Molto più grande */
-    color: var(--primary-color);
-    text-shadow: 5px 5px 0px #000; /* Ombra netta stile retro */
-    margin: 0;
+/*---------------------------TITLE (CENTER)----------------------------*/
+
+/* Rimuove lo stile di default dei link */
+#logo-link {
+    text-decoration: none;
+    color: inherit; /* Mantiene i colori che hai già impostato per #name */
+    display: inline-block; /* Fondamentale per far sì che il link avvolga correttamente il contenuto */
+    cursor: pointer;
 }
 
+/* Effetto opzionale al passaggio del mouse sul logo */
+#logo-link:hover {
+    filter: brightness(1.2) drop-shadow(0 0 5px var(--primary-color));
+    transition: all 0.3s ease;
+}
+
+#logo-link:not(:hover) {
+    filter: brightness(1.2) drop-shadow(0 0 0 var(--primary-color));
+    transition: all 0.3s ease;
+}
+
+/* Impedisce che il nome cambi colore se cliccato */
+#logo-link:visited {
+    color: inherit;
+}
+
+#name {
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 3rem;
+    color: var(--primary-color);
+    text-shadow: 5px 5px 0px #000;
+    margin: 0;
+
+    /* Configurazione Layout */
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 4px solid var(--primary-color);
+    
+    /* Aggiungi qui il tuo letter-spacing */
+    letter-spacing: 0.2ch;
+
+    /* L'animazione usa max-content per conoscere la larghezza reale finale */
+    width: 0;
+    animation: 
+        typing 2s steps(12, end) forwards, 
+        blink-caret 0.75s step-end infinite;
+}
+
+/* Rende il motto invisibile all'inizio e lo fa apparire dopo il nome */
 #motto {
     font-family: 'Press Start 2P', cursive;
-    font-size: 1.2rem; /* Il motto deve restare più piccolo del nome */
-    color: var(--accent-color, #ff00ff); /* Un colore vivace (es. magenta o verde) */
+    font-size: 1.2rem;
+    color: var(--accent-color, #ff00ff);
     text-shadow: 3px 3px 0px #000;
     margin-top: 20px;
-    letter-spacing: 2px;
+
+    /*Per centrare il testo*/
+    width: 100%;
+    text-align: center;
+
+    opacity: 0;
+    animation: fadeInMotto 0.5s ease-out forwards;
+    animation-delay: 2.2s; /* Parte subito dopo la fine della battitura */
+}
+
+/* --- ANIMAZIONI --- */
+
+@keyframes typing {
+    from { width: 0; }
+    /* max-content dice al browser: "prendi tutta la larghezza che ti serve" */
+    to { width: 14.4ch; } 
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--primary-color); }
+}
+
+@keyframes fadeInMotto {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
 }
 
 /*---------------------------LOGIN (RIGHT)-----------------------------*/
@@ -98,7 +168,7 @@ p{
     padding: 2rem;
 
     /*Imposta lo sfondo*/
-    background-color: var(--bg-dark);
+    background-color: var(--bg-dark-translucent);
 
     /*Imposta la larghezza minima*/
     min-width: 30%;
