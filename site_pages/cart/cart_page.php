@@ -17,34 +17,14 @@
         tutte le icone sono che sono incluse in questa libreria vengono richiamate
         con la classe generale "fa" e poi un'altra classe come ad esempio "fa-cart-plus"-->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        
-        <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_base_stylesheet.css" ?>">
-        <?php if(!isset($_SESSION['username'])) : ?>
-            <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_not_autenticated_stylesheet.css" ?>">
-        <?php 
-            endif;
-            if(isset($_SESSION['username'])) :
-        ?>
-            <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_autenticated_stylesheet.css" ?>">
-        <?php endif; ?>
-
         <link type="text/css" rel="stylesheet" href="./cart_stylesheet.css">
-        
-        <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/footer_stylesheet.css" ?>">
+        <script type="module" src="pay-btn-handler.js" defer></script>
+        <link rel="stylesheet" href="..\common_resources\css\alert.css">
+
     </head>
     <body>
 
         <div class="base-layer">
-            
-            <!-- HEADER -->
-            <?php  
-                if(!isset($_SESSION['username'])) {
-                    include_once $pathToWorkingDirectory . "site_pages/main_page/header_not_autenticated.html"; 
-                } else {
-                    include_once $pathToWorkingDirectory . "site_pages/main_page/header_autenticated.php";
-                }
-            ?>
-
             <section class="body-section">
 
                 <div class="navigation-section">
