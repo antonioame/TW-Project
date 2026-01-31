@@ -22,6 +22,9 @@ p {
     min-height: 100vh;
     background-color: var(--bg-dark);
 
+    /*Padding per non far sovrapporre l'header*/
+    padding-top: 6rem;
+
     /* Sintassi combinata: ImmaginePersonaggio Posizione / Dimensione Ripetizione Attachment, Pattern... */
     background: 
         url("../../assets/site_media/user_page_image.webp") right bottom / contain no-repeat fixed,

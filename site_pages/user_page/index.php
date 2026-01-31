@@ -2,11 +2,15 @@
 <html>
     <head>
         <link rel="stylesheet" href="user_page.css">
+        <link rel="stylesheet" href="..\main_page\header_autenticated_stylesheet.css">
+        <link rel="stylesheet" href="..\main_page\footer_stylesheet.css">
         <script type="module" src="user_page_init.js" defer></script>
     </head>
     <body>
+        <?php include '..\main_page\header_autenticated.php'; ?>
+
         <div class="v-box full justify-start" id="main-container">
-            <div id="username-container" class="h-box justify-between align-center">
+            <div id="username-container" class="h-box justify-between align-center hidden">
                 <h2 id="account"></h2>
                 <form id="logout-form">
                     <button class="control danger" type="submit">Logout</button>
@@ -49,5 +53,7 @@
 
             </div>
         </div>
+
+        <?php include '..\main_page\footer.html'; ?>
     </body>
 </html>

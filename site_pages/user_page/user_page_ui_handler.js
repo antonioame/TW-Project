@@ -43,6 +43,7 @@ export function toggleModifyMode(){
 export function toggleChangePasswordMode(){
     let changePasswordContainer = document.getElementById("change-password-container");
     let changePasswordEnabler = document.getElementById("change-password-enabler");
+    let changePasswordForm = document.getElementById("account-security-form");
 
     // Se stiamo chiudendo il pannello, puliamo tutto
     if (!changePasswordContainer.classList.contains("hidden")) {
