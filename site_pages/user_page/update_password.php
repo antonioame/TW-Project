@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . '/../common_resources/php/database/db_connection.php';
+require_once '../common_resources/php/database/db_connection.php';
 require_once '../common_resources/php/validators.php';
 
 if (!isset($_SESSION['username'])) {
@@ -24,15 +24,15 @@ if (!validateIdentical($new_pw, $confirm_pw)) {
 }
 
 $query = "SELECT password FROM users WHERE username = $1";
-pg_prepare($dbconn, "get_pw", $query);
-$result = pg_execute($dbconn, "get_pw", array($username));
+pg_prepare($db, "get_pw", $query);
+$result = pg_execute($db, "get_pw", array($username));
 $row = pg_fetch_assoc($result);
 
 if ($row && password_verify($old_pw, $row['password'])) {
     $hashed_pw = password_hash($new_pw, PASSWORD_DEFAULT);
     $update_query = "UPDATE users SET password = $1 WHERE username = $2";
-    pg_prepare($dbconn, "set_pw", $update_query);
-    $update_result = pg_execute($dbconn, "set_pw", array($hashed_pw, $username));
+    pg_prepare($db, "set_pw", $update_query);
+    $update_result = pg_execute($db, "set_pw", array($hashed_pw, $username));
 
     if ($update_result) {
         echo "successo: Password aggiornata con successo";

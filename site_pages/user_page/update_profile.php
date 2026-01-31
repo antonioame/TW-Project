@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . '/../common_resources/php/database/db_connection.php';
+require_once '../common_resources/php/database/db_connection.php';
 require_once '../common_resources/php/validators.php'; // Includiamo i validatori
 
 if (!isset($_SESSION['username'])) {
@@ -25,8 +25,8 @@ if ($birthdate && !validateDateInRange($birthdate)) {
 }
 
 $query = "UPDATE users SET name = $1, surname = $2, birthdate = $3, mail = $4 WHERE username = $5";
-pg_prepare($dbconn, "update_user", $query);
-$result = @pg_execute($dbconn, "update_user", array($name, $surname, $birthdate, $mail, $username));
+pg_prepare($db, "update_user", $query);
+$result = @pg_execute($db, "update_user", array($name, $surname, $birthdate, $mail, $username));
 
 if ($result) {
     echo "successo: Profilo aggiornato correttamente";

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . '/../common_resources/php/database/db_connection.php';
+require_once '../common_resources/php/database/db_connection.php';
 require_once '../common_resources/php/validators.php'; // Includiamo i validatori
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -17,8 +17,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     $query = "SELECT username, password FROM users WHERE username = $1";
-    pg_prepare($dbconn, "check_login", $query);
-    $result = pg_execute($dbconn, "check_login", array($username));
+    pg_prepare($db, "check_login", $query);
+    $result = pg_execute($db, "check_login", array($username));
 
     if ($row = pg_fetch_assoc($result)) {
         if (password_verify($password, $row['password'])) {

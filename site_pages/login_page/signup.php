@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../common_resources/php/database/db_connection.php';
+require_once '../common_resources/php/database/db_connection.php';
 require_once '../common_resources/php/validators.php';
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -37,10 +37,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // 3. Tentativo di inserimento nel DB
     $query = "INSERT INTO users (name, surname, birthdate, username, mail, password) VALUES ($1, $2, $3, $4, $5, $6)";
-    $prep = pg_prepare($dbconn, "insert_user", $query);
+    $prep = pg_prepare($db, "insert_user", $query);
     
     // Usiamo @ per gestire l'errore manualmente senza warning di PHP
-    $result = @pg_execute($dbconn, "insert_user", array($name, $surname, $birthdate, $username, $email, $hashedPassword));
+    $result = @pg_execute($db, "insert_user", array($name, $surname, $birthdate, $username, $email, $hashedPassword));
 
     if ($result) {
         echo "successo: Registrazione completata! Ora puoi accedere.";
