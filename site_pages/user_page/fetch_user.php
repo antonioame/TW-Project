@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-$_SESSION['username'] = 'Shuzer07'; //Test per il caricamento dati
+//$_SESSION['username'] = 'Shuzer07'; //Test per il caricamento dati
 
 header('Content-Type: application/json'); // Comunica al browser che inviamo JSON
 require_once '../common_resources/php/database/db_connection.php';
