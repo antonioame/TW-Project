@@ -48,6 +48,10 @@ function getTrailerPath($coverImagePath) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ByteTheGames - By Gamers. For Gamers.</title>
+    <!-- Jersey 10 per il nome del sito (da Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <!-- Include il frammento HTML dell'header appropriato in base allo stato di login dell'utente (per la sessione corrente) -->
     <?php if (isset($_SESSION['username'])): ?>
@@ -164,7 +168,8 @@ function getTrailerPath($coverImagePath) {
     </section>
 
     <!-- SEZIONE CATEGORIE -->
-    <section class="browse-categories">
+    <section class="browse-categories" id="browse-categories">
+        <!-- id "browse-categories" permette l'ancoraggio dal footer -->
         <h2 class="section-title">Sfoglia per categoria</h2>
         <div class="categories-grid">
             <a href="../products/products.php?genre=Action" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/action.png');">

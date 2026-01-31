@@ -45,8 +45,9 @@
 }
 
 .site-name {
-    font-size: 1.5rem; /* dimensione testo (nome sito) */
-    font-weight: 700; /* grassetto */
+    font-size: 2.5rem; /* dimensione testo (nome sito) */
+    font-weight: 400; /* peso del font Jersey 10 */
+    font-family: 'Jersey 10', sans-serif; /* font retro-style con fallback */
     color: var(--text-light); /* colore testo */
 }
 

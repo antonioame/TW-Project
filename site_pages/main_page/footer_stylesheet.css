@@ -46,7 +46,9 @@
 }
 
 .footer-logo h3 {
-    font-size: 1.5rem;
+    font-size: 2rem;
+    font-family: 'Jersey 10', sans-serif;
+    font-weight: 400;
 }
 
 /* Sizing per immagine del logo */
