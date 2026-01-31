@@ -1,18 +1,18 @@
 <?php
 require_once "db_connection.php"; //stabilisci la connessione
 
-// $title = "Call of Duty: Black Ops 7";
+$title = "Call of Duty: Black Ops 7";
 
 // Ottiene il titolo dal parametro GET
-if (!isset($_GET['title'])) {
+/*if (!isset($_GET['title'])) {
     die("Errore: titolo del gioco non specificato");
 }
 
-$title = $_GET['title'];
+$title = $_GET['title'];*/
 
-$query = "SELECT * FROM games WHERE title = $1";
-pg_prepare($db, "getgame", $query);                 // prepara la query parametrizzata per evitare una SQL injection
-$result = pg_execute($db, "getgame", [$title]);     // esegue la query
+$query = "SELECT * FROM games WHERE title = $1;";
+pg_prepare($db, "getGame", $query);                 // prepara la query parametrizzata per evitare una SQL injection
+$result = pg_execute($db, "getGame", [$title]);     // esegue la query
 $game = pg_fetch_assoc($result);                    // recupera la riga e la converte in array associativo
 
 if(!$game) {

@@ -1,7 +1,11 @@
 <?php
+    session_start();
     include_once "../database/db_getgame.php"; // carica i dati del gioco
 
     $pathToWorkingDirectory = "../../";
+    $pathRelativeToCartHandler = "site_pages/cart/cart_handler.php";
+
+    $_SESSION['username'] = 'vecio';
 ?>
 <!DOCTYPE html>
 <html>
@@ -49,6 +53,21 @@
         <script src="game_script_slideshow.js"></script>
         <script src="game_script_platforms.js"></script>
         <script src="game_script_popup.js"></script>
+        <script>
+            // Al fine di essere aggiornato del numero di elementi presenti all'interno del
+            // carrello, deve essere ricaricata la pagina. Tuttavia, dopo essere stata ricaricata
+            // la pagina deve mostrare il popup di confermata aggiunta al carrello
+            <?php 
+                if(isset($_SESSION['show-popup']) && $_SESSION['show-popup']) :
+            ?>
+            document.addEventListener('DOMContentLoaded', function() {
+                showPopup();
+            });
+            <?php
+                unset($_SESSION['show-popup']);
+                endif;
+            ?>
+        </script>
         
     </body>
 </html>

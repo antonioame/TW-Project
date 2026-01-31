@@ -5,9 +5,21 @@
         // Tuttavia in base a se l'utente è loggato o meno allora deve
         // essere presentato un popup diverso
 
-        //Supponiamo l'utente autenticato
-        
+        //Utente non autenticato
+        if(!isset($_SESSION['username'])) :
+    ?>
 
+    <h2>ALT! Non sei un utente autenticato</h2>
+    <div class="popup-actions">
+        <div id="close-button" onclick="closePopup()">&times;</div>
+        <button id="signup-button" onclick="window.location.href = '<?php echo $pathToWorkingDirectory . 'site_pages/login_page/login_page.html?signup' ?>'" >Registrati</button>
+        <button id="login-button" onclick="window.location.href = '<?php echo $pathToWorkingDirectory . 'site_pages/login_page/login_page.html' ?>'" >Effettua il login</button>
+    </div>
+
+    <!-- Ulteriore modo per circonadare codice html in php, senza abusare di echo -->
+    <?php 
+        endif; 
+        if(isset($_SESSION['username'])) :
     ?>
 
     <h2>Il gioco è stato inserito nel carrello!</h2>
@@ -26,7 +38,10 @@
     </div>
     <div class="popup-actions">
         <div id="close-button" onclick="closePopup()">&times;</div>
-        <button id="continue-shopping-button">Fai altri acquisti</button>
-        <button id="go-to-cart-button">Vai al carrello (numero)</button>
+        <button id="continue-shopping-button" onclick="closePopup()">Fai altri acquisti</button>
+        <button id="go-to-cart-button" onclick="window.location.href = '<?php echo $pathToWorkingDirectory . 'site_pages/cart/cart_page.php' ?>'">Vai al carrello (<?php echo isset($_SESSION['carrello']) ? count($_SESSION['carrello']) : 0; ?>)</button>
     </div>
+
+    <!-- Ulteriore modo per circonadare codice html in php, senza abusare di echo -->
+    <?php endif; ?>
 </div>

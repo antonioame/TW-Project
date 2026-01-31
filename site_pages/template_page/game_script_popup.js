@@ -28,4 +28,15 @@ function closePopup() {
     unlockPage();
 }
 
+// Aggiungi dalla parte client il path dell'immagine della piattaforma selezionata
+const addToCartForm = document.getElementById('add-to-cart-form');
+addToCartForm.addEventListener('submit', function() {
+    const selectedPlatform = document.querySelector('.platform.selected img');
+    
+    if(selectedPlatform) {
+        document.getElementsByName('selected-platform').value = selectedPlatform.src;
+    }
+});
+
+
 

@@ -1,0 +1,215 @@
+/* GENERAL STYLE */
+@import url(../main_page/general_style.css);
+@import url(..//template_page/game_stylesheet.css);
+
+/* HEADER NON AUTETICATO */
+@import url(../main_page/header_not_autenticated_stylesheet.css);
+
+/* FOOTER */
+@import url(../main_page/footer_stylesheet.css);
+
+.navigation-section {
+    text-align: right;
+}
+
+#return-to-main-page-btn {
+    margin: 15px 20px 10px auto;
+    padding: 10px;
+    border-radius: 8px;
+
+    background-color: var(--primary-color);
+
+    border: 3px solid rgba(0,0,0,0); 
+}
+
+#return-to-main-page-btn:hover {
+    border: 3px solid var(--text-light);
+    color: var(--text-light);
+}
+
+#return-to-main-page-btn:hover {
+    border: 3px solid var(--text-light);
+    color: var(--text-light);
+}
+
+.main-container {
+    display: flex;
+    flex-direction: row;
+}
+
+.main-container h2 {
+    color: var(--text-light)
+}
+
+.cart-container {
+    flex: 5;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+.cart-entry {
+    display: flex;
+    flex-direction: row;
+    height: 130px;
+
+    
+    background-color: var(--overlay-dark);
+}
+
+.cart-entry-cover-image {
+    border: 5px solid var(--primary-color);
+    height: 100%;
+    width: auto;
+}
+
+.cart-entry-brief {
+    flex: 3;  
+    padding-top: 20px;
+    height: 100%;
+}
+
+.cart-entry-platform-image {
+    margin: 1rem auto 1rem 1rem;
+    height: 30%;
+}
+
+#remove-btn {
+    margin: 45px 10px 45px 10px;
+    padding: 10px;
+    border-radius: 15px;
+    background-color: var(--primary-color);
+    box-sizing: border-box;
+    
+    /* per evitare problemi di ridimensionamento quando 
+    passiamo con il cursore sopra la bottone impostiamo
+    un bordo invisibile di 3px */
+    border: 3px solid rgba(0,0,0,0); 
+}
+
+#remove-btn:hover {
+    border: 3px solid var(--text-light);
+    color: var(--text-light);
+}
+
+#remove-btn:active {
+    border: 3px solid var(--text-light);
+    color: var(--text-light);
+}
+
+.cart-entry-price {
+    flex: 1;    /* prendi lo spazio rimasto dall'immagine e dal brief */
+    text-align: center;     /* centra orizzontalmente */
+    align-content: center;  /* centra verticalmente */
+    color: var(--text-light);
+    background-color: var(--grey);
+
+    margin: 30px;
+    border-radius: 10px;
+}
+
+.buying-section {
+    flex: 1;
+    width: 100%;
+
+    margin-right: 15px;
+}
+
+.buying-subsection {
+    background-color: var(--overlay-dark);
+    padding: 5px 10px 20px 10px;
+}
+
+.price-entry {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.game-name {
+    padding-top: 10px;
+}
+
+.single-price {
+    text-align: right;
+}
+
+.total-price-container {
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+}
+
+.total-price-container span {
+    margin-left: auto;
+    margin-right: 10px;
+    text-align: center;
+}
+
+.pay-btn-container {
+    text-align: center;
+}
+
+#pay-btn {
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* RESPONSIVE */
+/* Quando la dimensione dello schermo è uguale o più piccola in larghezza di
+768, applica anche i seguenti stili che sovrascrivono alcune proprietà precedenti*/
+@media (max-width: 768px) {
+    .main-container {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .cart-entry-price {
+        padding-left: 20px;
+        padding-right: 20px;
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .body-section {
+        margin-left: 2%;
+        margin-right: 2%;
+    }
+
+    .cart-entry-platform-image {
+        margin-top: 0.5rem;
+    }
+
+    .buying-subsection {
+        background-color: var(--overlay-dark);
+        padding: 5px 2px 20px 2px;
+        margin: 15px;
+    }
+
+    .price-entry {
+        display: flex;
+        flex-wrap: nowrap;
+
+        text-align: center;
+    }
+
+    .game-name {
+        padding-top: 0px;
+        margin-left: 20px;
+
+    }
+
+    .single-price {
+        margin-left: auto;
+        margin-right: 20px;
+    }
+
+    .total-price-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}

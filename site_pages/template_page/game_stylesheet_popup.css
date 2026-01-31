@@ -54,6 +54,8 @@ un elemento html */
 
 .popup-add-to-cart h2 {
     flex: 100%;         /* occupa il 100% della riga */
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
     color: var(--text-light);
 }
 
@@ -89,7 +91,20 @@ un elemento html */
     margin-left: auto;
     margin-right: 1em;
     border-radius: 5px;
-    background-color: rgba(129, 129, 129, 0.362);
+    background-color: var(--grey);
+}
+
+.popup-actions {
+    flex: 100%;
+
+    margin-bottom: auto;
+    margin-top: 0.6rem;
+
+    font-size: 15px;
+
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
 }
 
 #close-button {
@@ -118,23 +133,13 @@ un elemento html */
     cursor: default;
 }
 
-.popup-actions {
-    flex: 100%;
-
-    font-size: 15px;
-
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-}
-
 #continue-shopping-button {
     padding: 10px;
     flex: 1;
-
+    
     font-size: inherit;
 
-    background-color: rgba(129, 129, 129, 0.362);
+    background-color: var(--grey);
 }
 
 #go-to-cart-button {
@@ -143,3 +148,20 @@ un elemento html */
 
     font-size: inherit;
 }
+
+#signup-button {
+    padding: 10px;
+    flex: 1;
+
+    font-size: inherit;
+
+    background-color: var(--grey);
+}
+
+#login-button {
+    padding: 10px;
+    flex: 1;
+
+    font-size: inherit;
+}
+

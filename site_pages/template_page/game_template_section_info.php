@@ -33,10 +33,20 @@
                     <?php echo $game['price']; ?>€
                     <span class="fa fa-tag"></span>
                 </div>
-                <!--fa fa-cart-plus è l'immagine del carrello
-                l'utilizzo dell'attributo onclick è l'equivalente html di
-                associare un EventListener a questo elemento-->
-                <button class="add-to-cart-btn" onclick="showPopup()"><span class="fa fa-cart-plus"></span>Aggiungi al carrello</button>
+                <!--Al fine di poter notificare dell'avvenuto inserimento nel carrello al server,
+                inglobiamo in un form il bottone che deve essere di tipo submit. Inoltre il form 
+                deve anche avere un tag input che deve avere il valore da passare al server. Chiaramente
+                tale tag deve essere nascosto in quanto non vogliamo che l'utente modifichi il valore-->
+                <form method="POST" id="add-to-cart-form" action="<?php echo $pathToWorkingDirectory . $pathRelativeToCartHandler; ?>"> 
+                    <input type="hidden" name="title" value="<?php echo $game['title']; ?>"> 
+                     <!--<input type="hidden" name="selected-platform">              valorizzato a runtime dall'utente nel browser-->
+                    <button type="submit" name="add-to-cart" class="add-to-cart-btn">
+                        <!--fa fa-cart-plus è l'immagine del carrello
+                        l'utilizzo dell'attributo onclick è l'equivalente html di
+                        associare un EventListener a questo elemento-->
+                        <span class="fa fa-cart-plus"></span>Aggiungi al carrello
+                    </button>
+                </form>
             </div>
         </div>
         <div class="language-pool"> 
