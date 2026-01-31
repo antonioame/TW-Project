@@ -5,8 +5,6 @@
     $pathToWorkingDirectory = "../../";         // Non utilizzo $_SERVER['DOCUMENT_ROOT'] in quanto nel mio caso (Francesco Vecchione), la working directory non corrisponde
                                                 // al root document.
     $pathRelativeToCartHandler = "site_pages/cart/cart_handler.php";
-
-    $_SESSION['username'] = 'vecio';
 ?>
 <!DOCTYPE html>
 <html>
@@ -18,18 +16,36 @@
         tutte le icone sono che sono incluse in questa libreria vengono richiamate
         con la classe generale "fa" e poi un'altra classe come ad esempio "fa-cart-plus"-->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+        <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_base_stylesheet.css" ?>">
+        <?php if(!isset($_SESSION['username'])) : ?>
+            <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_not_autenticated_stylesheet.css" ?>">
+        <?php 
+            endif;
+            if(isset($_SESSION['username'])) :
+        ?>
+            <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_autenticated_stylesheet.css" ?>">
+        <?php endif; ?>
+
         <link type="text/css" rel="stylesheet" href="./game_stylesheet.css">
         <link type="text/css" rel="stylesheet" href="./game_stylesheet_section_showcase.css">
         <link type="text/css" rel="stylesheet" href="./game_stylesheet_section_review.css">
         <link type="text/css" rel="stylesheet" href="./game_stylesheet_section_info.css">
         <link type="text/css" rel="stylesheet" href="./game_stylesheet_popup.css">
 
+        <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/footer_stylesheet.css" ?>">
     </head>
     <body>
 
         <div class="base-layer">
             <!-- HEADER -->
-            <?php # include_once "../main_page/header_not_autenticated.html" ?>
+            <?php # 
+                if(!isset($_SESSION['username'])) {
+                    include_once $pathToWorkingDirectory . "site_pages/main_page/header_not_autenticated.html"; 
+                } else {
+                    include_once $pathToWorkingDirectory . "site_pages/main_page/header_autenticated.php";
+                }
+            ?>
 
             <section class="body-section">
                 <?php include_once "./game_template_section_showcase.php" ?>

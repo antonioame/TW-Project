@@ -1,12 +1,6 @@
 /* GENERAL STYLE */
 @import url(../main_page/general_style.css);
 
-/* HEADER NON AUTETICATO */
-@import url(../main_page/header_not_autenticated_stylesheet.css);
-
-/* FOOTER */
-@import url(../main_page/footer_stylesheet.css);
-
 :root {
     --grey: rgba(129, 129, 129, 0.362);
 }

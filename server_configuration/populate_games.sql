@@ -17,7 +17,7 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Francese', 'Tedesco', 'Spagnolo'],
  ARRAY['FPS', 'Action'],
  88, '2025-10-25', 'Treyarch', 'Activision',
- ARRAY['assets/games_media/Call_of_Duty_Black_Ops_7/screenshot1.jpg', 'assets/games_media/Call_of_Duty_Black_Ops_7/screenshot2.jpg', 'assets/games_media/Call_of_Duty_Black_Ops_7/trailer.mp4']),
+ ARRAY['assets/games_media/Call_of_Duty_Black_Ops_7/screenshot1.jpg', 'assets/games_media/Call_of_Duty_Black_Ops_7/screenshot2.jpg', 'assets/games_media/Call_of_Duty_Black_Ops_7/screenshot3.jpg', 'assets/games_media/Call_of_Duty_Black_Ops_7/screenshot4.jpg', 'assets/games_media/Call_of_Duty_Black_Ops_7/trailer.mp4']),
 
 -- Dead by Daylight
 ('Dead by Daylight', 19.99,
@@ -28,7 +28,7 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Francese'],
  ARRAY['Horror', 'Multiplayer', 'Survival'],
  82, '2016-06-14', 'Behaviour Interactive', 'Behaviour Interactive',
- ARRAY['assets/games_media/Dead_by_Daylight/screenshot1.jpg', 'assets/games_media/Dead_by_Daylight/screenshot2.jpg']),
+ ARRAY['assets/games_media/Dead_by_Daylight/screenshot1.jpg', 'assets/games_media/Dead_by_Daylight/screenshot2.jpg', 'assets/games_media/Dead_by_Daylight/screenshot3.jpg', 'assets/games_media/Dead_by_Daylight/screenshot4.jpg', 'assets/games_media/Dead_by_Daylight/screenshot5.jpg', 'assets/games_media/Dead_by_Daylight/screenshot6.jpg', 'assets/games_media/Dead_by_Daylight/screenshot7.jpg', 'assets/games_media/Dead_by_Daylight/trailer.mp4',]),
 
 -- EA Sports FC 26
 ('EA Sports FC 26', 59.99,
@@ -39,7 +39,7 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Francese', 'Spagnolo'],
  ARRAY['Sports', 'Simulation'],
  85, '2025-09-27', 'EA Sports', 'Electronic Arts',
- ARRAY['assets/games_media/EA_Sports_FC_26/screenshot1.jpg', 'assets/games_media/EA_Sports_FC_26/screenshot2.jpg']),
+ ARRAY['assets/games_media/EA_Sports_FC_26/screenshot1.jpg', 'assets/games_media/EA_Sports_FC_26/screenshot2.jpg', 'assets/games_media/EA_Sports_FC_26/screenshot3.jpg', 'assets/games_media/EA_Sports_FC_26/screenshot4.jpg', 'assets/games_media/EA_Sports_FC_26/screenshot5.jpg', 'assets/games_media/EA_Sports_FC_26/screenshot6.jpg', 'assets/games_media/EA_Sports_FC_26/screenshot7.jpg', 'assets/games_media/EA_Sports_FC_26/trailer.mp4']),
 
 -- Euro Truck Simulator 2
 ('Euro Truck Simulator 2', 19.99,
@@ -50,7 +50,7 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Tedesco', 'Francese', 'Russo'],
  ARRAY['Simulation', 'Driving'],
  89, '2013-10-19', 'SCS Software', 'SCS Software',
- ARRAY['assets/games_media/Euro_Truck_Simulator_2/screenshot1.jpg', 'assets/games_media/Euro_Truck_Simulator_2/screenshot2.jpg']),
+ ARRAY['assets/games_media/Euro_Truck_Simulator_2/screenshot1.jpg', 'assets/games_media/Euro_Truck_Simulator_2/screenshot2.jpg', 'assets/games_media/Euro_Truck_Simulator_2/screenshot3.jpg', 'assets/games_media/Euro_Truck_Simulator_2/screenshot4.jpg', 'assets/games_media/Euro_Truck_Simulator_2/screenshot5.jpg', 'assets/games_media/Euro_Truck_Simulator_2/trailer.mp4', 'assets/games_media/Euro_Truck_Simulator_2/screenshot6.jpg', 'assets/games_media/Euro_Truck_Simulator_2/screenshot7.jpg', 'assets/games_media/Euro_Truck_Simulator_2/screenshot8.jpg']),
 
 -- Forza Horizon 6
 ('Forza Horizon 6', 69.99,
@@ -61,7 +61,7 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Francese', 'Spagnolo', 'Tedesco'],
  ARRAY['Racing', 'Action'],
  90, '2025-10-01', 'Playground Games', 'Xbox Game Studios',
- ARRAY['assets/games_media/Forza_Horizon_6/screenshot1.jpg', 'assets/games_media/Forza_Horizon_6/screenshot2.jpg', 'assets/games_media/Forza_Horizon_6/trailer.mp4']),
+ ARRAY['assets/games_media/Forza_Horizon_6/screenshot1.jpg', 'assets/games_media/Forza_Horizon_6/screenshot2.jpg', 'assets/games_media/Forza_Horizon_6/screenshot3.jpg', 'assets/games_media/Forza_Horizon_6/screenshot4.jpg', 'assets/games_media/Forza_Horizon_6/screenshot5.jpg', 'assets/games_media/Forza_Horizon_6/screenshot6.jpg', 'assets/games_media/Forza_Horizon_6/screenshot7.jpg', 'assets/games_media/Forza_Horizon_6/screenshot8.jpg', 'assets/games_media/Forza_Horizon_6/screenshot9.jpg', 'assets/games_media/Forza_Horizon_6/trailer.mp4']),
 
 -- Geometry Dash
 ('Geometry Dash', 4.99,
@@ -72,7 +72,7 @@ INSERT INTO public.games (
  ARRAY['Inglese', 'Italiano'],
  ARRAY['Arcade', 'Platformer', 'Rhythm'],
  91, '2013-08-13', 'RobTop Games', 'RobTop Games',
- ARRAY['assets/games_media/Geometry_Dash/screenshot1.jpg', 'assets/games_media/Geometry_Dash/screenshot2.jpg']),
+ ARRAY['assets/games_media/Geometry_Dash/trailer.mp4', 'assets/games_media/Geometry_Dash/screenshot1.jpg', 'assets/games_media/Geometry_Dash/screenshot2.jpg', 'assets/games_media/Geometry_Dash/screenshot3.jpg', 'assets/games_media/Geometry_Dash/screenshot4.jpg', 'assets/games_media/Geometry_Dash/screenshot5.jpg', 'assets/games_media/Geometry_Dash/screenshot6.jpg', 'assets/games_media/Geometry_Dash/screenshot7.jpg', 'assets/games_media/Geometry_Dash/screenshot8.jpg']),
 
 -- Grand Theft Auto V
 ('Grand Theft Auto V', 59.99,
@@ -83,7 +83,7 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Francese', 'Spagnolo', 'Tedesco'],
  ARRAY['Action', 'Adventure', 'Open World'],
  93, '2013-09-17', 'Rockstar Games', 'Rockstar Games',
- ARRAY['assets/games_media/Grand_Theft_Auto_V/screenshot1.jpg', 'assets/games_media/Grand_Theft_Auto_V/screenshot2.jpg', 'assets/games_media/Grand_Theft_Auto_V/trailer.mp4']),
+ ARRAY['assets/games_media/Grand_Theft_Auto_V/screenshot1.jpg', 'assets/games_media/Grand_Theft_Auto_V/screenshot2.jpg', 'assets/games_media/Grand_Theft_Auto_V/screenshot3.jpg', 'assets/games_media/Grand_Theft_Auto_V/screenshot4.jpg', 'assets/games_media/Grand_Theft_Auto_V/screenshot5.jpg', 'assets/games_media/Grand_Theft_Auto_V/screenshot6.jpg', 'assets/games_media/Grand_Theft_Auto_V/screenshot7.jpg', 'assets/games_media/Grand_Theft_Auto_V/screenshot8.jpg', 'assets/games_media/Grand_Theft_Auto_V/trailer.mp4']),
 
 -- NBA 2K26
 ('NBA 2K26', 69.99,
@@ -94,7 +94,7 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Francese', 'Spagnolo'],
  ARRAY['Sports', 'Basketball', 'Simulation'],
  84, '2025-09-06', '2K Sports', '2K Games',
- ARRAY['assets/games_media/NBA_2K26/screenshot1.jpg', 'assets/games_media/NBA_2K26/screenshot2.jpg']),
+ ARRAY['assets/games_media/NBA_2K26/screenshot1.jpg', 'assets/games_media/NBA_2K26/trailer.mp4', 'assets/games_media/NBA_2K26/screenshot2.jpg', 'assets/games_media/NBA_2K26/screenshot3.jpg', 'assets/games_media/NBA_2K26/screenshot4.jpg', 'assets/games_media/NBA_2K26/screenshot5.jpg']),
 
 -- Red Dead Redemption
 ('Red Dead Redemption', 29.99,
@@ -105,7 +105,7 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Francese', 'Spagnolo'],
  ARRAY['Action', 'Adventure', 'Western'],
  95, '2010-05-18', 'Rockstar San Diego', 'Rockstar Games',
- ARRAY['assets/games_media/Red_Dead_Redemption/screenshot1.jpg', 'assets/games_media/Red_Dead_Redemption/screenshot2.jpg']),
+ ARRAY['assets/games_media/Red_Dead_Redemption/trailer.mp4', 'assets/games_media/Red_Dead_Redemption/screenshot1.jpg', 'assets/games_media/Red_Dead_Redemption/screenshot2.jpg', 'assets/games_media/Red_Dead_Redemption/screenshot3.jpg', 'assets/games_media/Red_Dead_Redemption/screenshot4.jpg', 'assets/games_media/Red_Dead_Redemption/screenshot5.jpg', 'assets/games_media/Red_Dead_Redemption/screenshot6.jpg']),
 
 -- Red Dead Redemption 2
 ('Red Dead Redemption 2', 59.99,
@@ -116,7 +116,7 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Francese', 'Spagnolo', 'Tedesco'],
  ARRAY['Action', 'Adventure', 'Western'],
  97, '2018-10-26', 'Rockstar Games', 'Rockstar Games',
- ARRAY['assets/games_media/Red_Dead_Redemption_2/screenshot1.jpg', 'assets/games_media/Red_Dead_Redemption_2/screenshot2.jpg', 'assets/games_media/Red_Dead_Redemption_2/trailer.mp4']),
+ ARRAY['assets/games_media/Red_Dead_Redemption_2/screenshot1.jpg', 'assets/games_media/Red_Dead_Redemption_2/screenshot2.jpg', 'assets/games_media/Red_Dead_Redemption_2/screenshot3.jpg', 'assets/games_media/Red_Dead_Redemption_2/screenshot4.jpg', 'assets/games_media/Red_Dead_Redemption_2/screenshot5.jpg', 'assets/games_media/Red_Dead_Redemption_2/screenshot6.jpg', 'assets/games_media/Red_Dead_Redemption_2/trailer.mp4']),
 
 -- The Sims 4
 ('The Sims 4', 39.99,
@@ -127,7 +127,7 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Francese', 'Spagnolo', 'Tedesco'],
  ARRAY['Simulation', 'Life Simulation'],
  83, '2014-09-02', 'Maxis', 'Electronic Arts',
- ARRAY['assets/games_media/The_Sims_4/screenshot1.jpg', 'assets/games_media/The_Sims_4/screenshot2.jpg']),
+ ARRAY['assets/games_media/The_Sims_4/trailer.mp4', 'assets/games_media/The_Sims_4/screenshot1.jpg', 'assets/games_media/The_Sims_4/screenshot2.jpg', 'assets/games_media/The_Sims_4/screenshot3.jpg', 'assets/games_media/The_Sims_4/screenshot4.jpg']),
 
 -- Tom Clancy's Rainbow Six Siege X
 ('Tom Clancy''s Rainbow Six Siege X', 49.99,
@@ -138,4 +138,4 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Francese', 'Spagnolo', 'Russo'],
  ARRAY['FPS', 'Tactical', 'Multiplayer'],
  87, '2015-12-01', 'Ubisoft Montreal', 'Ubisoft',
- ARRAY['assets/games_media/Tom_Clancys_Rainbow_Six_Siege_X/screenshot1.jpg', 'assets/games_media/Tom_Clancys_Rainbow_Six_Siege_X/screenshot2.jpg']);
+ ARRAY['assets/games_media/Tom_Clancys_Rainbow_Six_Siege_X/screenshot1.jpg', 'assets/games_media/Tom_Clancys_Rainbow_Six_Siege_X/trailer.mp4', 'assets/games_media/Tom_Clancys_Rainbow_Six_Siege_X/screenshot2.jpg', 'assets/games_media/Tom_Clancys_Rainbow_Six_Siege_X/screenshot3.jpg', 'assets/games_media/Tom_Clancys_Rainbow_Six_Siege_X/screenshot4.jpg']);

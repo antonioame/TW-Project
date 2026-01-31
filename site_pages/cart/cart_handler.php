@@ -2,6 +2,16 @@
     session_start();
     include __DIR__ . "/../common_resources/php/database/db_connection.php";
 
+    if(!isset($_SESSION['username'])) {
+        // Per mostrare il popup di aggiunta al carrello
+        // appena viene ricaricata la pagina
+        $_SESSION['show-popup'] = true;
+
+        // Redirect alla pagina chiamante
+        header("Location: " . $_SERVER['HTTP_REFERER']); 
+        exit;
+    }
+
     // Aggiunta del prodotto al carrello
     if(isset($_POST['add-to-cart'])) {
         if(!isset($_SESSION['carrello'])) {
