@@ -5,6 +5,9 @@ session_start();
 // Include la configurazione del database
 require_once __DIR__ . '/../common_resources/php/database/db_connection.php';
 
+// Legge il genere dal parametro GET (se presente)
+$initialGenre = isset($_GET['genre']) ? htmlspecialchars($_GET['genre']) : null;
+
 // Costruisce la query SQL che seleziona i campi e ordina per titolo
 $query = "SELECT 
     title, 
@@ -51,6 +54,11 @@ $games = pg_fetch_all($result);
     <link rel="stylesheet" href="products.css">
 </head>
 <body>
+    <!-- Div nascosto che contiene il genere iniziale da filtrare al caricamento -->
+    <?php if ($initialGenre): ?>
+        <div id="initialGenre" data-genre="<?php echo $initialGenre; ?>" style="display: none;"></div>
+    <?php endif; ?>
+
     <!-- HEADER -->
     <?php 
     // Include il frammento HTML dell'header appropriato in base allo stato di login

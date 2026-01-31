@@ -16,6 +16,26 @@ let selectedGenres = [];
 document.addEventListener('DOMContentLoaded', function() {
     // Configura i listener per i filtri di genere 
     initGenreFilters();
+    
+    // Verifica se è stato passato un genere (filtro) iniziale via URL (Metodo GET)
+    const initialGenreElement = document.getElementById('initialGenre');
+    if (initialGenreElement) {
+        const initialGenre = initialGenreElement.getAttribute('data-genre');
+        
+        if (initialGenre) {
+            // Aggiunge il genere selezionato all'array
+            selectedGenres.push(initialGenre);
+            
+            // Attiva il filtro corrispettivo
+            const genreFilter = document.querySelector(`.genre-filter[data-genre="${initialGenre}"]`);
+            if (genreFilter) {
+                genreFilter.classList.add('active');
+            }
+            
+            // Applica il filtro
+            filterGamesByGenre();
+        }
+    }
 });
 
 // Inizializza i listener di click sui filtri di genere

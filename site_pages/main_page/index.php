@@ -167,43 +167,43 @@ function getTrailerPath($coverImagePath) {
     <section class="browse-categories">
         <h2 class="section-title">Sfoglia per categoria</h2>
         <div class="categories-grid">
-            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/action.png');">
+            <a href="../products/products.php?genre=Action" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/action.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Action</span>
             </a>
-            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/rpg.png');">
+            <a href="../products/products.php?genre=RPG" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/rpg.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">RPG</span>
             </a>
-            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/adventure.png');">
+            <a href="../products/products.php?genre=Adventure" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/adventure.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Adventure</span>
             </a>
-            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/sports.png');">
+            <a href="../products/products.php?genre=Sports" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/sports.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Sports</span>
             </a>
-            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/strategy.png');">
+            <a href="../products/products.php?genre=Strategy" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/strategy.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Strategy</span>
             </a>
-            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/horror.png');">
+            <a href="../products/products.php?genre=Horror" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/horror.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Horror</span>
             </a>
-            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/racing.png');">
+            <a href="../products/products.php?genre=Racing" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/racing.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Racing</span>
             </a>
-            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/indie.png');">
+            <a href="../products/products.php?genre=Indie" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/indie.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Indie</span>
             </a>
-            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/simulation.png');">
+            <a href="../products/products.php?genre=Simulation" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/simulation.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">Simulation</span>
             </a>
-            <a href="#" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/fps.png');">
+            <a href="../products/products.php?genre=FPS" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/fps.png');">
                 <div class="category-overlay"></div>
                 <span class="category-name">FPS</span>
             </a>
