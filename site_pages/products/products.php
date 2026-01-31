@@ -52,6 +52,7 @@ $games = pg_fetch_all($result);
     <?php endif; ?>
     <link rel="stylesheet" href="../main_page/footer_stylesheet.css">
     <link rel="stylesheet" href="products.css">
+    <link rel="stylesheet" href="../common_resources/components/search_bar.css">
 </head>
 <body>
     <!-- Div nascosto che contiene il genere iniziale da filtrare al caricamento -->
@@ -73,6 +74,9 @@ $games = pg_fetch_all($result);
         <header class="products-page-header">
             <h1>Catalogo Giochi</h1>
             <p class="subtitle">Scopri tutti i nostri titoli disponibili</p>
+            
+            <!-- Barra di ricerca -->
+            <?php include_once "../common_resources/components/search_bar.php"; ?>
             
             <!-- Filtri per genere -->
             <div class="genre-filters">
@@ -215,6 +219,7 @@ $games = pg_fetch_all($result);
     <!-- FOOTER -->
     <?php include_once "../main_page/footer.html" ?>
 
+    <script src="../common_resources/components/search_bar.js"></script>
     <script src="products.js"></script>
 </body>
 </html>
