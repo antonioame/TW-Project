@@ -1,13 +1,22 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <!-- Jersey 10 per il nome del sito (da Google Fonts) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+        <!-- Stili generali e variabili CSS (deve essere caricato prima degli altri CSS) -->
+        <link rel="stylesheet" href="../main_page/general_style.css">
+        <link rel="stylesheet" href="../main_page/header_base_stylesheet.css">
+        <link rel="stylesheet" href="../main_page/header_autenticated_stylesheet.css">
+        <link rel="stylesheet" href="../main_page/footer_stylesheet.css">
         <link rel="stylesheet" href="user_page.css">
-        <link rel="stylesheet" href="..\main_page\header_autenticated_stylesheet.css">
-        <link rel="stylesheet" href="..\main_page\footer_stylesheet.css">
+        <!-- Script per l'effetto scroll dell'header -->
+        <script src="../main_page/header_script.js" defer></script>
         <script type="module" src="user_page_init.js" defer></script>
     </head>
     <body>
-        <?php include '..\main_page\header_autenticated.php'; ?>
+        <?php include '../main_page/header_autenticated.php'; ?>
 
         <div class="v-box full justify-start" id="main-container">
             <div id="username-container" class="h-box justify-between align-center hidden">
@@ -54,6 +63,6 @@
             </div>
         </div>
 
-        <?php include '..\main_page\footer.html'; ?>
+        <?php include '../main_page/footer.html'; ?>
     </body>
 </html>
