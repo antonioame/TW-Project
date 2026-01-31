@@ -25,7 +25,9 @@
     // Rimozione del singolo prodotto dal carrello
     if(isset($_POST['remove-from-cart'])) {
         if(isset($_SESSION['carrello'][$_POST['index-of-product']])) {
-            unset($_SESSION['carrello'][$_POST['index-of-product']]);    
+            unset($_SESSION['carrello'][$_POST['index-of-product']]); 
+            $_SESSION['carrello'] = array_values($_SESSION['carrello']);    // riordina il carrello per evitare
+                                                                          // problemi con l'index-of-product  
         }
 
         // Redirect alla pagina chiamante

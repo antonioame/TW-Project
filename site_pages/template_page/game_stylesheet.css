@@ -33,12 +33,6 @@
     color: var(--text-ternary);
 }
 
-/* Riusabile per qualsiasi sia la nostra necessità di nascondere dinamicamente 
-un elemento html */
-.hidden {
-    display: none;
-}
-
 /* RESPONSIVE */
 /* Quando la dimensione dello schermo è uguale o più piccola in larghezza di
 768, applica anche i seguenti stili che sovrascrivono alcune proprietà precedenti*/
