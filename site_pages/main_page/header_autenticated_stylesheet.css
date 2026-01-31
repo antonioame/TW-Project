@@ -1,0 +1,53 @@
+@import url('header_base_stylesheet.css');
+
+/* ===== STILI SPECIFICI PER HEADER DELL'UTENTE AUTENTICATO ===== */
+
+/* Bottone Catalogo */
+.btn-catalog {
+    background: transparent; /* sfondo trasparente */
+    color: var(--text-light); /* testo chiaro */
+    border: 2px solid transparent; /* bordo invisibile di default */
+}
+
+/* Proprietà on hover */
+.btn-catalog:hover {
+    border-color: var(--primary-color); /* bordo visibile */
+    color: var(--primary-color); /* cambia colore testo */
+}
+
+/* Bottone Profilo */
+.btn-profile {
+    background: var(--primary-color); /* sfondo primario */
+    color: var(--text-light); /* testo chiaro */
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); /* ombra marcata */
+    display: flex; /* layout flex per testo */
+    align-items: center; /* allineamento verticale */
+    gap: 0.5rem; /* spazio interno */
+}
+
+/* Proprietà on hover */
+.btn-profile:hover {
+    background: var(--primary-dark); /* sfondo scuro */
+    transform: translateY(-2px); /* sollevamento */
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4); /* ombra maggiore */
+}
+
+/* Proprietà testo */
+.profile-text {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Bottone Logout */
+.btn-logout {
+    background: transparent; /* sfondo trasparente */
+    color: #ef4444; /* colore rosso per logout */
+    border: 2px solid transparent; /* bordo trasparente (non visibile) */
+}
+
+/* Proprietà on hover */
+.btn-logout:hover {
+    border-color: #ef4444; /* bordo rosso */
+    background: rgba(239, 68, 68, 0.1); /* sfondo rosso non opaco */
+    transform: translateY(-2px); /* sollevamento */
+}
