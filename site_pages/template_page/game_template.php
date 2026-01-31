@@ -1,6 +1,6 @@
 <?php
     session_start();
-    include_once "../database/db_getgame.php"; // carica i dati del gioco
+    include_once "../common_resources/php/database/db_getgame.php"; // carica i dati del gioco
 
     $pathToWorkingDirectory = "../../";
     $pathRelativeToCartHandler = "site_pages/cart/cart_handler.php";

@@ -4,7 +4,7 @@ $userName = 'Utente';
 // Verifica se esiste una sessione attiva con username
 if (isset($_SESSION['username'])) {
     // Include la configurazione per la connessione al database
-    require_once __DIR__ . '/../common_resources/php/db_config.php';
+    require_once __DIR__ . '/../common_resources/php/database/db_connection.php';
     // Costruisce la query per selezionare il nome dell'utente in base allo username della sessione
     $query = "SELECT name FROM users WHERE username = $1";
     // Esegue la query preparata passando lo username della sessione come parametro

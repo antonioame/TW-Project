@@ -1,5 +1,5 @@
 <?php
-require_once '../common_resources/php/db_config.php';
+require_once __DIR__ . '/../common_resources/php/database/db_connection.php';
 require_once '../common_resources/php/validators.php';
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {

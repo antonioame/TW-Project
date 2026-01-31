@@ -3,7 +3,7 @@
 session_start();
 
 // Include la configurazione del database
-require_once '../common_resources/php/db_config.php';
+require_once __DIR__ . '/../common_resources/php/database/db_connection.php';
 
 // Costruisce la query SQL che seleziona i campi e ordina per titolo
 $query = "SELECT 

@@ -1,6 +1,6 @@
 <?php
     session_start();
-    include_once "../../site_pages/database/db_connection.php";
+    include_once __DIR__ . "/../common_resources/php/database/db_connection.php";
 
     $cart = [];
 

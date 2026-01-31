@@ -3,7 +3,7 @@
 session_start();
 
 // Include il file di connessione al database PostgreSQL
-require_once __DIR__ . "/../database/db_connection.php";
+require_once __DIR__ . "/../common_resources/php/database/db_connection.php";
 
 // Inizializza un array vuoto per memorizzare i dati dei giochi
 $games = [];

@@ -1,6 +1,6 @@
 <?php 
     session_start();
-    include "../../site_pages/database/db_connection.php";
+    include __DIR__ . "/../common_resources/php/database/db_connection.php";
 
     // Aggiunta del prodotto al carrello
     if(isset($_POST['add-to-cart'])) {
