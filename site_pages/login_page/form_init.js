@@ -10,7 +10,7 @@ export function formInit() {
             event.preventDefault(); // Blocca sempre l'invio standard subito
             // Passiamo 'this' che in una function classica è il form
             if (isFormValid(this)) { 
-                formSubmit(this, "login.php", "...");
+                formSubmit(this, "login.php", "../main_page/index.php");
             }
         });
     }
@@ -19,7 +19,7 @@ export function formInit() {
         signupForm.addEventListener("submit", function(event) {
             event.preventDefault();
             if (isFormValid(this)) {
-                formSubmit(this, "signup.php", "...");
+                formSubmit(this, "signup.php", "index.html");
             }
         });
     }

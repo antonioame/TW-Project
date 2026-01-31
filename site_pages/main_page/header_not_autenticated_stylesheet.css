@@ -1,68 +1,6 @@
-.header {
-    position: fixed; /* mantiene l'header fisso durante lo scroll */
-    top: 0; /* posiziona in alto */
-    left: 0; /* allinea a sinistra */
-    right: 0; /* estende a destra */
-    background: rgba(17, 24, 39, 0) !important; /* sfondo trasparente di default */
-    backdrop-filter: blur(0px) !important; /* nessun blur di default */
-        /* !important => Impone la massima priorità a una dichiarazione CSS (sovrascrive tutte le altre regole, indipendentemente dalla specificità) */
-    z-index: 1000; /* sopra gli altri elementi */
-    padding: 1rem 0; /* spaziatura verticale */
-    box-shadow: none !important; /* nessuna ombra (prima dello scorrimento) */
-    transition: all 0.3s ease !important; /* transizione smooth per tutte le proprietà */
-}
+@import url('header_base_stylesheet.css');
 
-/* Header diventa opaco quando si scorre la pagina */
-.header.scrolled {
-    background: rgba(17, 24, 39, 0.95) !important; /* sfondo semi-trasparente dell'header */
-    backdrop-filter: blur(10px) !important; /* sfoca contenuto sottostante */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important; /* ombra più marcata */
-}
-
-.header-container {
-    max-width: 1400px; /* larghezza massima contenitore */
-    margin: 0 auto; /* centra orizzontalmente */
-    padding: 0 2rem; /* padding laterale */
-    display: flex; /* layout flessibile */
-    justify-content: space-between; /* distribuisce spazio */
-    align-items: center; /* allinea verticalmente */
-}
-
-.logo-section {
-    display: flex; /* logo e testo affiancati */
-    align-items: center; /* centrazione verticale */
-    gap: 1rem; /* spazio tra elementi */
-}
-
-/* Sizing per immagine del logo */
-.logo-img {
-    width: 48px; /* larghezza immagine */
-    height: 48px; /* altezza immagine */
-    object-fit: contain; /* mantiene proporzioni */
-    display: inline-block; /* comportamento inline */
-}
-
-.site-name {
-    font-size: 1.5rem; /* dimensione testo sito */
-    font-weight: 700; /* grassetto */
-    color: var(--text-light); /* colore testo */
-}
-
-.nav-buttons {
-    display: flex; /* bottoni in fila */
-    gap: 1rem; /* spazio tra bottoni */
-}
-
-.btn-registrati,
-.btn-login {
-    padding: 0.75rem 1.5rem; /* spaziatura interna */
-    font-size: 1rem; /* dimensione testo */
-    font-weight: 600; /* peso testo */
-    border: none; /* nessun bordo */
-    border-radius: 8px; /* angoli arrotondati */
-    cursor: pointer; /* cursore con aspetto "su cliccabile" */
-    transition: var(--transition); /* animazione transizioni */
-}
+/* ===== STILI SPECIFICI PER HEADER DELL'UTENTE NON AUTENTICATO ===== */
 
 .btn-registrati {
     background: transparent; /* sfondo trasparente */
@@ -70,8 +8,9 @@
     border: 2px solid transparent; /* bordo invisibile di default */
 }
 
+/* Proprietà on hover */
 .btn-registrati:hover {
-    border-color: var(--primary-color); /* bordo visibile on hover */
+    border-color: var(--primary-color); /* bordo visibile */
     color: var(--primary-color); /* cambia colore testo */
 }
 
@@ -81,26 +20,9 @@
     box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); /* ombra evidente */
 }
 
+/* Proprietà on hover */
 .btn-login:hover {
-    background: var(--primary-dark); /* sfondo scuro on hover */
-    transform: translateY(-2px); /* leggero sollevamento */
+    background: var(--primary-dark); /* sfondo scuro */
+    transform: translateY(-2px); /* sollevamento */
     box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4); /* ombra maggiore */
-}
-
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .site-name {
-        font-size: 1.2rem;
-    }
-
-    .nav-buttons {
-        gap: 0.5rem;
-    }
-
-    .btn-registrati,
-    .btn-login {
-        padding: 0.5rem 1rem;
-        font-size: 0.9rem;
-    }
 }
