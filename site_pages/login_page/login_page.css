@@ -103,3 +103,11 @@ p{
     /*Imposta la larghezza minima*/
     min-width: 30%;
 }
+
+/* Stile per i separatori */
+hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 1rem 0;
+    width: 100%;
+}

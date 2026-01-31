@@ -1,72 +1,90 @@
-/*Importa le regole di base*/
+/* Importa le regole di base */
 @import "../common_resources/css/base.css";
-/*Importa le classi di utilità*/
+/* Importa le classi di utilità */
 @import "../common_resources/css/utility.css";
-/*Importa gli stili dei controlli e dei form*/
+/* Importa gli stili dei controlli e dei form */
 @import "../common_resources/css/forms.css";
 
-/* Nota: gli import seguono un ordine preciso, dal più generale al più specifico.
-A parità di valore di specificità verrebbe conservata l'ultima dichiarazione trovata
-ovvero la più semanticamente specifica*/
-
-body{
-    /*Imposta la pagina come non scrollabile, impostando come dimensioni le dimensioni
-    della viewport e eliminando i margini di default*/
-    overflow: hidden;
-    height: 100vh;
-    width: 100vw;
+body {
+    /* Rimosso overflow: hidden per permettere lo scroll verticale delle sezioni */
+    min-height: 100vh;
+    width: 100%;
     margin: 0;
 }
 
-p{
-    /*Elimina l'interlinea superiore e inferiore che hanno di default i paragrafi*/
+p {
     margin: 0;
-
-    /*Forza il colore del testo*/
     color: var(--text-light);
 }
 
-#main-container{
-    /*Imposta il padding generale della pagina*/
+#main-container {
     padding: 2rem;
+    min-height: 100vh;
+    background-color: var(--bg-dark);
 
-    /*Imposta il pattern di background per lo sfondo, un colore simile per quando
-    l'immagine non è stata ancora completamente caricata*/
-    background-image: url("../common_resources/images/pattern.jpeg");
-    background-repeat: repeat; /* Si ripete sia in orizzontale che in verticale */
-    background-attachment: scroll; /* Di solito i pattern scorrono con la pagina */
-    background-color: var(--bg-dark); /* Fondamentale: un colore scuro di backup */
+    /* Sintassi combinata: ImmaginePersonaggio Posizione / Dimensione Ripetizione Attachment, Pattern... */
+    background: 
+        url("../../assets/site_media/user_page_image.png") right bottom / contain no-repeat fixed,
+        url("../../assets/site_media/user_page_bg.png") right bottom / contain no-repeat fixed,
+        url("../common_resources/images/pattern.jpeg") left top / auto repeat fixed;
 }
 
-/*-------------------------------USERNAME (TOP)-------------------------------*/
+/* Quando la larghezza dello schermo è inferiore a 1100px */
+@media (max-width: 1100px) {
+    #main-container {
+        /* Sovrascriviamo l'immagine multipla lasciando solo il pattern */
+        background-image: url("../common_resources/images/pattern.jpeg");
+        
+        /* Reset delle proprietà per il pattern singolo */
+        background-position: left top;
+        background-size: auto;
+        background-repeat: repeat;
+        background-attachment: scroll; /* Su mobile è più fluido lo scroll normale */
+    }
+}
+
+/*------------------------------- HEADER (TOP) -------------------------------*/
 
 #username-container {
-    padding: 10px 20px;
-    border-bottom: 1px solid var(--border-color); /* Per separare l'header dal resto */
-    margin-bottom: 20px;
+    padding-bottom: 1rem;
+    /* Il bordo è ora gestito dall'HR nell'HTML, ma teniamo il margine */
+    margin-bottom: 1rem;
 }
 
 #account {
-    /*Allinea il testo al centro*/
-    text-align: center;
-
-    /*Imposta il colore del testo*/
     color: var(--text-light);
-
-    /*Imposta la grandezza del font*/
-    font-size: 3rem;
+    font-size: 2.5rem; /* Ridotto leggermente per armonia */
+    margin: 0;
 }
 
-/*-------------------------------DATA (BOTTOM)-------------------------------*/
+/*------------------------------- SEZIONI (VERTICAL STACK) -------------------------------*/
 
-#personal-details-container, #account-security-container, #personal-library-container{
-    /*Imposta i bordi della sezione*/
-    border: 2px solid var(--border-color);
-    border-radius: 5px;
+/* Seleziona sia la sezione dettagli che sicurezza */
+#personal-details-section, 
+#account-security-section {
+    padding: 1.5rem 0;
+    width: 100%;
+}
 
-    /*Imposta il colore dello sfondo*/
-    background-color: var(--bg-dark);
+.form-title {
+    color: var(--text-light);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
 
-    /*Imposta il padding*/
-    padding: 2rem;
+/* Stile per i separatori HR tra le sezioni */
+hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 1rem 0;
+    width: 100%;
+}
+
+/* Gestione dei form allineati a sinistra */
+#personal-details-form, 
+#account-security-form {
+    max-width: 500px; /* Evita che gli input diventino troppo larghi su schermi grandi */
+    gap: 1rem;
 }
