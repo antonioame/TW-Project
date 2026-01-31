@@ -26,7 +26,7 @@ if (isset($_SESSION['username'])) {
         </div>
         <nav class="nav-buttons">
             <button class="btn-catalog" onclick="window.location.href='../products/products.php'">Catalogo</button>
-            <button class="btn-profile" onclick="window.location.href='../user_page/index.html'">
+            <button class="btn-profile" onclick="window.location.href='../user_page/index.php'">
                 <span class="profile-text">Ciao, <?php echo $userName; ?>!</span>
             </button>
             <button class="btn-logout" onclick="handleLogout()">Logout</button>
