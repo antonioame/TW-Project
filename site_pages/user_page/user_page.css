@@ -24,8 +24,8 @@ p {
 
     /* Sintassi combinata: ImmaginePersonaggio Posizione / Dimensione Ripetizione Attachment, Pattern... */
     background: 
-        url("../../assets/site_media/user_page_image.png") right bottom / contain no-repeat fixed,
-        url("../../assets/site_media/user_page_bg.png") right bottom / contain no-repeat fixed,
+        url("../../assets/site_media/user_page_image.webp") right bottom / contain no-repeat fixed,
+        url("../../assets/site_media/user_page_bg.webp") right bottom / contain no-repeat fixed,
         url("../common_resources/images/pattern.jpeg") left top / auto repeat fixed;
 }
 
