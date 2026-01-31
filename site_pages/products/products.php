@@ -22,11 +22,11 @@ FROM games
 ORDER BY title ASC";
 
 // Memorizza il risultato della query in $result
-$result = pg_query($dbconn, $query);
+$result = pg_query($db, $query);
 
 // Se l'esecuzione fallisce, interrompe l'esecuzione mostrando l'errore restituito dal server PostgreSQL
 if (!$result) {
-    die("Errore nella query: " . pg_last_error($dbconn));
+    die("Errore nella query: " . pg_last_error($db));
 }
 
 // Recupera tutte le righe del result set come array associativo
@@ -213,5 +213,5 @@ $games = pg_fetch_all($result);
 
 <?php
 // Chiudi la connessione al database
-pg_close($dbconn);
+pg_close($db);
 ?>

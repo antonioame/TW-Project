@@ -364,6 +364,18 @@ class ScrollAnimations {
     new HeaderScroll(); // header shadow
     new ScrollAnimations(); // animazioni sezioni
 
+    // Aggiunge click listener alle card del carosello
+    const gameCards = document.querySelectorAll('.game-card');
+    gameCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const gameTitle = this.getAttribute('data-title');
+            if (gameTitle) {
+                // Reindirizza alla pagina del gioco
+                window.location.href = `../template_page/game_template.php?title=${encodeURIComponent(gameTitle)}`;
+            }
+        });
+    });
+
     // Animazione di caricamento della pagina
     document.body.style.opacity = '0';
     setTimeout(() => {

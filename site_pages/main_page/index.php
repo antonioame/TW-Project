@@ -10,7 +10,7 @@ $games = [];
 
 // Tenta di recuperare i 5 giochi con il rating più alto dal database
 try {
-    $query = "SELECT title, cover_image FROM public.games ORDER BY rating DESC LIMIT 5";
+    $query = "SELECT title, cover_image, rating FROM public.games ORDER BY rating DESC LIMIT 5";
     $result = @pg_query($db, $query);
 
     // Se la query è riuscita, il codice popola l'array dei giochi
@@ -28,11 +28,11 @@ try {
 // Se non sono stati recuperati giochi dal database, il codice utilizza dati hardcoded come fallback
 if (empty($games)) {
     $games = [
-        ['title' => 'Call of Duty: Black Ops 7', 'cover_image' => 'assets/games_media/Call_of_Duty_Black_Ops_7/main.jpg'],
-        ['title' => 'Dead by Daylight', 'cover_image' => 'assets/games_media/Dead_by_Daylight/main.jpg'],
-        ['title' => 'Red Dead Redemption 2', 'cover_image' => 'assets/games_media/Red_Dead_Redemption_2/main.jpg'],
-        ['title' => 'Forza Horizon 6', 'cover_image' => 'assets/games_media/Forza_Horizon_6/main.jpg'],
-        ['title' => 'Geometry Dash', 'cover_image' => 'assets/games_media/Geometry_Dash/main.jpg'],
+        ['title' => 'Call of Duty: Black Ops 7', 'cover_image' => 'assets/games_media/Call_of_Duty_Black_Ops_7/main.jpg', 'rating' => '85'],
+        ['title' => 'Dead by Daylight', 'cover_image' => 'assets/games_media/Dead_by_Daylight/main.jpg', 'rating' => '82'],
+        ['title' => 'Red Dead Redemption 2', 'cover_image' => 'assets/games_media/Red_Dead_Redemption_2/main.jpg', 'rating' => '97'],
+        ['title' => 'Forza Horizon 6', 'cover_image' => 'assets/games_media/Forza_Horizon_6/main.jpg', 'rating' => '88'],
+        ['title' => 'Geometry Dash', 'cover_image' => 'assets/games_media/Geometry_Dash/main.jpg', 'rating' => '78'],
     ];
 }
 
@@ -114,8 +114,8 @@ function getTrailerPath($coverImagePath) {
                         $activeClass = ($index === 0) ? 'active' : '';
                         // Genera il percorso del trailer sostituendo main.jpg con trailer.mp4
                         $trailerPath = getTrailerPath($game['cover_image']);
-                        // Genera l'elemento HTML della card con attributo data-game per identificazione
-                        echo '<div class="game-card ' . $activeClass . '" data-game="' . $index . '">';
+                        // Genera l'elemento HTML della card con attributo data-game per identificazione e data-title per il nome del gioco
+                        echo '<div class="game-card ' . $activeClass . '" data-game="' . $index . '" data-title="' . htmlspecialchars($game['title']) . '" style="cursor: pointer;">';
                         // Inserisce l'immagine di copertina (con protezione da injection)
                         echo '  <img src="../../' . htmlspecialchars($game['cover_image']) . '" alt="' . htmlspecialchars($game['title']) . '" class="game-image">';
                         // Genera l'elemento video con autoplay, loop e precaricamento
