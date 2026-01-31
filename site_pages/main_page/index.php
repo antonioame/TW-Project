@@ -218,6 +218,9 @@ function getTrailerPath($coverImagePath) {
     <!-- FOOTER -->
     <?php include_once "./footer.html" ?>
 
+    <!-- Script per l'effetto scroll dell'header -->
+    <script src="header_script.js"></script>
+    <!-- Script specifici della pagina principale -->
     <script src="script.js"></script>
 </body>
 </html>

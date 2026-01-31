@@ -301,28 +301,6 @@ class SmoothScroll {
     }
 }
 
-// Effetto ombra per header durante lo scroll
-class HeaderScroll {
-    constructor() {
-        this.header = document.querySelector('.header'); // elemento header
-        this.init();
-    }
-
-    init() {
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset; // posizione verticale corrente
-
-            if (currentScroll > 0) {
-                // Aggiunge la classe scrolled quando l'utente scorre verso il basso
-                this.header.classList.add('scrolled');
-            } else {
-                // Rimuove la classe scrolled quando la visualizzazione torna in alto
-                this.header.classList.remove('scrolled');
-            }
-        });
-    }
-}
-
 // Animazioni triggerate dallo scorrimento usando Intersection Observer
 class ScrollAnimations {
     constructor() {
@@ -361,7 +339,6 @@ class ScrollAnimations {
     new HeroVideo(); // video hero
     new CategoryCards(); // effetti categorie
     new SmoothScroll(); // scrolling fluido
-    new HeaderScroll(); // header shadow
     new ScrollAnimations(); // animazioni sezioni
 
     // Aggiunge click listener alle card del carosello
