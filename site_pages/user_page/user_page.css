@@ -74,11 +74,19 @@ p {
     letter-spacing: 1px;
 }
 
-/* Stile per i separatori HR tra le sezioni */
 hr {
+    /* Rimuoviamo il bordo di default */
     border: 0;
-    border-top: 1px solid var(--border-color);
-    margin: 1rem 0;
+    height: 1px; /* Spessore della linea */
+    
+    /* Creiamo il gradiente: 
+       Parte dal colore del bordo (solid) e va verso il trasparente */
+    background-image: linear-gradient(to right, 
+        var(--border-color), 
+        rgba(255, 255, 255, 0) 50%
+    );
+    
+    margin: 1.5rem 0;
     width: 100%;
 }
 
