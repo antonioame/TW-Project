@@ -19,7 +19,7 @@ export function formInit() {
         signupForm.addEventListener("submit", function(event) {
             event.preventDefault();
             if (isFormValid(this)) {
-                formSubmit(this, "signup.php", "index.html");
+                formSubmit(this, "signup.php", "../login_page/index.html");
             }
         });
     }

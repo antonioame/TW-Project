@@ -4,6 +4,8 @@
 @import "../common_resources/css/utility.css";
 /*Importa gli stili dei controlli e dei form*/
 @import "../common_resources/css/forms.css";
+/*Importa il font per nome e motto*/
+@import "https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap";
 
 /* Nota: gli import seguono un ordine preciso, dal più generale al più specifico.
 A parità di valore di specificità verrebbe conservata l'ultima dichiarazione trovata
@@ -26,13 +28,26 @@ p{
     color: var(--text-light);
 }
 
-#main-container{
-    /*Imposta il pattern di background per lo sfondo, un colore simile per quando
-    l'immagine non è stata ancora completamente caricata*/
-    background-image: url("../common_resources/images/pattern.jpeg");
-    background-repeat: repeat; /* Si ripete sia in orizzontale che in verticale */
-    background-attachment: scroll; /* Di solito i pattern scorrono con la pagina */
-    background-color: var(--bg-dark); /* Fondamentale: un colore scuro di backup */
+/* Stile per il video */
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1; /* Lo mette dietro a tutto */
+    object-fit: cover; /* Fondamentale: evita che il video si deformi */
+}
+
+#main-container {
+    /* Rimuoviamo il pattern o lo rendiamo semitrasparente */
+    background: rgba(0, 0, 0, 0.8); /* Opzionale: scurisce un po' il video per leggere meglio i testi */
+    
+    /* Assicurati che il contenitore occupi tutto lo spazio e sia sopra il video */
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    z-index: 1;
 }
 
 /*---------------------------TITLE (CENTER)----------------------------*/
@@ -46,16 +61,34 @@ p{
     padding: 2rem;
 }
 
-#name{
-    /*Definisce lo stile del nome del sito*/
-    font-size: 5rem;
-    color: var(--primary-color);
+#logo-name-wrapper {
+    gap: 30px;
+    margin-bottom: 20px;
+    align-items: center; /* Allinea verticalmente logo e testo */
 }
 
-#motto{
-    /*Definisce lo stile del motto del sito*/
-    font-size: 3rem;
-    color: var(--secondary-color);
+#main-logo {
+    width: 120px; /* Logo più grande e d'impatto */
+    height: auto;
+    /* Rende il logo "nitido" se è una piccola immagine pixel art */
+    image-rendering: pixelated; 
+}
+
+#name {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 3rem; /* Molto più grande */
+    color: var(--primary-color);
+    text-shadow: 5px 5px 0px #000; /* Ombra netta stile retro */
+    margin: 0;
+}
+
+#motto {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.2rem; /* Il motto deve restare più piccolo del nome */
+    color: var(--accent-color, #ff00ff); /* Un colore vivace (es. magenta o verde) */
+    text-shadow: 3px 3px 0px #000;
+    margin-top: 20px;
+    letter-spacing: 2px;
 }
 
 /*---------------------------LOGIN (RIGHT)-----------------------------*/

@@ -5,9 +5,16 @@
         <script type="module" src="init.js" defer></script>
     </head>
     <body>
+        <video autoplay muted loop id="bg-video">
+            <source src="../../assets/site_media/main_page_video.mp4" type="video/mp4">
+            Il tuo browser non supporta i video.
+        </video>
         <div class="h-box full justify-end" id="main-container">
             <div class="v-box expansive justify-around align-start" id="title-container">
-                <h1 id="name">ByteTheGames</h1>
+                <div class="h-box align-center" id="logo-name-wrapper">
+                    <img src="../../assets/site_media/Byte_The_Games_Logo.png" alt="Logo" id="main-logo">
+                    <h1 id="name">ByteTheGames</h1>
+                </div>
                 <h2 id="motto">By Gamers, For Gamers</h2>
             </div>
             <div class="v-box justify-center align-center" id="login-container">

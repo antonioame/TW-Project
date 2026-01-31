@@ -2,8 +2,8 @@
 @import "alert.css";
 
 :root {
-    --primary-color: aqua;
-    --secondary-color: aquamarine;
+    --primary-color: yellow;
+    --secondary-color: purple;
     --bg-dark: #111111;
     --error-color: red;
     --text-light: white;
