@@ -17,13 +17,13 @@
                         // Per questo motivo utilizzo il triplo uguale per constatare che sia una
                         // stringa e che il suo valore sia 't'
                         if($game['xbox_supported'] === 't') 
-                            echo "<div class=\"platform xbox\"><img src=\"" . $pathToWorkingDirectory . "/assets/logo_imgs/xbox_logo_light.png\" alt=\"Xbox\"></div>\n";
+                            echo "<div class=\"platform\" data-platform=\"xbox\"><img src=\"" . $pathToWorkingDirectory . "/assets/logo_imgs/xbox_logo_light.png\" alt=\"Xbox\"></div>\n";
                         if($game['playstation_supported'] === 't') 
-                            echo "<div class=\"platform playstation\"><img src=\"" . $pathToWorkingDirectory . "/assets/logo_imgs/playstation_logo_light.png\" alt=\"PlayStation\"></div>\n";
+                            echo "<div class=\"platform\" data-platform=\"playstation\"><img src=\"" . $pathToWorkingDirectory . "/assets/logo_imgs/playstation_logo_light.png\" alt=\"PlayStation\"></div>\n";
                         if($game['pc_supported'] === 't') 
-                            echo "<div class=\"platform pc\"><img src=\"" . $pathToWorkingDirectory . "/assets/logo_imgs/pc_logo_light.png\" alt=\"PC\"></div>\n";
+                            echo "<div class=\"platform\" data-platform=\"pc\"><img src=\"" . $pathToWorkingDirectory . "/assets/logo_imgs/pc_logo_light.png\" alt=\"PC\"></div>\n";
                         if($game['nintendo_supported'] === 't') 
-                            echo "<div class=\"platform nintendo\"><img src=\"" . $pathToWorkingDirectory . "assets/logo_imgs/nintendo_logo_light.png\" alt=\"Nintendo\"></div>\n";
+                            echo "<div class=\"platform\" data-platform=\"nintendo\"><img src=\"" . $pathToWorkingDirectory . "assets/logo_imgs/nintendo_logo_light.png\" alt=\"Nintendo\"></div>\n";
                     ?>
 
                 </div>
@@ -39,7 +39,7 @@
                 tale tag deve essere nascosto in quanto non vogliamo che l'utente modifichi il valore-->
                 <form method="POST" id="add-to-cart-form" action="<?php echo $pathToWorkingDirectory . $pathRelativeToCartHandler; ?>"> 
                     <input type="hidden" name="title" value="<?php echo $game['title']; ?>"> 
-                     <!--<input type="hidden" name="selected-platform">              valorizzato a runtime dall'utente nel browser-->
+                    <input type="hidden" name="input-selected-platform">              
                     <button type="submit" name="add-to-cart" class="add-to-cart-btn">
                         <!--fa fa-cart-plus è l'immagine del carrello
                         l'utilizzo dell'attributo onclick è l'equivalente html di

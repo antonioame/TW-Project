@@ -8,14 +8,30 @@
             $_SESSION['carrello'] = [];     // il carrello è un array di titoli
         }
 
-        $_SESSION['carrello'][] = $_POST['title'];
-        
+        // $_SESSION['carrello'][] = $_POST['title'];
+        $_SESSION['carrello'][] = [
+            'title' => $_POST['title'],
+            'platform' => $_POST['input-selected-platform']
+        ];
+        // Di conseguenza, ogni elemento del carrello sarà del tipo:
+        // [
+        //      0 => title: Forza Horizon, platform: xbox
+        //      etc.
+        // ]
 
         // Per mostrare il popup di aggiunta al carrello
         // appena viene ricaricata la pagina
         $_SESSION['show-popup'] = true;
 
-
+        // Al fine di poter accedere all'ultimo gioco
+        // aggiunto al carrello per poter impostare
+        // l'immagine della piattaforma selezionata nel
+        // popup di confermato inserimento nel carrello
+        // del gioco in game_template.php, ho deciso
+        // di conservare le informazioni necessarie in una
+        // "variabile" temporanea nell'array delle informazioni
+        // sulla sessione
+        $_SESSION['last-added-game-selected-platform'] = $_POST['input-selected-platform'];
 
         // Redirect alla pagina chiamante
         header("Location: " . $_SERVER['HTTP_REFERER']); 

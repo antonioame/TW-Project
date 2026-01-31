@@ -67,13 +67,20 @@
                     // identificati dallo script js.
                     foreach($media as $value) {
                         if(fnmatch('*.mp4', basename($value))) {
+                            $filepath =  $pathToWorkingDirectory . $value;          
+                        
+                            // Per evitare di rompere il layout dello slideshow nel caso non trovi nulla
+                            if(!file_exists($filepath)) {
+                                continue;
+                            }
+
                             echo    "<div class=\"slideshow-card video\" data-card-index=\"" . $mediaIndex++ . "\">\n" .
                                         "<div class=\"card-content\">\n" .
                                         // preload serve a definire cosa viene caricato del video e quando, in particolare
                                         // con il valore "metadata" permette di scaricare solo il primo frame e le informazioni principali
                                         // come dimensioni e durata
                                             "<video class=\"video-thumbnail\" preload=\"metadata\">\n" .
-                                                    "<source src=\"" . $pathToWorkingDirectory . $value . "\" type=\"video/mp4\">\n" .
+                                                    "<source src=\"" . $filepath . "\" type=\"video/mp4\">\n" .
                                             "</video>\n" . 
                                         "</div>\n" .
                                     "</div>\n" ;                    
@@ -84,9 +91,16 @@
                     // le immagini vengono caricate dopo
                     foreach($media as $value) {
                         if(!fnmatch('*.mp4', basename($value))) {
+                            $filepath =  $pathToWorkingDirectory . $value;          
+                        
+                            // Per evitare di rompere il layout dello slideshow nel caso non trovi nulla
+                            if(!file_exists($filepath)) {
+                                continue;
+                            }
+
                             echo    "<div class=\"slideshow-card\" data-card-index=\"". $mediaIndex++ . "\">\n" .
                                         "<div class=\"card-content\">\n" .
-                                            "<img src=\"" . $pathToWorkingDirectory . $value . "\" alt=\"img\">\n" .
+                                            "<img src=\"" . $filepath . "\" alt=\"img\">\n" .
                                         "</div>\n" .
                                     "</div>\n" ;
                         }

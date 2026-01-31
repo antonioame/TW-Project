@@ -2,18 +2,25 @@
     session_start();
     include_once __DIR__ . "/../common_resources/php/database/db_connection.php";
 
-    $cart = [];
+    $cart = []; // Dovrà essere un array di oggetti del seguente tipo:
+                // [
+                //      0 => riga query, platform,
+                //      1 => riga query, platform
+                // ];
 
     // Recupero giochi nel carrello
     if(isset($_SESSION['carrello'])) {
         
-        $titles = $_SESSION['carrello'];
+        $titles = array_column($_SESSION['carrello'], 'title');
+        $platforms = array_column($_SESSION['carrello'], 'platform');
         // l'array del carrello è formato in questo modo:
-        //      0 => title
-        //      1 => title 
+        //      0 => title, platform
+        //      1 => title, platform
         //      etc.
         // per questo motivo abbiamo bisogno di fare più passaggi per poter
         // fare una query
+        // In primo luogo abbiamo bisogno di recuperare solo i titoli, e
+        // tralasciare le piattaforme
 
         // Preventivamente, se non c'è nulla nel carrello, non faccio alcuna
         // elaborazione
@@ -26,8 +33,9 @@
         // di ogni gioco, supponiamo ad esempio di voler comprare uno stesso gioco
         // più volte: 
         //      $_SESSION['carrello'] = [ 
-        //              0 => "COD",
-        //              1 => "COD"
+        //              0 => "COD", "xbox"
+        //              1 => "COD", "playstation"
+        //              etc.
         //      ];
         // la funzione array_unique restituisce un array con senza VALORI duplicati
         // proprio ciò che fa al caso nostro
@@ -71,37 +79,11 @@
                                                     // aggiungo questo ulteriore indice per
                                                     // tenere conto della posizione dell'elemento
                                                     // all'interno dell'array $_SESSION['carrello']
-                $cart[] = $row;
+                $cart[] = [
+                    'game' => $row,
+                    'platform' => $platforms[$index]
+                ];
             }
         }
     }
-?>
-
-<?php
-/*
-        $indexes = [];
-        $titles = [];
-
-        foreach($cartTiltes as $index => $title) {
-            $indexes[] = '$' . ($index + 1);
-            $titles[] = $title;
-        }
-
-        if(empty($titles)) {
-            return;
-        }
-
-        // in questo modo la stringa di query sarà così:
-        // SELECT * FROM games WHERE title IN ($1, $2, $3, ...);
-        // A ciascun $1 corrisponde un elemento dell'array titles
-        $queryCart = "SELECT * FROM games WHERE title IN (" . implode(',', $indexes) . ");";
-        pg_prepare($db, "getAllGamesInCart", $queryCart);
-        $result = pg_execute($db, "getAllGamesInCart", $titles);
-        if(!$result) {
-            die("Errore query per i giochi nel carrello: " . pg_last_error($db));      // in debug
-        }
-        
-        // non uso pg_fetch_assoc perchè devo prendere più righe
-        $cart = pg_fetch_all($result);
-*/
 ?>

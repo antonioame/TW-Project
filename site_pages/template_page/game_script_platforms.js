@@ -38,11 +38,20 @@ platforms.forEach(platform => {
   });
 
   platform.addEventListener('click', () => {
+    
+    // Serve per poter scrivere nel valore dell'input corrispondente nel form 
+    // che poi invieremo il nome della piattaforma selezionata
+    // Si noti che è getElementsByName il metodo utilizzato, che pertanto restituisce
+    // una collezione.
+    const hiddenInput = document.getElementsByName('input-selected-platform')[0];
+    
     // Se la piattaforma è già selezionata, la dobbiamo deselezionare
     if(platform.classList.contains('selected')) {
       platform.classList.remove('selected');
       setLight(img);
       cartButton.disabled = true;   
+
+      hiddenInput.value = "";         // Eliminiamo il valore nell'input
       return;
     } 
 
@@ -54,6 +63,8 @@ platforms.forEach(platform => {
 
     platform.classList.add('selected');
     setDark(img);
+    // Recupera il nome della piattaforma e valorizza l'input del form
+    hiddenInput.value = String(platform.dataset.platform);
     cartButton.disabled = false;   
   });
 });

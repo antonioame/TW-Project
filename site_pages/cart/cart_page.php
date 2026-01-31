@@ -3,6 +3,9 @@
 
     $pathToWorkingDirectory = "../../";
     $pathRelativeToCartHandler = "site_pages/cart/cart_handler.php";
+
+    $games = array_column($cart, 'game');
+    $platforms = array_column($cart, 'platform');
 ?>
 <!DOCTYPE html>
 <html>
@@ -31,14 +34,14 @@
                         <h2>Il tuo carrello</h2>
 
                         <?php 
-                            foreach($cart as $game) :
+                            foreach($games as $index => $game) :
                         ?>
 
                             <div class="cart-entry">
                                 <img src="<?php echo $pathToWorkingDirectory . $game['cover_image'] ?>" class="cart-entry-cover-image" alt="img">
                                 <div class="cart-entry-brief">
                                     <h3><?php echo $game['title'] ?></h3>        
-                                    <img src="<?php echo $pathToWorkingDirectory . "assets/logo_imgs/xbox_logo_light.png" ?>" class="cart-entry-platform-image" alt="img">
+                                    <img src="<?php echo $pathToWorkingDirectory . "assets/logo_imgs/" . $platforms[$index] . "_logo_light.png" ?>" class="cart-entry-platform-image" alt="img">
                                 </div>
                                 <form method="POST" id="remove-from-cart-form" action="<?php echo $pathToWorkingDirectory . $pathRelativeToCartHandler; ?>"> 
                                     <input type="hidden" name="title" value="<?php echo $game['title']; ?>">
@@ -61,7 +64,7 @@
                             <div class="buying-brief">
 
                                 <?php 
-                                    foreach($cart as $game) :
+                                    foreach($games as $game) :
                                 ?>
                                 
                                 <div class="price-entry">
@@ -79,7 +82,7 @@
                                         <?php 
                                             $total = 0;
 
-                                            foreach($cart as $game) {
+                                            foreach($games as $game) {
                                                 $total += $game['price'];
                                             }
 

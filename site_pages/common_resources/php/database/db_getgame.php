@@ -2,11 +2,14 @@
 require_once "db_connection.php"; //stabilisci la connessione
 
 // Ottiene il titolo dal parametro GET
+/*
 if (!isset($_GET['title']) || empty($_GET['title'])) {
     die("Errore: titolo del gioco non specificato");
 }
 
 $title = $_GET['title'];
+*/
+$title = "Forza Horizon 6";
 
 $query = "SELECT * FROM games WHERE title = $1;";
 pg_prepare($db, "getGame", $query);                 // prepara la query parametrizzata per evitare una SQL injection

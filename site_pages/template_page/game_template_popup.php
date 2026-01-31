@@ -27,8 +27,9 @@
         <?php echo "<img src=\"" . $pathToWorkingDirectory . $game['cover_image'] . "\"alt=\"img\">" ?>
         <div class="popup-game-info">
             <?php 
-                echo $game['title']; 
-                echo "<img src=\"\" alt=\"img\">" ;
+                echo $game['title'];
+                echo "<img src=\"" . $pathToWorkingDirectory . "assets/logo_imgs/" . $_SESSION['last-added-game-selected-platform'] . "_logo_light.png" . "\" alt=\"img\">" ;
+                unset($_SESSION['last-added-game-selected-platform']);
             ?>
         </div>
         <div class="popup-price">

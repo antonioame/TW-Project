@@ -2,7 +2,8 @@
     session_start();
     include_once "../common_resources/php/database/db_getgame.php"; // carica i dati del gioco
 
-    $pathToWorkingDirectory = "../../";
+    $pathToWorkingDirectory = "../../";         // Non utilizzo $_SERVER['DOCUMENT_ROOT'] in quanto nel mio caso (Francesco Vecchione), la working directory non corrisponde
+                                                // al root document.
     $pathRelativeToCartHandler = "site_pages/cart/cart_handler.php";
 
     $_SESSION['username'] = 'vecio';
