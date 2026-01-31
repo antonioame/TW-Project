@@ -12,10 +12,21 @@ function viewGameDetails(gameId) {
 // Array per tenere traccia dei generi selezionati dall'utente
 let selectedGenres = [];
 
+// Stringa per la ricerca testuale attuale
+let searchQuery = '';
+
 // Inizializzazione al caricamento della pagina
 document.addEventListener('DOMContentLoaded', function() {
     // Configura i listener per i filtri di genere 
     initGenreFilters();
+    
+    // Inizializza la barra di ricerca con callback che aggiorna il filtro
+    new SearchBar({
+        onSearch: function(query) {
+            searchQuery = query.toLowerCase(); // salva query normalizzata
+            filterGames(); // applica il filtro
+        }
+    });
     
     // Verifica se è stato passato un genere (filtro) iniziale via URL (Metodo GET)
     const initialGenreElement = document.getElementById('initialGenre');
@@ -26,14 +37,14 @@ document.addEventListener('DOMContentLoaded', function() {
             // Aggiunge il genere selezionato all'array
             selectedGenres.push(initialGenre);
             
-            // Attiva il filtro corrispettivo
+            // Attiva lo stile del bottone filtro
             const genreFilter = document.querySelector(`.genre-filter[data-genre="${initialGenre}"]`);
             if (genreFilter) {
                 genreFilter.classList.add('active');
             }
             
-            // Applica il filtro
-            filterGamesByGenre();
+            // Applica il filtro alla visualizzazione
+            filterGames();
         }
     }
 });
@@ -60,35 +71,48 @@ function initGenreFilters() {
             }
             
             // Applica il filtro alla visualizzazione
-            filterGamesByGenre();
+            filterGames();
         });
     });
 }
 
-// Filtra le schede dei giochi in base ai generi selezionati
-function filterGamesByGenre() {
-    // Seleziona tutte le schede gioco della griglia
+// Filtra le schede in base a genere e ricerca testuale
+function filterGames() {
     const gameCards = document.querySelectorAll('.game-card');
     
     gameCards.forEach(card => {
-        // Se nessun genere è selezionato, mostra tutte le schede
-        if (selectedGenres.length === 0) {
-            card.style.display = '';
-            return;
+        let showCard = true;
+        
+        // Verifica filtro genere
+        if (selectedGenres.length > 0) {
+            const gameGenreTags = card.querySelectorAll('.genre-tag');
+            const gameGenres = Array.from(gameGenreTags).map(tag => tag.textContent.trim());
+            
+        // Verifica se almeno un genere della scheda corrisponde ai filtri selezionati
+            const hasMatchingGenre = selectedGenres.some(selectedGenre => 
+                gameGenres.some(gameGenre => 
+                    gameGenre.toLowerCase() === selectedGenre.toLowerCase()
+                )
+            );
+        
+        
+            if (!hasMatchingGenre) {
+                showCard = false;
+            }
         }
         
-        // Estrae i generi della scheda dal testo dei tag
-        const gameGenreTags = card.querySelectorAll('.genre-tag');
-        const gameGenres = Array.from(gameGenreTags).map(tag => tag.textContent.trim());
+        // Verifica filtro ricerca testuale (titolo)
+        if (searchQuery && showCard) {
+            const gameTitle = card.querySelector('.game-title');
+            if (gameTitle) {
+                const titleText = gameTitle.textContent.toLowerCase();
+                if (!titleText.includes(searchQuery)) {
+                    showCard = false;
+                }
+            }
+        }
         
-        // Verifica se almeno un genere della scheda corrisponde ai filtri selezionati
-        const hasMatchingGenre = selectedGenres.some(selectedGenre => 
-            gameGenres.some(gameGenre => 
-                gameGenre.toLowerCase() === selectedGenre.toLowerCase()
-            )
-        );
-        
-        // Mostra o nascondi la scheda in base al risultato del filtro
-        card.style.display = hasMatchingGenre ? '' : 'none';
+        // Mostra o nascondi la scheda
+        card.style.display = showCard ? '' : 'none';
     });
 }
