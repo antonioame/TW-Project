@@ -1,3 +1,5 @@
+/*Importa le variabili CSS globali */
+@import "../common_resources/css/general_style.css";
 /*Importa le regole di base*/
 @import "../common_resources/css/base.css";
 /*Importa le classi di utilità*/

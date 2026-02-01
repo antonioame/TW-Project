@@ -48,6 +48,7 @@
     --overlay-gradient-medium: rgba(0, 0, 0, 0.5); /* Overlay gradiente medio */
     
     /* === COLORI BORDI === */
+    --border-color: rgba(255, 255, 255, 0.2); /* Bordo di default per input/form */
     --border-light: rgba(255, 255, 255, 0.1); /* Bordo chiaro sottile */
     --border-light-medium: rgba(255, 255, 255, 0.2); /* Bordo chiaro medio */
     --border-light-strong: rgba(255, 255, 255, 0.5); /* Bordo chiaro forte */
