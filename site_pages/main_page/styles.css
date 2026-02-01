@@ -1,5 +1,5 @@
 /* GENERAL STYLE */
-@import url(./general_style.css);
+@import url(../common_resources/css/general_style.css);
 
 /* FOOTER */
 @import url(./footer_stylesheet.css);

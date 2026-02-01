@@ -1,6 +1,6 @@
 /* ===== STILI BASE COMUNI PER ENTRAMBI GLI HEADER (per utente autenticato e non) ===== */
 /* Import delle variabili CSS globali */
-@import url('../main_page/general_style.css');
+@import url('../common_resources/css/general_style.css');
 
 .header {
     position: fixed; /* mantiene l'header fisso durante lo scroll */

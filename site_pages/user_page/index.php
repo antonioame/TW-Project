@@ -6,7 +6,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
         <!-- Stili generali e variabili CSS (deve essere caricato prima degli altri CSS) -->
-        <link rel="stylesheet" href="../main_page/general_style.css">
+        <link rel="stylesheet" href="../common_resources/css/general_style.css">
         <link rel="stylesheet" href="../main_page/header_base_stylesheet.css">
         <link rel="stylesheet" href="../main_page/header_autenticated_stylesheet.css">
         <link rel="stylesheet" href="../main_page/footer_stylesheet.css">

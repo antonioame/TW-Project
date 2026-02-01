@@ -51,7 +51,7 @@ $games = pg_fetch_all($result);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
     <!-- Variabili CSS globali -->
-    <link rel="stylesheet" href="../main_page/general_style.css">
+    <link rel="stylesheet" href="../common_resources/css/general_style.css">
     <link rel="stylesheet" href="../common_resources/css/base.css">
     <link rel="stylesheet" href="../common_resources/css/utility.css">
     <?php if (isset($_SESSION['username'])): ?>

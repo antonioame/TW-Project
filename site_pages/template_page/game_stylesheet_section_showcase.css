@@ -1,5 +1,5 @@
 /* GENERAL STYLE */
-@import url(../main_page/general_style.css);
+@import url(../common_resources/css/general_style.css);
 
 :root {
     --cards-gap: 5px; /* gap per le carte */

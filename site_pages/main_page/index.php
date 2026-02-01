@@ -53,7 +53,7 @@ function getTrailerPath($coverImagePath) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
     <!-- Variabili CSS globali -->
-    <link rel="stylesheet" href="general_style.css">
+    <link rel="stylesheet" href="../common_resources/css/general_style.css">
     <link rel="stylesheet" href="styles.css">
     <!-- Include il frammento HTML dell'header appropriato in base allo stato di login dell'utente (per la sessione corrente) -->
     <?php if (isset($_SESSION['username'])): ?>

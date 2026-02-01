@@ -1,6 +1,6 @@
 /* Componente Barra di Ricerca */
 /* Import delle variabili CSS globali */
-@import url('../../main_page/general_style.css');
+@import url('../css/general_style.css');
 
 /* Contenitore della barra di ricerca */
 .search-container {
