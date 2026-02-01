@@ -13,12 +13,8 @@ SET standard_conforming_strings = on;
 -- Roles
 --
 
-CREATE ROLE anto;
-ALTER ROLE anto WITH SUPERUSER INHERIT CREATEROLE CREATEDB LOGIN NOREPLICATION NOBYPASSRLS;
-CREATE ROLE postgres;
-ALTER ROLE postgres WITH SUPERUSER INHERIT CREATEROLE CREATEDB LOGIN REPLICATION BYPASSRLS PASSWORD 'SCRAM-SHA-256$4096:nYjgxfvUjDZdzHiAO/LICA==$mM72rx+0AjExWR9maU8hZ2Em8dEBT6YwA2W84vz8Hss=:gXYfm5DJ26yNPz48uEosjdDaKv5nIMXpOB/sfFoNG+k=';
-CREATE ROLE www;
-ALTER ROLE www WITH NOSUPERUSER INHERIT NOCREATEROLE NOCREATEDB LOGIN NOREPLICATION NOBYPASSRLS PASSWORD 'SCRAM-SHA-256$4096:m7E4HwTriDIPi3O36Vea5A==$FiAFwbqwkzT/rk9oBYfWHdinxSXbZDmT/alTyC7LySo=:ryF3jScuSNmQdH0sqrR7Zz/lrhP+lsDBMFET9UFw8no=';
+CREATE ROLE www
+ALTER ROLE www WITH PASSWORD 'www';
 
 --
 -- User Configurations
@@ -96,13 +92,13 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- Name: TW; Type: DATABASE; Schema: -; Owner: postgres
+-- Name: TW; Type: DATABASE; Schema: -; Owner: www
 --
 
 CREATE DATABASE "TW" WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = icu LOCALE = 'en_US.UTF-8' ICU_LOCALE = 'en-US';
 
 
-ALTER DATABASE "TW" OWNER TO postgres;
+ALTER DATABASE "TW" OWNER TO www;
 
 \unrestrict JW0hIW6QmUWPrQDk43EB5Pq9m5GcUx2QlozekNdHDC0ynZgwndwdLVeJGLrA7rz
 \connect "TW"
@@ -125,7 +121,7 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- Name: games; Type: TABLE; Schema: public; Owner: postgres
+-- Name: games; Type: TABLE; Schema: public; Owner: www
 --
 
 CREATE TABLE public.games (
@@ -148,10 +144,10 @@ CREATE TABLE public.games (
 );
 
 
-ALTER TABLE public.games OWNER TO postgres;
+ALTER TABLE public.games OWNER TO www;
 
 --
--- Name: users; Type: TABLE; Schema: public; Owner: postgres
+-- Name: users; Type: TABLE; Schema: public; Owner: www
 --
 
 CREATE TABLE public.users (
@@ -164,10 +160,10 @@ CREATE TABLE public.users (
 );
 
 
-ALTER TABLE public.users OWNER TO postgres;
+ALTER TABLE public.users OWNER TO www;
 
 --
--- Data for Name: games; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: games; Type: TABLE DATA; Schema: public; Owner: www
 --
 
 COPY public.games (title, price, brief_description, long_description, cover_image, playstation_supported, xbox_supported, nintendo_supported, pc_supported, languages, genres, rating, release_date, developer, media) FROM stdin;
@@ -175,7 +171,7 @@ COPY public.games (title, price, brief_description, long_description, cover_imag
 
 
 --
--- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: www
 --
 
 COPY public.users (username, password, mail, name, surname, birthdate) FROM stdin;
@@ -183,7 +179,7 @@ COPY public.users (username, password, mail, name, surname, birthdate) FROM stdi
 
 
 --
--- Name: games games_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: games games_pkey; Type: CONSTRAINT; Schema: public; Owner: www
 --
 
 ALTER TABLE ONLY public.games
@@ -191,7 +187,7 @@ ALTER TABLE ONLY public.games
 
 
 --
--- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: www
 --
 
 ALTER TABLE ONLY public.users
