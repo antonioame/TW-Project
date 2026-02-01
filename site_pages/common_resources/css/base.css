@@ -1,3 +1,5 @@
+/* Import delle variabili globali */
+@import "general_style.css";
 /*Importa gli stili degli alert*/
 @import "alert.css";
 

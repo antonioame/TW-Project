@@ -46,6 +46,8 @@
     --overlay-video: rgba(0, 0, 0, 0.4); /* Overlay per video background */
     --overlay-gradient-dark: rgba(0, 0, 0, 0.9); /* Overlay gradiente scuro */
     --overlay-gradient-medium: rgba(0, 0, 0, 0.5); /* Overlay gradiente medio */
+    --overlay-primary-color: rgba(99, 102, 241, 0.3); /* Overlay colore primario medio */
+    --overlay-primary-dark: rgba(89, 70, 229, 0.3); /* Overlay colore primario scuro medio */
     
     /* === COLORI BORDI === */
     --border-color: rgba(255, 255, 255, 0.2); /* Bordo di default per input/form */
