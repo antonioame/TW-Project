@@ -45,7 +45,7 @@ $games = pg_fetch_all($result);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catalogo Giochi - GameStore</title>
+    <title>Catalogo Giochi | ByteTheGames</title>
     <!-- Jersey 10 per il nome del sito (da Google Fonts) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,8 +214,8 @@ $games = pg_fetch_all($result);
 
                             <!-- Bottone di azione -->
                             <div class="game-card-footer">
-                                <button class="btn-view-details btn-full-width" onclick="viewGameDetails('<?php // Passa il titolo escapato alla funzione JS per la pagina del prodotto
-                                echo htmlspecialchars($game['title']); ?>')">
+                                <button class="btn-view-details btn-full-width" data-game-title="<?php // Passa il titolo tramite data attribute (per evitare problemi con caratteri speciali, es. apostrofo)
+                                echo htmlspecialchars($game['title']); ?>">
                                     Vedi Dettagli
                                 </button>
                             </div>

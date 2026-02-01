@@ -242,8 +242,6 @@ body {
     box-shadow: var(--shadow-lg);
     /* transizione per hover */
     transition: transform 0.3s ease, box-shadow 0.3s ease; /* ease = transizione naturale e fluida */
-    /* cursore clickabile */
-    cursor: pointer;
 }
 
 /* comportamento hover della card */

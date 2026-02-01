@@ -9,6 +9,26 @@ function viewGameDetails(gameId) {
     window.location.href = `../template_page/game_template.php?title=${encodeURIComponent(gameId)}`;
 }
 
+// Inizializza i listener per i bottoni "Vedi Dettagli"
+function initViewDetailsButtons() {
+    // Seleziona tutti i bottoni "Vedi Dettagli" dalle schede dei giochi
+    const viewDetailsButtons = document.querySelectorAll('.btn-view-details');
+    
+    // Itera su ogni bottone per aggiungere il listener di click
+    viewDetailsButtons.forEach(button => {
+        // Aggiunge listener di click al bottone
+        button.addEventListener('click', function() {
+            // Estrae il titolo del gioco dall'attributo data-game-title
+            const gameTitle = this.getAttribute('data-game-title');
+            // Verifica che il titolo sia presente prima di procedere
+            if (gameTitle) {
+                // Chiama la funzione per reindirizzare alla pagina del gioco
+                viewGameDetails(gameTitle);
+            }
+        });
+    });
+}
+
 // Array per tenere traccia dei generi selezionati dall'utente
 let selectedGenres = [];
 
@@ -19,6 +39,9 @@ let searchQuery = '';
 document.addEventListener('DOMContentLoaded', function() {
     // Configura i listener per i filtri di genere 
     initGenreFilters();
+    
+    // Configura i listener per i bottoni "Vedi Dettagli"
+    initViewDetailsButtons();
     
     // Inizializza la barra di ricerca con callback che aggiorna il filtro
     new SearchBar({
