@@ -56,6 +56,8 @@
                                                                           // problemi con l'index-of-product  
         }
 
+        if(count($_SESSION['carrello']) == 0) unset($_SESSION['carrello']);
+
         // Redirect alla pagina chiamante
         header("Location: " . $_SERVER['HTTP_REFERER']); 
         exit;
