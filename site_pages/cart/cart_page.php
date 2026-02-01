@@ -93,9 +93,12 @@
                                     </h4></span>
                                 </div>
                             </div>
-                            <div class="pay-btn-container">
-                                <button id="pay-btn">Procedi al pagamento</button>
-                            </div>
+                            <form class="pay-btn-container" method="POST" action="<?php echo $pathToWorkingDirectory . $pathRelativeToCartHandler; ?>">
+                                <input type="hidden" name="checkout-done" value="checkout">
+                                <button type="submit" id="pay-btn" <?php if(!isset($_SESSION['carrello'])) echo "disabled"?>>
+                                    Procedi al pagamento
+                                </button>
+                            </form>
                         </div>  
                     </div>
                 </div>
@@ -103,9 +106,24 @@
             </section>
 
             <!-- FOOTER -->
-            <?php include_once "../main_page/footer.html" ?>        
-        </div>
+            <?php include_once "../main_page/footer.html" ?> 
         
-        <script src="../main_page/header_script.js"></script>
+        <script type="module"> // Definito come modulo per far funzionare l'import 
+            <?php 
+                // Quando viene ricaricata la pagina, viene mostrato il toast che notifica l'avvenuto ordine
+                // show-checkout-toast è valorizzata dal form con il bottone #pay-btn di submit
+                if(isset($_SESSION['show-checkout-toast']) && $_SESSION['show-checkout-toast']) :
+            ?>
+            import { showToast } from "../common_resources/javascript/alert";
+
+            document.addEventListener('DOMContentLoaded', function() {
+                showToast("Ordine completato con successo", "success");
+                setTimeout(() => { window.location.href = "../main_page/index.php"; }, 4000);
+            });
+            <?php
+                unset($_SESSION['show-checkout-toast']);
+                endif;
+            ?>       
+        </script>
     </body>
 </html>

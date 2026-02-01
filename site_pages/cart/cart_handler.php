@@ -60,4 +60,16 @@
         header("Location: " . $_SERVER['HTTP_REFERER']); 
         exit;
     }
+
+    if(isset($_POST['checkout-done'])) {
+        unset($_SESSION['carrello']);
+
+        // Dopo aver ricaricato la pagina, in quanto viene fatta la redirezione dall'header sottostante
+        // voglio che venga mostrato il toast (messaggio al lato dello schermo) di avvenuto pagamento
+        $_SESSION['show-checkout-toast'] = true;
+
+        // Redirect alla pagina chiamante
+        header("Location: " . $_SERVER['HTTP_REFERER']); 
+        exit;
+    }
 ?>

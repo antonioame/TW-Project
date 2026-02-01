@@ -12,8 +12,8 @@
     <h2>ALT! Non sei un utente autenticato</h2>
     <div class="popup-actions">
         <div id="close-button" onclick="closePopup()">&times;</div>
-        <button id="signup-button" onclick="window.location.href = '<?php echo $pathToWorkingDirectory . 'site_pages/login_page/login_page.html?signup' ?>'" >Registrati</button>
-        <button id="login-button" onclick="window.location.href = '<?php echo $pathToWorkingDirectory . 'site_pages/login_page/login_page.html' ?>'" >Effettua il login</button>
+        <button id="signup-button" onclick="window.location.href = '<?php echo $pathToWorkingDirectory . 'site_pages/login_page/index.html?signup' ?>'" >Registrati</button>
+        <button id="login-button" onclick="window.location.href = '<?php echo $pathToWorkingDirectory . 'site_pages/login_page/index.html' ?>'" >Effettua il login</button>
     </div>
 
     <!-- Ulteriore modo per circonadare codice html in php, senza abusare di echo -->
