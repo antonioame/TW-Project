@@ -10,6 +10,7 @@
     --primary-color: #6366f1; /* Colore primario */
     --primary-dark: #4f46e5; /* Variante scura del colore primario */
     --secondary-color: #ec4899; /* Colore secondario */
+    --error-color: #ef4444; /* Colore errore/logout (rosso) */
     
     /* === COLORI DEL TESTO === */
     --text-light: #ffffff; /* Testo chiaro/bianco */
@@ -61,6 +62,8 @@
     --black-50: rgba(0, 0, 0, 0.5); /* Nero 50% opacità */
     --black-40: rgba(0, 0, 0, 0.4); /* Nero 40% opacità */
     --black-30: rgba(0, 0, 0, 0.3); /* Nero 30% opacità */
+    --error-bg-light: rgba(239, 68, 68, 0.15); /* Sfondo errore 1 */
+    --error-bg-lighter: rgba(239, 68, 68, 0.3); /* Sfondo errore 2 */
     
     /* === OMBRE (BOX SHADOW) === */
     --shadow-sm: 0 4px 15px rgba(99, 102, 241, 0.3); /* Ombra piccola (con colore primario) */

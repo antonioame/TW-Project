@@ -270,7 +270,7 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--border-gray-light);
+    background: var(--white-70);
     transition: var(--transition);
 }
 
@@ -282,7 +282,7 @@
 .progress-bar {
     width: 100%;
     height: 4px;
-    background: var(--border-gray-lighter);
+    background: var(--white-80);
     border-radius: 2px;
     overflow: hidden;
 }

@@ -4,15 +4,19 @@
 
 /* Bottone Carrello */
 .btn-cart {
-    background: transparent; /* sfondo trasparente */
+    background: var(--border-light); /* sfondo chiaro */
     color: var(--text-light); /* testo chiaro */
     border: 2px solid transparent; /* bordo invisibile di default */
+    box-shadow: var(--shadow-sm); /* ombra marcata */
+    display: flex; /* layout flex */
+    align-items: center; /* allineamento verticale */
 }
 
 /* Proprietà on hover */
 .btn-cart:hover {
-    border-color: var(--primary-color); /* bordo visibile */
+    background: var(--border-light-medium); /* sfondo leggermente più visibile */
     color: var(--primary-color); /* cambia colore testo */
+    transform: translateY(-2px); /* sollevamento */
 }
 
 /* Bottone Profilo */
@@ -40,14 +44,18 @@
 
 /* Bottone Logout */
 .btn-logout {
-    background: transparent; /* sfondo trasparente */
+    background: var(--error-bg-light); /* sfondo rosso leggero */
     color: var(--error-color); /* colore rosso per logout */
     border: 2px solid transparent; /* bordo trasparente (non visibile) */
+    box-shadow: var(--shadow-sm); /* ombra marcata */
+    display: flex; /* layout flex */
+    align-items: center; /* allineamento verticale */
 }
 
 /* Proprietà on hover */
 .btn-logout:hover {
+    background: var(--error-bg-lighter); /* sfondo rosso più intenso */
     border-color: var(--error-color); /* bordo rosso */
-    background: rgba(239, 68, 68, 0.1); /* sfondo rosso non opaco */
     transform: translateY(-2px); /* sollevamento */
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4); /* ombra rossa */
 }
