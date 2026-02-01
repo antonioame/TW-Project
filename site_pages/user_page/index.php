@@ -38,8 +38,8 @@
                             <input disabled data-not-empty data-email-format placeholder="email" id="email" name="email" class="control" type="email">
                         </div>
                         <div class="h-box">
-                            <button id="personal-details-saver" class="control hidden" type="submit">Salva</button>
                             <button id="modify-enabler" class="control" type="button">Modifica</button>
+                            <button id="personal-details-saver" class="control hidden" type="submit">Salva</button>
                         </div>
                     </form>
                 </section>
