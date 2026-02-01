@@ -62,7 +62,7 @@
             </section>
 
             <!-- FOOTER -->
-            <?php include_once "../main_page/footer.html" ?>        
+            <?php include_once $pathToWorkingDirectory . "site_pages/main_page/footer.html" ?>        
         </div>
         
         <!-- OVERLAY e POP-UP --> 
@@ -72,7 +72,7 @@
 
         </div>
         
-        <script src="../main_page/header_script.js"></script>
+        <script src="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_script.js" ?>"></script>
         <script src="game_script_slideshow.js"></script>
         <script src="game_script_platforms.js"></script>
         <script src="game_script_popup.js"></script>
