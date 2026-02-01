@@ -1,12 +1,6 @@
 /* Import degli stili di base */
 @import "base.css";
 
-/* Variabili locali per un fine-tuning rapido */
-:root {
-    --transition-speed: 0.2s;
-    --input-bg: rgba(255, 255, 255, 0.05);
-}
-
 .control {
     width: 100%; /* Gestito dal contenitore nel file precedente */
     background-color: var(--input-bg);
@@ -66,7 +60,7 @@ button.danger {
 
 button.danger:hover {
     background-color: var(--error-color) !important;
-    color: white !important;
+    color: var(--text-light) !important;
     box-shadow: 0 0 15px var(--error-color);
 }
 

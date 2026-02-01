@@ -21,6 +21,7 @@
     --bg-dark: #111827; /* Sfondo scuro (principale) */
     --bg-mid: #354360; /* Sfondo medio */
     --bg-light: #f9fafb; /* Sfondo chiaro */
+    --input-bg: rgba(255, 255, 255, 0.05); /* Sfondo trasparente per controlli */
     
     /* === COLORI PER PAGINA PRODOTTI === */
     --products-bg-dark-1: #1a1f3a; /* Sfondo scuro prodotti 1 */
@@ -99,6 +100,8 @@
     
     /* === TRANSIZIONI === */
     --transition: all 0.3s ease; /* Transizione comune */
+    --transition-speed: 0.3s; /* Velocità di transizione comune */
+    --control-transition-speed: 0.2s; /* Velocità di transizione controlli */
 }
 
 body {
