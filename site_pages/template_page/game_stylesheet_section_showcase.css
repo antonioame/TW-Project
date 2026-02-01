@@ -65,13 +65,8 @@
 }
 
 .game-tag:hover {
-    cursor: pointer;
     color: var(--text-light);
     border: 3px solid var(--text-light);
-}
-
-.game-tag:active {
-    cursor: default;
 }
 
 .subsection-game-medias {
