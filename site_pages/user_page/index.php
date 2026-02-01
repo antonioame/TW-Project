@@ -1,3 +1,7 @@
+<?php
+// Avvia la sessione per poter accedere ai dati dell'utente
+session_start();
+?>
 <!DOCTYPE html>
 <html>
     <head>

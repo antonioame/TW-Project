@@ -1,6 +1,6 @@
 <?php
 // Inizializza il nome utente con valore di default (fallback)
-$userName = 'Utente';
+$userName = '';
 // Verifica se esiste una sessione attiva con username
 if (isset($_SESSION['username'])) {
     // Include la configurazione per la connessione al database
@@ -34,7 +34,7 @@ if (isset($_SESSION['username'])) {
                 ?> 
             </button>
             <button class="btn-profile" onclick="window.location.href='../user_page/index.php'">
-                <span class="profile-text">Ciao, <?php echo $userName; ?>!</span>
+                <span class="profile-text"><?php echo $userName ? "Ciao, " . $userName . "!" : "Profilo"; ?></span>
             </button>
             <button class="btn-logout" onclick="handleLogout()">Logout</button>
         </nav>
