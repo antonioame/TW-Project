@@ -26,7 +26,13 @@ if (isset($_SESSION['username'])) {
         </div>
         <nav class="nav-buttons">
             <button class="btn-catalog" onclick="window.location.href='../products/products.php'">Catalogo</button>
-            <button class="btn-cart" onclick="window.location.href='../cart/cart_page.php'">Carrello</button>
+            <button class="btn-cart" onclick="window.location.href='../cart/cart_page.php'">Carrello 
+                <?php 
+                    if(isset($_SESSION['carrello'])) {
+                        echo " (" . count($_SESSION['carrello']) . ")";
+                    } 
+                ?> 
+            </button>
             <button class="btn-profile" onclick="window.location.href='../user_page/index.php'">
                 <span class="profile-text">Ciao, <?php echo $userName; ?>!</span>
             </button>
