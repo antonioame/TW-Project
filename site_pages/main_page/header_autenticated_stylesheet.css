@@ -2,6 +2,23 @@
 
 /* ===== STILI SPECIFICI PER HEADER DELL'UTENTE AUTENTICATO ===== */
 
+/* Bottone Catalogo */
+.btn-catalog {
+    background: var(--border-light); /* sfondo chiaro */
+    color: var(--text-light); /* testo chiaro */
+    border: 2px solid transparent; /* bordo invisibile di default */
+    box-shadow: var(--shadow-sm); /* ombra evidente */
+    display: flex; /* layout flex */
+    align-items: center; /* allineamento verticale */
+}
+
+/* Proprietà on hover */
+.btn-catalog:hover {
+    background: var(--border-light-medium); /* sfondo più visibile */
+    color: var(--primary-color); /* colore testo */
+    transform: translateY(-2px); /* sollevamento */
+}
+
 /* Bottone Carrello */
 .btn-cart {
     background: var(--border-light); /* sfondo chiaro */
