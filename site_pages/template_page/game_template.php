@@ -12,6 +12,11 @@
         <meta charset="UTF-8">
         <title>ByteTheGames - <?php echo $game['title'] ?> </title>
 
+        <!-- Jersey 10 per il nome del sito (da Google Fonts) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+        
         <!-- questa è una libreria di icone presa direttamente da  w3schools
         tutte le icone sono che sono incluse in questa libreria vengono richiamate
         con la classe generale "fa" e poi un'altra classe come ad esempio "fa-cart-plus"-->

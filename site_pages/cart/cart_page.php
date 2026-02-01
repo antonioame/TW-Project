@@ -13,13 +13,18 @@
         <meta charset="UTF-8">
         <title>ByteTheGames - Il tuo carrello </title>
 
+        <!-- Jersey 10 per il nome del sito (da Google Fonts) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+        
         <!-- questa è una libreria di icone presa direttamente da  w3schools
         tutte le icone sono che sono incluse in questa libreria vengono richiamate
         con la classe generale "fa" e poi un'altra classe come ad esempio "fa-cart-plus"-->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
         <link type="text/css" rel="stylesheet" href="./cart_stylesheet.css">
-        <link rel="stylesheet" href="..\common_resources\css\alert.css">
-        <link tyoe="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/footer_stylesheet.css" ?>">
+        <link rel="stylesheet" href="../common_resources/css/alert.css">
+        <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/footer_stylesheet.css" ?>">
 
     </head>
     <body>

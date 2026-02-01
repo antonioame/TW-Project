@@ -1,6 +1,6 @@
 /* GENERAL STYLE */
-@import url(../main_page/general_style.css);
-@import url(..//template_page/game_stylesheet.css);
+@import url(../common_resources/css/general_style.css);
+@import url(../template_page/game_stylesheet.css);
 
 .base-layer {
     min-height: 100vh;          /* per evitate spazi bianchi al di sotto del footer se non ci sono elementi nel carrello */
