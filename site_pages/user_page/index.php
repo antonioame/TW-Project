@@ -51,7 +51,7 @@
                     <form id="account-security-form" class="v-box align-start" method="post">
                         <button id="change-password-enabler" class="control" type="button">Modifica password</button>
                         
-                        <div class="v-box hidden" id="change-password-container">
+                        <div class="v-box full hidden" id="change-password-container">
                             <input data-not-empty data-password-format placeholder="old password" class="control" type="password" name="old-password" id="old-password">
                             <input data-not-empty data-password-format placeholder="new password" class="control" type="password" name="new-password" id="new-password">
                             <input data-not-empty data-password-format data-password-identical="new-password" placeholder="confirm new password" class="control" type="password" name="confirm-new-password" id="confirm-new-password">
