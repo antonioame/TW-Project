@@ -87,7 +87,7 @@
                         }                
                     }
 
-                    /*
+                    
                     // le immagini vengono caricate dopo
                     foreach($media as $value) {
                         if(!fnmatch('*.mp4', basename($value))) {
@@ -105,8 +105,8 @@
                                     "</div>\n" ;
                         }
                     }
-                        */
 
+                    /*
                     // Codice di prova da eliminare
                     for($i = 0; $i < 10; $i++) {
                         echo    "<div class=\"slideshow-card\" data-card-index=\"". $mediaIndex++ . "\">\n" .
@@ -115,6 +115,7 @@
                                     "</div>" .
                                 "</div>\n" ;
                     }
+                    */
                 ?>
 
             </div>

@@ -106,5 +106,6 @@
             <?php include_once "../main_page/footer.html" ?>        
         </div>
         
+        <script src="../main_page/header_script.js"></script>
     </body>
 </html>

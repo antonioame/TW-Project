@@ -28,7 +28,7 @@ INSERT INTO public.games (
  ARRAY['Italiano', 'Inglese', 'Francese'],
  ARRAY['Horror', 'Multiplayer', 'Survival'],
  82, '2016-06-14', 'Behaviour Interactive', 'Behaviour Interactive',
- ARRAY['assets/games_media/Dead_by_Daylight/screenshot1.jpg', 'assets/games_media/Dead_by_Daylight/screenshot2.jpg', 'assets/games_media/Dead_by_Daylight/screenshot3.jpg', 'assets/games_media/Dead_by_Daylight/screenshot4.jpg', 'assets/games_media/Dead_by_Daylight/screenshot5.jpg', 'assets/games_media/Dead_by_Daylight/screenshot6.jpg', 'assets/games_media/Dead_by_Daylight/screenshot7.jpg', 'assets/games_media/Dead_by_Daylight/trailer.mp4',]),
+ ARRAY['assets/games_media/Dead_by_Daylight/screenshot1.jpg', 'assets/games_media/Dead_by_Daylight/screenshot2.jpg', 'assets/games_media/Dead_by_Daylight/screenshot3.jpg', 'assets/games_media/Dead_by_Daylight/screenshot4.jpg', 'assets/games_media/Dead_by_Daylight/screenshot5.jpg', 'assets/games_media/Dead_by_Daylight/screenshot6.jpg', 'assets/games_media/Dead_by_Daylight/screenshot7.jpg', 'assets/games_media/Dead_by_Daylight/trailer.mp4']),
 
 -- EA Sports FC 26
 ('EA Sports FC 26', 59.99,

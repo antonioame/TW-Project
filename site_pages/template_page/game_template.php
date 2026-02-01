@@ -67,6 +67,7 @@
 
         </div>
         
+        <script src="../main_page/header_script.js"></script>
         <script src="game_script_slideshow.js"></script>
         <script src="game_script_platforms.js"></script>
         <script src="game_script_popup.js"></script>
