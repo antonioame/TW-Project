@@ -8,10 +8,21 @@
     $platforms = array_column($cart, 'platform');
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="it">
     <head>
         <meta charset="UTF-8">
-        <title>ByteTheGames - Il tuo carrello </title>
+        <title>Carrello | ByteTheGames</title>
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta name="description" content="Il tuo carrello">
+        <meta name="author" content="Francesco Vecchione">
+        <meta name="application-name" content="ByteTheGames">
+        <meta name="copyright" content="Copyright 2026 - DIEM - UNISA">
+        <meta name="language" content="Italian">
+        <meta name="robots" content="noindex, nofollow">
+
+        <link rel="icon" type="image/x-icon" href="../../assets/site_media/favicon.ico">
 
         <!-- Jersey 10 per il nome del sito (da Google Fonts) -->
         <link rel="preconnect" href="https://fonts.googleapis.com">

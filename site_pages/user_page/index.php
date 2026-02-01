@@ -3,7 +3,7 @@
 session_start();
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="it">
     <head>
         <title>Account | ByteTheGames</title>
 

@@ -7,10 +7,21 @@
     $pathRelativeToCartHandler = "site_pages/cart/cart_handler.php";
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="it">
     <head>
         <meta charset="UTF-8">
-        <title>ByteTheGames - <?php echo $game['title'] ?> </title>
+        <title><?php echo $game['title'] ?> | ByteTheGames </title>
+        
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta name="description" content="Pagina descrittiva del prodotto">
+        <meta name="author" content="Francesco Vecchione">
+        <meta name="application-name" content="ByteTheGames">
+        <meta name="copyright" content="Copyright 2026 - DIEM - UNISA">
+        <meta name="language" content="Italian">
+        <meta name="robots" content="index, follow">
+
+        <link rel="icon" type="image/x-icon" href="../../assets/site_media/favicon.ico">
 
         <!-- Jersey 10 per il nome del sito (da Google Fonts) -->
         <link rel="preconnect" href="https://fonts.googleapis.com">

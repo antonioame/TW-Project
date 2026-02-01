@@ -47,7 +47,16 @@ function getTrailerPath($coverImagePath) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ByteTheGames - By Gamers. For Gamers.</title>
+    <title>Home | ByteTheGames</title>
+
+    <meta name="description" content="Scopri una favolosa selezione di videogiochi">
+    <meta name="author" content="Antonio Ametrano">
+    <meta name="application-name" content="ByteTheGames">
+    <meta name="copyright" content="Copyright 2026 - DIEM - UNISA">
+    <meta name="language" content="Italian">
+    <meta name="robots" content="index, follow">
+
+    <link rel="icon" type="image/x-icon" href="../../assets/site_media/favicon.ico">
     <!-- Jersey 10 per il nome del sito (da Google Fonts) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
