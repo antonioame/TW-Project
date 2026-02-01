@@ -38,7 +38,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4); /* scurisce il video */
+    background: var(--overlay-video); /* scurisce il video */
 }
 
 .hero-content {
@@ -59,7 +59,7 @@
     font-size: 3rem; /* dimensione grande */
     font-weight: 800; /* grassetto */
     line-height: 1.2; /* altezza riga */
-    text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.5); /* effetto profondità */
+    text-shadow: var(--text-shadow-hero); /* effetto profondità */
     animation: fadeInUp 1s ease; /* animazione di ingresso */
 }
 
@@ -87,16 +87,16 @@
     font-size: 1.1rem;
     border: none;
     border-radius: 50px;
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--white-translucent);
     backdrop-filter: blur(10px);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-search);
     outline: none;
     transition: var(--transition);
 }
 
 .search-bar:focus {
-    box-shadow: 0 10px 50px rgba(99, 102, 241, 0.4); /* evidenzia al focus */
-    background: rgba(255, 255, 255, 1); /* sfondo pieno */
+    box-shadow: var(--shadow-search-focus); /* evidenzia al focus */
+    background: var(--white-full); /* sfondo pieno */
 }
 
 .search-btn {
@@ -175,7 +175,7 @@
     overflow: hidden;
     cursor: pointer;
     transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-lg);
     /* Sfondo di fallback unico per tutte le card dei giochi */
     background-image: url('https://wallpapercave.com/wp/wp15086386.webp');
     background-size: cover;
@@ -185,7 +185,7 @@
 .game-card.active {
     min-width: 500px;
     height: 450px;
-    box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+    box-shadow: var(--shadow-xl);
 }
 
 .game-image,
@@ -238,7 +238,7 @@
     justify-content: center;
     cursor: pointer;
     transition: var(--transition);
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    box-shadow: var(--shadow-sm);
 }
 
 .carousel-btn svg {
@@ -270,7 +270,7 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #d1d5db;
+    background: var(--border-gray-light);
     transition: var(--transition);
 }
 
@@ -282,7 +282,7 @@
 .progress-bar {
     width: 100%;
     height: 4px;
-    background: #e5e7eb;
+    background: var(--border-gray-lighter);
     border-radius: 2px;
     overflow: hidden;
 }
@@ -343,7 +343,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--black-50);
     transition: var(--transition);
 }
 
@@ -354,7 +354,7 @@
 }
 
 .category-card:hover .category-overlay {
-    background: rgba(0, 0, 0, 0.3);
+    background: var(--black-30);
 }
 
 .category-name {
@@ -365,7 +365,7 @@
     font-size: 1.5rem;
     font-weight: 700;
     z-index: 1;
-    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+    text-shadow: var(--text-shadow-overlay);
 }
 
 /* ANIMAZIONI */

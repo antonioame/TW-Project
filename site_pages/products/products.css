@@ -1,22 +1,14 @@
 /* ===== LAYOUT GENERALE ===== */
-/* Azzera margini e padding per tutti gli elementi */
-* {
-    margin: 0;
-    padding: 0;
-    /* usa box sizing border box per tutte le dimensioni */
-    box-sizing: border-box;
-}
-
 /* stile generale area body generale */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    background: linear-gradient(135deg, var(--products-bg-dark-1) 0%, var(--products-bg-dark-2) 50%, var(--products-bg-dark-3) 100%);
     /* altezza minima viewport completa */
     min-height: 100vh;
     /* spazio superiore per compensare header fisso */
     padding-top: 6rem;
     /* nessun padding inferiore (fa si che non ci sia spazio sotto al footer) */
     padding-bottom: 0;
+    font-family: 'Helvetica', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
 
 /* contenitore centrale con larghezza massima */
@@ -26,7 +18,7 @@ body {
     /* centra orizzontalmente il contenuto */
     margin: 0 auto;
     /* padding interno per separare contenuti dai bordi */
-    padding: 2rem 1.5rem 2rem 1.5rem;
+    padding: 4rem 2rem 4rem 2rem;
 }
 
 /* ===== TITOLO PAGINA ===== */
@@ -35,26 +27,32 @@ body {
     /* centra testi orizzontalmente */
     text-align: center;
     /* spazio inferiore per separare dai filtri e contenuto */
-    margin-bottom: 3rem;
+    margin-bottom: 4rem;
     /* colore testo principale */
-    color: white;
+    color: var(--text-light);
 }
 
 /* titolo principale pagina catalogo */
 .products-page-header h1 {
     font-size: 3rem;
-    font-weight: 700;
+    font-weight: 800;
     /* spazio sotto titolo */
-    margin-bottom: 0.5rem;
-    /* ombra per leggibilita su sfondo */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin-bottom: 1rem;
+    /* gradiente colorato brillante per il testo */
+    background: linear-gradient(135deg, var(--products-title-gradient-start) 0%, var(--products-title-gradient-mid) 40%, var(--products-title-gradient-end) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    /* ombra per profondità su sfondo scuro */
+    filter: var(--drop-shadow-title);
 }
 
 /* sottotitolo */
 .subtitle {
     font-size: 1.2rem;
-    opacity: 0.9;
-    font-weight: 300;
+    color: var(--white-80);
+    font-weight: 400;
+    margin-bottom: 1rem;
 }
 
 /* ===== BARRA DI RICERCA ===== */
@@ -79,13 +77,17 @@ body {
     /* margine superiore per separare dal titolo */
     margin-top: 2rem;
     /* padding interno del contenitore */
-    padding: 1.5rem;
-    /* sfondo scuro e semitrasparente */
-    background: rgba(0, 0, 0, 0.2);
+    padding: 2rem;
+    /* sfondo blu scuro semitrasparente */
+    background: var(--products-filter-bg);
     /* angoli arrotondati */
-    border-radius: 16px;
+    border-radius: 20px;
+    /* ombra elegante */
+    box-shadow: var(--shadow-filter);
     /* effetto sfocatura */
     backdrop-filter: blur(10px);
+    /* bordo sottile per definizione */
+    border: 1px solid var(--border-light);
 }
 
 /* singolo bottone per filtro genere */
@@ -103,9 +105,9 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     /* filtro bianco e nero fisso per i bottoni non attivi */
-    filter: grayscale(100%) brightness(0.8);
-    /* bordo bianco semitrasparente */
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    filter: grayscale(100%) brightness(0.7);
+    /* bordo chiaro semitrasparente */
+    border: 2px solid var(--border-light-medium);
     /* angoli arrotondati */
     border-radius: 12px;
     /* indica che elemento è clickabile (dal cursore) */
@@ -127,7 +129,7 @@ body {
     /* estende il raggio di 2px oltre i bordi */
     inset: -2px;
     /* sfondo scuro semitrasparente */
-    background: rgba(0, 0, 0, 0.25);
+    background: var(--black-40);
     /* angoli arrotondati uguali al filtro */
     border-radius: 12px;
     /* permette interazione con elementi sottostanti */
@@ -167,10 +169,10 @@ body {
     font-size: 1.2rem;
     /* grassetto per enfasi */
     font-weight: 800;
-    /* colore bianco per contrasto */
-    color: white;
+    /* colore chiaro per contrasto */
+    color: var(--text-light);
     /* ombra per leggibilità su immagini */
-    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+    text-shadow: var(--text-shadow-xl);
     /* transizione fluida */
     transition: all 0.3s ease;
     /* spaziatura aumentata tra caratteri */
@@ -182,9 +184,9 @@ body {
     /* solleva bottone */
     transform: translateY(-2px);
     /* bordo più visibile */
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: var(--border-light-strong);
     /* aggiunge ombra (per effetto rilievo) */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--black-30);
 }
 
 /* overlay per filtro attivo */
@@ -199,17 +201,17 @@ body {
     /* rimuove il filtro bianco e nero */
     filter: grayscale(0%) brightness(1);
     /* bordo colorato come il gradiente della pagina */
-    border-color: #667eea;
+    border-color: var(--products-filter-active);
     /* ombra colorata */
-    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.5);
+    box-shadow: var(--shadow-filter-active);
 }
 
 /* testo del genere quando il filtro è attivo */
 .genre-filter.active span {
-    /* mantiene il colore bianco */
-    color: white;
+    /* colore chiaro */
+    color: var(--text-light);
     /* ombra leggermente ridotta per contrasto */
-    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+    text-shadow: var(--text-shadow-lg);
 }
 
 /* ===== GRIGLIA PRODOTTI ===== */
@@ -237,7 +239,7 @@ body {
     /* nasconde overflow per mantenere bordi puliti (altrimenti è mal gestita l'ombra) */
     overflow: hidden;
     /* ombra generale della card */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--shadow-lg);
     /* transizione per hover */
     transition: transform 0.3s ease, box-shadow 0.3s ease; /* ease = transizione naturale e fluida */
     /* cursore clickabile */
@@ -249,7 +251,7 @@ body {
     /* solleva leggermente la card */
     transform: translateY(-8px);
     /* aumenta ombra */
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    box-shadow: var(--shadow-card-hover);
 }
 
 /* Immagine di sfondo della card */
@@ -312,7 +314,7 @@ body {
     /* padding interno per separare testo dai bordi */
     padding: 1.5rem;
     /* colore testo */
-    color: white;
+    color: var(--text-light);
 }
 
 /* ===== HEADER SCHEDA ===== */
@@ -331,7 +333,7 @@ body {
     /* spazio inferiore */
     margin-bottom: 0.5rem;
     /* ombra per contrasto su immagini */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: var(--text-shadow-md);
     /* interlinea stretta */
     line-height: 1.2;
 }
@@ -341,7 +343,7 @@ body {
     /* rende il prezzo come elemento inline con padding */
     display: inline-block;
     /* sfondo gradiente per evidenziare il prezzo */
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    background: linear-gradient(135deg, var(--products-card-price-gradient-start) 0%, var(--products-card-price-gradient-end) 100%);
     /* padding interno */
     padding: 0.4rem 1rem;
     /* bordi arrotondati */
@@ -351,7 +353,7 @@ body {
     /* peso del prezzo */
     font-weight: 700;
     /* leggera ombra per rilievo */
-    box-shadow: 0 4px 10px rgba(245, 87, 108, 0.4);
+    box-shadow: var(--products-price-shadow);
 }
 
 /* ===== DESCRIZIONE ===== */
@@ -365,7 +367,7 @@ body {
     /* leggera trasparenza per tono */
     opacity: 0.95;
     /* ombra per rendere testo leggibile su immagini */
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    text-shadow: var(--text-shadow-sm);
 }
 
 /* ===== INFO AGGIUNTIVE ===== */
@@ -390,13 +392,13 @@ body {
 
 .rating-value {
     /* sfondo leggero per evidenziare il valore */
-    background: rgba(255, 193, 7, 0.2);
+    background: var(--rating-bg);
     /* padding interno */
     padding: 0.2rem 0.5rem;
     /* angoli arrotondati */
     border-radius: 8px;
     /* proprietà font */
-    color: #ffc107;
+    color: var(--rating-color);
 }
 
 /* Generi */
@@ -413,7 +415,7 @@ body {
 
 .genre-tag {
     /* sfondo per i badge/etichette di genere */
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--border-light-medium);
     /* sfocatura dietro etichetta */
     backdrop-filter: blur(10px);
     /* padding interno */
@@ -424,7 +426,7 @@ body {
     font-size: 0.8rem;
     font-weight: 500;
     /* bordo solid per contrasto */
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--overlay-dark-medium);
 }
 
 /* ===== PIATTAFORME SUPPORTATE ===== */
@@ -436,7 +438,7 @@ body {
     /* padding interno */
     padding: 0.8rem;
     /* sfondo scuro semitrasparente */
-    background: rgba(0, 0, 0, 0.3);
+    background: var(--black-30);
     /* angoli arrotondati */
     border-radius: 10px;
     /* sfocatura del retro per profondità */
@@ -470,7 +472,7 @@ body {
     /* larghezza automatica per mantenere proporzioni */
     width: auto;
     /* ombra per separare icona dallo sfondo */
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+    filter: var(--drop-shadow-title);
     /* transizione per effetto hover */
     transition: transform 0.2s ease;
 }
@@ -513,21 +515,21 @@ body {
 
 .btn-view-details {
     /* sfondo gradiente per il pulsante "vedi dettagli" */
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--products-btn-gradient-start) 0%, var(--products-btn-gradient-end) 100%);
     /* colore testo */
-    color: white;
+    color: var(--text-light);
     /* ombra del pulsante */
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    box-shadow: var(--shadow-sm);
 }
 
 /* PROPRIETA' PER EFFETTO ALL'HOVER SUL BOTTONE */
 .btn-view-details:hover {
     /* inverti gradiente su hover */
-    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    background: linear-gradient(135deg, var(--products-btn-gradient-end) 0%, var(--products-btn-gradient-start) 100%);
     /* solleva il pulsante su hover */
     transform: translateY(-2px);
     /* aumenta ombra su hover */
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    box-shadow: var(--shadow-filter-active);
 }
 
 .btn-full-width {
@@ -545,7 +547,7 @@ body {
     /* padding per area vuota */
     padding: 4rem 2rem;
     /* sfondo leggero */
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--border-light);
     /* arrotonda i bordi del riquadro */
     border-radius: 16px;
     /* sfocatura dietro il riquadro */
@@ -554,11 +556,10 @@ body {
 
 .no-products p {
     /* colore testo per messaggio vuoto */
-    color: white;
+    color: var(--white-70);
     /* dimensione del messaggio */
     font-size: 1.2rem;
-    /* opacita marcata */
-    opacity: 0.8;
+    font-weight: 500;
 }
 
 /* ===== RESPONSIVE ===== */

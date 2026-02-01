@@ -1,4 +1,6 @@
 /* ===== STILI BASE COMUNI PER ENTRAMBI GLI HEADER (per utente autenticato e non) ===== */
+/* Import delle variabili CSS globali */
+@import url('../main_page/general_style.css');
 
 .header {
     position: fixed; /* mantiene l'header fisso durante lo scroll */
@@ -11,14 +13,14 @@
     z-index: 1000; /* sopra gli altri elementi */
     padding: 1rem 0; /* spaziatura verticale */
     box-shadow: none !important; /* nessuna ombra (prima dello scorrimento) */
-    transition: all 0.3s ease !important; /* transizione smooth per tutte le proprietà */
+    transition: var(--transition) !important; /* transizione smooth per tutte le proprietà */
 }
 
 /* Header diventa opaco quando si scorre la pagina */
 .header.scrolled {
     background: rgba(17, 24, 39, 0.95) !important; /* sfondo semi-trasparente dell'header */
     backdrop-filter: blur(10px) !important; /* sfoca contenuto sottostante */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important; /* ombra più marcata */
+    box-shadow: var(--shadow-md) !important; /* ombra più marcata */
 }
 
 .header-container {

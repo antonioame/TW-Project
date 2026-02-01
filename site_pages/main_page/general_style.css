@@ -6,17 +6,87 @@
 }
 
 :root { /* VARIABILI CSS GLOBALI */
-    --primary-color: #6366f1; /* = Colore primario */
-    --primary-dark: #4f46e5; /* = Variante scura del colore primario (per effetti di hover sui bottoni) */
-    --secondary-color: #ec4899; /* = Colore secondario */
-    --text-light: #ffffff; /* = Testo chiaro */
-    --text-dark: #1f2937; /* = Testo scuro */
-    --text-ternary: #9ca3af; /* = Colore terziario per il testo */
-    --bg-dark: #111827; /* = Sfondo scuro */
-    --bg-mid: #354360;
-    --bg-light: #f9fafb; /* = Sfondo chiaro */
-    --overlay-dark: rgba(0, 0, 0, 0.6); /* = Overlay scuro */
-    --transition: all 0.3s ease; /* = Transizione comune */
+    /* === COLORI PRIMARI E SECONDARI === */
+    --primary-color: #6366f1; /* Colore primario */
+    --primary-dark: #4f46e5; /* Variante scura del colore primario */
+    --secondary-color: #ec4899; /* Colore secondario */
+    
+    /* === COLORI DEL TESTO === */
+    --text-light: #ffffff; /* Testo chiaro/bianco */
+    --text-dark: #1f2937; /* Testo scuro (principale) */
+    --text-ternary: #9ca3af; /* Terza opzione testo (grigio medio) */
+    
+    /* === COLORI DI SFONDO === */
+    --bg-dark: #111827; /* Sfondo scuro (principale) */
+    --bg-mid: #354360; /* Sfondo medio */
+    --bg-light: #f9fafb; /* Sfondo chiaro */
+    
+    /* === COLORI PER PAGINA PRODOTTI === */
+    --products-bg-dark-1: #1a1f3a; /* Sfondo scuro prodotti 1 */
+    --products-bg-dark-2: #2a3b5f; /* Sfondo scuro prodotti 2 */
+    --products-bg-dark-3: #1e3a5f; /* Sfondo scuro prodotti 3 */
+    --products-title-gradient-start: #ffffff; /* Gradiente titolo (inizio) */
+    --products-title-gradient-mid: #60a5fa; /* Gradiente titolo - centro */
+    --products-title-gradient-end: #a78bfa; /* Gradiente titolo (fine) */
+    --products-filter-bg: rgba(15, 23, 42, 0.6); /* Sfondo filtri genere */
+    --products-filter-active: #667eea; /* Colore bordo filtro attivo */
+    --products-btn-gradient-start: #667eea; /* Gradiente bottone (inizio) */
+    --products-btn-gradient-end: #764ba2; /* Gradiente bottone (fine) */
+    --products-card-price-gradient-start: #f093fb; /* Gradiente prezzo (inizio) */
+    --products-card-price-gradient-end: #f5576c; /* Gradiente prezzo (fine) */
+    --products-price-shadow: 0 4px 10px rgba(245, 87, 108, 0.4); /* Ombra badge prezzo */
+    --rating-color: #ffc107; /* Colore rating/valutazione */
+    --rating-bg: rgba(255, 193, 7, 0.2); /* Sfondo rating */
+    
+    /* === COLORI OVERLAY E OMBRE === */
+    --overlay-dark: rgba(0, 0, 0, 0.6); /* Overlay scuro standard */
+    --overlay-dark-light: rgba(0, 0, 0, 0.4); /* Overlay scuro leggero */
+    --overlay-dark-medium: rgba(0, 0, 0, 0.3); /* Overlay scuro medio */
+    --overlay-video: rgba(0, 0, 0, 0.4); /* Overlay per video background */
+    --overlay-gradient-dark: rgba(0, 0, 0, 0.9); /* Overlay gradiente scuro */
+    --overlay-gradient-medium: rgba(0, 0, 0, 0.5); /* Overlay gradiente medio */
+    
+    /* === COLORI BORDI === */
+    --border-light: rgba(255, 255, 255, 0.1); /* Bordo chiaro sottile */
+    --border-light-medium: rgba(255, 255, 255, 0.2); /* Bordo chiaro medio */
+    --border-light-strong: rgba(255, 255, 255, 0.5); /* Bordo chiaro forte */
+    --border-gray-light: #d1d5db; /* Bordo grigio chiaro 1 */
+    --border-gray-lighter: #e5e7eb; /* Bordo grigio chiaro 2 */
+    
+    /* === COLORI PER EFFETTI E STATI === */
+    --white-translucent: rgba(255, 255, 255, 0.95); /* Bianco semitrasparente */
+    --white-full: rgba(255, 255, 255, 1); /* Bianco pieno */
+    --white-80: rgba(255, 255, 255, 0.8); /* Bianco 80% opacità */
+    --white-70: rgba(255, 255, 255, 0.7); /* Bianco 70% opacità */
+    --black-50: rgba(0, 0, 0, 0.5); /* Nero 50% opacità */
+    --black-40: rgba(0, 0, 0, 0.4); /* Nero 40% opacità */
+    --black-30: rgba(0, 0, 0, 0.3); /* Nero 30% opacità */
+    
+    /* === OMBRE (BOX SHADOW) === */
+    --shadow-sm: 0 4px 15px rgba(99, 102, 241, 0.3); /* Ombra piccola (con colore primario) */
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.3); /* Ombra media */
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.4); /* Ombra grande */
+    --shadow-xl: 0 20px 60px rgba(99, 102, 241, 0.3); /* Ombra extra grande (con colore primario) */
+    --shadow-search: 0 10px 40px rgba(0, 0, 0, 0.2); /* Ombra barra ricerca */
+    --shadow-search-focus: 0 10px 50px rgba(99, 102, 241, 0.4); /* Ombra barra ricerca focus */
+    --shadow-filter: 0 8px 32px rgba(0, 0, 0, 0.3); /* Ombra filtri */
+    --shadow-filter-active: 0 4px 20px rgba(102, 126, 234, 0.5); /* Ombra filtro attivo */
+    --shadow-card-hover: 0 15px 40px rgba(0, 0, 0, 0.6); /* Ombra card al hover */
+    
+    /* === OMBRE TESTO (TEXT SHADOW) === */
+    --text-shadow-sm: 1px 1px 2px rgba(0, 0, 0, 0.1); /* Ombra testo piccola */
+    --text-shadow-md: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Ombra testo media */
+    --text-shadow-lg: 2px 2px 6px rgba(0, 0, 0, 0.9); /* Ombra testo grande */
+    --text-shadow-xl: 3px 3px 6px rgba(0, 0, 0, 0.9); /* Ombra testo extra grande */
+    --text-shadow-hero: 2px 2px 20px rgba(0, 0, 0, 0.5); /* Ombra testo hero section */
+    --text-shadow-card: 2px 2px 10px rgba(0, 0, 0, 0.5); /* Ombra testo card */
+    --text-shadow-overlay: 2px 2px 10px rgba(0, 0, 0, 0.7); /* Ombra testo su overlay */
+    
+    /* === FILTRI DROP SHADOW === */
+    --drop-shadow-title: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5)); /* Drop shadow titolo */
+    
+    /* === TRANSIZIONI === */
+    --transition: all 0.3s ease; /* Transizione comune */
 }
 
 body {
