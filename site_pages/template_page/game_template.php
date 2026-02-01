@@ -10,7 +10,7 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>ByteTheGames</title>
+        <title>ByteTheGames - <?php echo $game['title'] ?> </title>
 
         <!-- questa è una libreria di icone presa direttamente da  w3schools
         tutte le icone sono che sono incluse in questa libreria vengono richiamate

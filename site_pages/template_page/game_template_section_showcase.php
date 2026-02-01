@@ -105,17 +105,6 @@
                                     "</div>\n" ;
                         }
                     }
-
-                    /*
-                    // Codice di prova da eliminare
-                    for($i = 0; $i < 10; $i++) {
-                        echo    "<div class=\"slideshow-card\" data-card-index=\"". $mediaIndex++ . "\">\n" .
-                                    "<div class=\"card-content\">\n" .
-                                        "<img src=\"" . $pathToWorkingDirectory . $game['cover_image'] . "\" alt=\"img\">\n" .
-                                    "</div>" .
-                                "</div>\n" ;
-                    }
-                    */
                 ?>
 
             </div>

@@ -11,7 +11,7 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>ByteTheGames</title>
+        <title>ByteTheGames - Il tuo carrello </title>
 
         <!-- questa è una libreria di icone presa direttamente da  w3schools
         tutte le icone sono che sono incluse in questa libreria vengono richiamate

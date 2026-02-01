@@ -9,6 +9,7 @@
     background-color: var(--bg-dark);
     margin-left: 5%;
     margin-right: 5%;
+    padding-top: 5rem;
 }
 
 .body-section h2, 
@@ -31,6 +32,11 @@
 /* Quando la dimensione dello schermo è uguale o più piccola in larghezza di
 768, applica anche i seguenti stili che sovrascrivono alcune proprietà precedenti*/
 @media (max-width: 768px) {
+    .body-section {
+        margin-left: 3%;
+        margin-right: 3%;
+    }
+    
     .body-section p {
         margin-bottom: 5px;
     }

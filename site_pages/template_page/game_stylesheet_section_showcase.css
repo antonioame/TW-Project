@@ -90,6 +90,8 @@
 .slideshow-focus {
     margin-bottom: 10px;
 
+    flex: 4;
+
     /* permette di centrare il contenuto del div*/
     display: flex;
     justify-content: center;
@@ -112,7 +114,8 @@
 }
 
 .slideshow-container {
-    
+    flex: 1;
+
     /* permette di centrare il contenuto del div*/
     display: flex;
     justify-content: center;
@@ -138,6 +141,7 @@
 /* carta base */
 .slideshow-card {
     opacity: 0.4;
+    height: 100%;
  
     /* imposta il numero di carte che deve essere visto a schermo alla volta 
     essendo che ci possono essere solo 5 carte sullo schermo, dovranno essere
@@ -166,7 +170,8 @@ sotto focus (selezionata) */
 }
 
 .card-content {
-    
+
+
     /* permette di centrare il contenuto del div*/
     display: flex;
     justify-content: center;
