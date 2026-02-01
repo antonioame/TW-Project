@@ -47,7 +47,8 @@
                         <h2>Il tuo carrello</h2>
 
                         <?php 
-                            foreach($games as $index => $game) :
+                            if(isset($_SESSION['carrello'])) :
+                                foreach($games as $index => $game) :
                         ?>
 
                             <div class="cart-entry">
@@ -68,7 +69,11 @@
                             </div>
 
                         <?php 
-                            endforeach;
+                                endforeach;
+                            endif;
+                            if(!isset($_SESSION['carrello'])) {
+                                echo "<h1>Non c'è nulla qui T_T </h1>\n";
+                            }
                         ?>
 
                     </div>

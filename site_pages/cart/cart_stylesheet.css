@@ -57,6 +57,11 @@
     margin-right: 5px;
 }
 
+.cart-container h1 {
+    color: var(--text-light);
+    padding-left: 200px;
+}
+
 .cart-entry {
     display: flex;
     flex-direction: row;
