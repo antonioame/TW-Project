@@ -62,11 +62,17 @@
     --white-full: rgba(255, 255, 255, 1); /* Bianco pieno */
     --white-80: rgba(255, 255, 255, 0.8); /* Bianco 80% opacità */
     --white-70: rgba(255, 255, 255, 0.7); /* Bianco 70% opacità */
+    --white-40: rgba(255, 255, 255, 0.4); /* Bianco 40% opacità */
     --black-50: rgba(0, 0, 0, 0.5); /* Nero 50% opacità */
     --black-40: rgba(0, 0, 0, 0.4); /* Nero 40% opacità */
     --black-30: rgba(0, 0, 0, 0.3); /* Nero 30% opacità */
     --error-bg-light: rgba(239, 68, 68, 0.15); /* Sfondo errore 1 */
     --error-bg-lighter: rgba(239, 68, 68, 0.3); /* Sfondo errore 2 */
+    
+    /* === CAROSELLO === */
+    --carousel-dot-bg: rgba(0, 0, 0, 0.2); /* Background pallino carosello inattivo */
+    --carousel-dot-border: rgba(0, 0, 0, 0.4); /* Bordo pallino carosello inattivo */
+    --carousel-dot-glow: 0 0 10px var(--primary-color); /* Effetto glow pallino attivo */
     
     /* === OMBRE (BOX SHADOW) === */
     --shadow-sm: 0 4px 15px rgba(99, 102, 241, 0.3); /* Ombra piccola (con colore primario) */

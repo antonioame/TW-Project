@@ -7,9 +7,15 @@ class GameCarousel {
         this.prevBtn = document.querySelector('.carousel-btn.prev'); // bottone precedente
         this.nextBtn = document.querySelector('.carousel-btn.next'); // bottone successivo
         this.dots = Array.from(document.querySelectorAll('.dot')); // indicatori di pagina
-        this.currentIndex = 2; // indice card attiva di default
+        this.currentIndex = 0; // indice card attiva di default (prima card)
         this.autoplayInterval = null; // riferimento intervallo autoplay
         this.progressFill = document.querySelector('.progress-fill'); // barra di progresso
+        
+        // Verifica che gli elementi essenziali del carosello esistano
+        if (!this.track || this.cards.length === 0) {
+            console.error('Carosello: elementi essenziali mancanti');
+            return;
+        }
         
         this.init(); // avvia setup
     }
@@ -58,8 +64,10 @@ class GameCarousel {
                 // Ferma l'autoplay del carosello
                 clearInterval(this.autoplayInterval);
                 
-                // Ferma l'animazione della barra di progresso
-                this.progressFill.style.animationPlayState = 'paused';
+                // Ferma l'animazione della barra di progresso (solo se esiste)
+                if (this.progressFill) {
+                    this.progressFill.style.animationPlayState = 'paused';
+                }
                 
                 if (video && (video.src || video.querySelector('source'))) {
                     // Assicura che il video sia muted (per Chrome)
@@ -99,27 +107,34 @@ class GameCarousel {
 
     // Muove indice alla card successiva e aggiorna
     next() {
+        if (this.cards.length === 0) return; // sicurezza: nessuna card
         this.currentIndex = (this.currentIndex + 1) % this.cards.length; // ciclico
         this.updateCarousel();
     }
 
     // Muove indice alla card precedente e aggiorna
     prev() {
+        if (this.cards.length === 0) return; // sicurezza: nessuna card
         this.currentIndex = (this.currentIndex - 1 + this.cards.length) % this.cards.length; // ciclico indietro
         this.updateCarousel();
     }
 
     // Aggiorna stato visivo del carosello; se animate true usa transizione
     updateCarousel(animate = true) {
+        // Verifica che ci siano card e dots
+        if (this.cards.length === 0) return;
+        
         // Imposta classe active sulla card corrente
         this.cards.forEach((card, index) => {
             card.classList.toggle('active', index === this.currentIndex);
         });
 
-        // Aggiorna indicatori dot
-        this.dots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === this.currentIndex);
-        });
+        // Aggiorna indicatori dot (solo se esistono)
+        if (this.dots.length > 0) {
+            this.dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === this.currentIndex);
+            });
+        }
 
         // Calcola offset per centrare la card attiva
         const cardWidth = this.cards[0].offsetWidth; // larghezza base card
@@ -142,11 +157,16 @@ class GameCarousel {
 
     // Avvia autoplay e riavvia animazione della barra di progresso
     startAutoplay() {
-        // Resetta animazione progress bar
-        this.progressFill.style.animation = 'none';
-        setTimeout(() => {
-            this.progressFill.style.animation = 'progressAnimation 5s linear infinite';
-        }, 10);
+        // Cancella l'intervallo precedente prima di crearne uno nuovo
+        clearInterval(this.autoplayInterval);
+        
+        // Resetta animazione progress bar (solo se esiste)
+        if (this.progressFill) {
+            this.progressFill.style.animation = 'none';
+            setTimeout(() => {
+                this.progressFill.style.animation = 'progressAnimation 5s linear infinite';
+            }, 10);
+        }
 
         this.autoplayInterval = setInterval(() => {
             this.next(); // ogni 5 secondi vai alla card successiva
