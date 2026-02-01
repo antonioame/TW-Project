@@ -5,6 +5,13 @@
     --grey: rgba(129, 129, 129, 0.362);
 }
 
+.base-layer {
+    /*Background*/
+    background: 
+        linear-gradient(var(--overlay-primary-dark), var(--overlay-primary-dark)),
+        url("../common_resources/images/pattern.jpeg") left top / auto repeat fixed;
+}
+
 .body-section {
     background-color: var(--bg-dark);
     margin-left: 5%;

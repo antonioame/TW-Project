@@ -6,6 +6,11 @@
     min-height: 100vh;          /* per evitate spazi bianchi al di sotto del footer se non ci sono elementi nel carrello */
     display: flex;
     flex-direction: column;
+
+    /*Backgound*/
+    background: 
+        linear-gradient(var(--overlay-primary-dark), var(--overlay-primary-dark)),
+        url("../common_resources/images/pattern.jpeg") left top / auto repeat fixed;
 }
 
 .body-section {
