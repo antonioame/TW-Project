@@ -21,7 +21,7 @@ export function formInit() {
         accountSecurityForm.addEventListener("submit", function(event) {
             event.preventDefault();
             if (isFormValid(this)) {
-                formSubmit(this, "update_password.php", toggleChangePasswordMode);
+                formSubmit(this, "update_password.php", null, toggleChangePasswordMode);
             }
         });
     }
