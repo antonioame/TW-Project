@@ -95,13 +95,27 @@
 }
 
 .social-links a {
-    font-size: 1.5rem;
+    color: var(--text-light);
     transition: var(--transition);
     text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .social-links a:hover {
     transform: translateY(-3px);
+    color: var(--primary-color);
+}
+
+.github-link img {
+    filter: invert(1) brightness(2);
+    opacity: 0.6;
+    transition: var(--transition);
+}
+
+.github-link:hover img {
+    opacity: 1;
 }
 
 /* RESPONSIVE */
