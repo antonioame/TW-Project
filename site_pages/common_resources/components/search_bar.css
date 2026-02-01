@@ -1,4 +1,6 @@
 /* Componente Barra di Ricerca */
+/* Import delle variabili CSS globali */
+@import url('../../main_page/general_style.css');
 
 /* Contenitore della barra di ricerca */
 .search-container {
@@ -23,24 +25,24 @@
     /* Angoli arrotondati */
     border-radius: 50px;
     /* Sfondo bianco e semi-trasparente */
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--white-translucent);
     /* Effetto blur al background */
     backdrop-filter: blur(10px);
     /* Ombra sottile intorno all'input */
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-search);
     /* Rimuove l'outline predefinito al focus */
         /* outline = bordo di colore che il browser aggiunge quando un elemento riceve il focus */
     outline: none;
     /* Transizioni fluide (per colore e ombra) */
-    transition: all 0.3s ease;
+    transition: var(--transition);
 }
 
 /* Stato focus dell'input */
 .search-bar:focus {
     /* Aumenta l'ombra con colore primario al focus */
-    box-shadow: 0 10px 50px rgba(99, 102, 241, 0.4);
+    box-shadow: var(--shadow-search-focus);
     /* Sfondo completamente opaco al focus */
-    background: rgba(255, 255, 255, 1);
+    background: var(--white-full);
 }
 
 /* Bottone di ricerca */
@@ -54,7 +56,7 @@
     /* Trasla l'elemento verso l'alto (del 50% della sua altezza) per allinearlo al centro */
     transform: translateY(-50%);
     /* Colore di sfondo primario */
-    background: #6366f1;
+    background: var(--primary-color);
     /* Rimuove il bordo predefinito del bottone */
     border: none;
     /* Dimensione della larghezza del bottone */
@@ -72,7 +74,7 @@
     /* Cambia il cursore al passaggio del mouse */
     cursor: pointer;
     /* Anima le transizioni di colore e scala */
-    transition: all 0.3s ease;
+    transition: var(--transition);
 }
 
 /* Icona SVG dentro il bottone */
@@ -82,13 +84,13 @@
     /* Imposta l'altezza dell'icona */
     height: 20px;
     /* Rende l'icona bianca */
-    color: white;
+    color: var(--text-light);
 }
 
 /* Stato hover del bottone */
 .search-btn:hover {
     /* Applica un colore più scuro al passaggio del mouse */
-    background: #4f46e5;
+    background: var(--primary-dark);
     /* Centra rispetto alla linea verticale e ingrandisce il bottone */
     transform: translateY(-50%) scale(1.1);
 }

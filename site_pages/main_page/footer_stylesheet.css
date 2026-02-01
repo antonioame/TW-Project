@@ -1,5 +1,5 @@
 .footer {
-    background: #0f172a;
+    background: var(--bg-dark);
     color: var(--text-light);
     padding: 4rem 2rem 2rem;
 }
@@ -77,7 +77,7 @@
     max-width: 1400px;
     margin: 0 auto;
     padding-top: 2rem;
-    border-top: 1px solid #334155;
+    border-top: 1px solid var(--bg-mid);
     display: flex;
     justify-content: space-between;
     align-items: center;

@@ -46,6 +46,12 @@ $games = pg_fetch_all($result);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catalogo Giochi - GameStore</title>
+    <!-- Jersey 10 per il nome del sito (da Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+    <!-- Variabili CSS globali -->
+    <link rel="stylesheet" href="../main_page/general_style.css">
     <link rel="stylesheet" href="../common_resources/css/base.css">
     <link rel="stylesheet" href="../common_resources/css/utility.css">
     <?php if (isset($_SESSION['username'])): ?>
@@ -227,6 +233,8 @@ $games = pg_fetch_all($result);
     <!-- FOOTER -->
     <?php include_once "../main_page/footer.html" ?>
 
+    <!-- Script per effetti header -->
+    <script src="../main_page/header_script.js"></script>
     <script src="../common_resources/components/search_bar.js"></script>
     <script src="products.js"></script>
 </body>

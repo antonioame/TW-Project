@@ -19,7 +19,7 @@
 .btn-profile {
     background: var(--primary-color); /* sfondo primario */
     color: var(--text-light); /* testo chiaro */
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); /* ombra marcata */
+    box-shadow: var(--shadow-sm); /* ombra marcata */
     display: flex; /* layout flex per testo */
     align-items: center; /* allineamento verticale */
     gap: 0.5rem; /* spazio interno */
@@ -41,13 +41,13 @@
 /* Bottone Logout */
 .btn-logout {
     background: transparent; /* sfondo trasparente */
-    color: #ef4444; /* colore rosso per logout */
+    color: var(--error-color); /* colore rosso per logout */
     border: 2px solid transparent; /* bordo trasparente (non visibile) */
 }
 
 /* Proprietà on hover */
 .btn-logout:hover {
-    border-color: #ef4444; /* bordo rosso */
+    border-color: var(--error-color); /* bordo rosso */
     background: rgba(239, 68, 68, 0.1); /* sfondo rosso non opaco */
     transform: translateY(-2px); /* sollevamento */
 }
