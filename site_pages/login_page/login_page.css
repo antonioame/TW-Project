@@ -168,7 +168,7 @@ p{
     padding: 2rem;
 
     /*Imposta lo sfondo*/
-    background-color: var(--bg-dark-translucent);
+    background-color: var(--black-50);
 
     /*Imposta la larghezza minima*/
     min-width: 30%;
@@ -177,7 +177,7 @@ p{
 /* Stile per i separatori */
 hr {
     border: 0;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-gray-light);
     margin: 1rem 0;
     width: 100%;
 }
