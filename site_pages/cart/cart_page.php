@@ -18,15 +18,15 @@
         con la classe generale "fa" e poi un'altra classe come ad esempio "fa-cart-plus"-->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
         <link type="text/css" rel="stylesheet" href="./cart_stylesheet.css">
-        <script type="module" src="pay-btn-handler.js" defer></script>
         <link rel="stylesheet" href="..\common_resources\css\alert.css">
+        <link tyoe="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/footer_stylesheet.css" ?>">
 
     </head>
     <body>
 
         <div class="base-layer">
-            <section class="body-section">
 
+            <section class="body-section">
                 <div class="navigation-section">
                     <button id="return-to-main-page-btn" onclick="window.location.href = '<?php echo $pathToWorkingDirectory . 'site_pages/main_page/index.php' ?>'">Ritorna alla main page</button>
                 </div>
@@ -107,23 +107,24 @@
 
             <!-- FOOTER -->
             <?php include_once "../main_page/footer.html" ?> 
-        
-        <script type="module"> // Definito come modulo per far funzionare l'import 
-            <?php 
-                // Quando viene ricaricata la pagina, viene mostrato il toast che notifica l'avvenuto ordine
-                // show-checkout-toast è valorizzata dal form con il bottone #pay-btn di submit
-                if(isset($_SESSION['show-checkout-toast']) && $_SESSION['show-checkout-toast']) :
-            ?>
-            import { showToast } from "../common_resources/javascript/alert";
+        </div>
+            
+            <script type="module"> // Definito come modulo per far funzionare l'import 
+                <?php 
+                    // Quando viene ricaricata la pagina, viene mostrato il toast che notifica l'avvenuto ordine
+                    // show-checkout-toast è valorizzata dal form con il bottone #pay-btn di submit
+                    if(isset($_SESSION['show-checkout-toast']) && $_SESSION['show-checkout-toast']) :
+                ?>
+                import { showToast } from "../common_resources/javascript/alert";
 
-            document.addEventListener('DOMContentLoaded', function() {
-                showToast("Ordine completato con successo", "success");
-                setTimeout(() => { window.location.href = "../main_page/index.php"; }, 4000);
-            });
-            <?php
-                unset($_SESSION['show-checkout-toast']);
-                endif;
-            ?>       
-        </script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    showToast("Ordine completato con successo", "success");
+                    setTimeout(() => { window.location.href = "../main_page/index.php"; }, 4000);
+                });
+                <?php
+                    unset($_SESSION['show-checkout-toast']);
+                    endif;
+                ?>       
+            </script>
     </body>
 </html>

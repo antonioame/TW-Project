@@ -1,12 +1,16 @@
 /* GENERAL STYLE */
-@import url(../common_resources/css/general_style.css);
+@import url(../main_page/general_style.css);
 @import url(..//template_page/game_stylesheet.css);
 
-/* HEADER NON AUTETICATO */
-@import url(../main_page/header_not_autenticated_stylesheet.css);
+.base-layer {
+    min-height: 100vh;          /* per evitate spazi bianchi al di sotto del footer se non ci sono elementi nel carrello */
+    display: flex;
+    flex-direction: column;
+}
 
-/* FOOTER */
-@import url(../main_page/footer_stylesheet.css);
+.body-section {
+    flex: 1;
+}
 
 .navigation-section {
     text-align: right;
