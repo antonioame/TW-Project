@@ -1,13 +1,14 @@
 import * as v from "./validators.js";
 import { showToast } from "./alert.js";
 
+// Inizializza la validazione dei campi in base agli attributi data-*
 export function initValidation() {
     const inputs = document.querySelectorAll("[data-not-empty], [data-email-format], [data-date-in-range], [data-password-format], [data-password-identical]");
     
     inputs.forEach(input => {
+        // Array di funzioni di validazione associato al campo
         input.validations = input.validations || [];
 
-        // Nota: i nomi dei campi nel dataset sono camelCase (es: notEmpty per data-not-empty)
         if ('notEmpty' in input.dataset) {
             input.validations.push(() => v.validateNotNull(input.value));
         }
@@ -34,10 +35,11 @@ export function initValidation() {
     });
 }
 
+// Valida tutti i campi di un form e mostra un toast in caso di errore
 export function isFormValid(form) {
     const formInputs = form.querySelectorAll("[data-not-empty], [data-email-format], [data-date-in-range], [data-password-format], [data-password-identical]");
     
-    // Ora prendiamo l'oggetto con l'esito e il messaggio
+    // Valida tutti i campi e ottiene l'esito complessivo
     const result = validateAllFields(Array.from(formInputs));
     
     if (!result.isValid) {
@@ -48,6 +50,7 @@ export function isFormValid(form) {
     return result.isValid;
 }
 
+// Esegue tutte le validazioni sui campi passati
 function validateAllFields(fields) {
     let allOk = true;
     let firstErrorFound = "";
@@ -56,18 +59,20 @@ function validateAllFields(fields) {
         const validations = field.validations || [];
         let fieldErrorMessage = "";
 
+        // Esegue le validazioni in ordine e si ferma al primo errore
         for (const validateFn of validations) {
             const res = validateFn();
             if (res !== true) {
-                fieldErrorMessage = res; // Salviamo la stringa d'errore (es: "Password troppo corta")
-                break; // Ci fermiamo al primo errore di questo campo
+                fieldErrorMessage = res;
+                break;
             }
         }
 
         if (fieldErrorMessage !== "") {
             field.classList.add("invalid-value");
             allOk = false;
-            // Salviamo solo il primo errore in assoluto del form per il Toast
+            
+            // Salva solo il primo errore globale per il toast
             if (!firstErrorFound) firstErrorFound = fieldErrorMessage;
         } else {
             field.classList.remove("invalid-value");
