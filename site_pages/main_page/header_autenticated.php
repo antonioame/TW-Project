@@ -6,13 +6,13 @@ if (isset($_SESSION['username'])) {
     // Include la configurazione per la connessione al database
     require_once __DIR__ . '/../common_resources/php/database/db_connection.php';
     // Costruisce la query per selezionare il nome dell'utente in base allo username della sessione
-    $query = "SELECT name FROM users WHERE username = $1";
+    $query = "SELECT username FROM users WHERE username = $1";
     // Esegue la query preparata passando lo username della sessione come parametro
     $result = @pg_query_params($db, $query, array($_SESSION['username']));
     // Verifica se la query ha avuto successo e recupera una riga dal risultato della query
     if ($result && $row = pg_fetch_assoc($result)) {
         // Assegna il nome recuperato dal database alla variabile userName (escapato)
-        $userName = htmlspecialchars($row['name']);
+        $userName = htmlspecialchars($row['username']);
     }
 }
 ?>
