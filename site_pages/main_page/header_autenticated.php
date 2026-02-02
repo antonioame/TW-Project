@@ -25,7 +25,7 @@ if (isset($_SESSION['username'])) {
             </a>
         </div>
         <nav class="nav-buttons">
-            <button class="btn-catalog" onclick="window.location.href='../products/products.php'">Catalogo</button>
+            <button class="btn-catalog" onclick="window.location.href='../products/index.php'">Catalogo</button>
             <button class="btn-cart" onclick="window.location.href='../cart/cart_page.php'">Carrello 
                 <?php 
                     if(isset($_SESSION['carrello'])) {

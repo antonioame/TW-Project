@@ -216,7 +216,7 @@ class SearchBar {
         const query = this.searchBar.value.trim();
         if (query) {
             // Reindirizza alla pagina catalogo con parametro search (Metodo GET)
-            window.location.href = `../products/products.php?search=${encodeURIComponent(query)}`;
+            window.location.href = `../products/index.php?search=${encodeURIComponent(query)}`;
         }
     }
 }
