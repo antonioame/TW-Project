@@ -69,7 +69,6 @@
                                     <img src="<?php echo $pathToWorkingDirectory . "assets/logo_imgs/" . $platforms[$index] . "_logo_light.png" ?>" class="cart-entry-platform-image" alt="img">
                                 </div>
                                 <form method="POST" id="remove-from-cart-form" action="<?php echo $pathToWorkingDirectory . $pathRelativeToCartHandler; ?>"> 
-                                    <input type="hidden" name="title" value="<?php echo $game['title']; ?>">
                                     <input type="hidden" name="index-of-product" value="<?php echo $game['index-of-product']; ?>">
                                     <button id="remove-btn" name="remove-from-cart">Rimuovi</button>
                                 </form>
