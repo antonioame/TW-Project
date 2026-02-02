@@ -1,152 +1,203 @@
-/* Import degli stili di base */
-@import "base.css";
+/*Importa le variabili CSS globali */
+@import "general_style.css";
 
 .control {
-    width: 100%; /* Gestito dal contenitore nel file precedente */
+    /* Larghezza gestita dal contenitore padre */
+    width: 100%;
+
+    /* Colori e bordo del controllo */
     background-color: var(--input-bg);
     border: 2px solid var(--border-color);
     border-radius: 4px;
+
+    /* Spaziatura interna */
     padding: 0.7rem 1rem;
+
+    /* Stile del testo */
     font-size: 1.1rem;
     color: var(--text-light);
+
+    /* Transizione per hover e focus */
     transition: all var(--transition-speed) ease-in-out;
 }
 
-/* Stile specifico per i bottoni */
+/* Stile specifico dei pulsanti */
 button.control {
+    /* Colore di sfondo principale del bottone */
     background-color: var(--secondary-color);
+
+    /* Stile del testo */
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
+
+    /* Rimuove il bordo standard */
     border: none;
+
+    /* Effetto di rilievo */
     box-shadow: 0 4px 0px rgba(0, 0, 0, 0.2);
+
+    /* Posizionamento per effetto pressione */
     position: relative;
     top: 0;
 }
 
+/* Stato attivo del pulsante */
 button.control:active {
-    top: 2px; /* Effetto pressione */
+    /* Simula la pressione del bottone */
+    top: 2px;
     box-shadow: 0 2px 0px rgba(0, 0, 0, 0.2);
 }
 
-/* Hover e Focus raffinati */
+/* Effetti hover e focus sui controlli */
 .control:hover:not(:disabled) {
+    /* Evidenzia il bordo */
     border-color: var(--primary-color);
+
+    /* Schiarisce leggermente lo sfondo */
     background-color: rgba(255, 255, 255, 0.08);
 }
 
 .control:focus {
+    /* Rimuove il contorno di default */
     outline: none;
+
+    /* Evidenzia il controllo attivo */
     border-color: var(--primary-color);
     background-color: rgba(255, 255, 255, 0.1);
+
+    /* Effetto glow */
     box-shadow: 0 0 8px var(--primary-color);
 }
 
-/* Stato Disabled: più elegante */
+/* Stato disabilitato dei controlli */
 .control:disabled {
+    /* Riduce la visibilità */
     opacity: 0.6;
+
+    /* Cambia il cursore */
     cursor: not-allowed;
+
+    /* Sfondo neutro */
     background-color: transparent;
-    border-style: dashed; /* Rende chiaro che non è editabile */
+
+    /* Bordo tratteggiato per indicare non modificabilità */
+    border-style: dashed;
 }
 
-/* Pulsanti distruttivi (Logout, ecc.) */
+/* Pulsanti con azione distruttiva */
 button.danger {
+    /* Stile neutro con evidenziazione rossa */
     background-color: transparent;
     border: 2px solid var(--error-color) !important;
     color: var(--error-color);
     box-shadow: none;
 }
 
+/* Hover dei pulsanti distruttivi */
 button.danger:hover {
     background-color: var(--error-color) !important;
     color: var(--text-light) !important;
     box-shadow: 0 0 15px var(--error-color);
 }
 
-/* Validazione */
+/* Stato di validazione non valida */
 .control.invalid-value {
+    /* Evidenzia l'errore */
     border-color: var(--error-color);
+
+    /* Animazione di feedback */
     animation: shake 0.4s;
 }
 
+/* Animazione di scuotimento per errore */
 @keyframes shake {
     0%, 100% { transform: translateX(0); }
     25% { transform: translateX(-5px); }
     75% { transform: translateX(5px); }
 }
 
+/* Stile dei fieldset */
 fieldset {
+    /* Bordo e sfondo */
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 8px;
     padding: 1.5rem;
+
+    /* Spaziatura */
     margin: 1rem 0;
     background-color: rgba(0, 0, 0, 0.2);
+
+    /* Layout verticale */
     display: flex;
     flex-direction: column;
     gap: 1.2rem;
+
+    /* Occupa tutta la larghezza disponibile */
     width: 100%;
 }
 
-/* Titolo del fieldset (se usi <legend>) */
+/* Titolo del fieldset */
 fieldset legend {
+    /* Stile del testo del legend */
     color: var(--primary-color);
     font-size: 0.9rem;
     font-weight: bold;
+
+    /* Trasformazione del testo */
     text-transform: uppercase;
     letter-spacing: 2px;
+
+    /* Spaziatura laterale */
     padding: 0 10px;
 }
 
-/* --- CONTROLLI DENTRO IL FIELDSET --- */
-/* Rendiamo i controlli nei fieldset leggermente più compatti se necessario */
+/* Controlli all'interno del fieldset */
 fieldset .control {
-    width: 100%; /* Si adatta al padding del fieldset */
+    /* Occupa tutta la larghezza disponibile */
+    width: 100%;
+
+    /* Sfondo più leggero per distinguere il contesto */
     background-color: rgba(255, 255, 255, 0.03);
 }
 
-/* Supporto per icone o elementi inline nel fieldset (opzionale) */
+/* Riga con elementi affiancati nel fieldset */
 .fieldset-row {
+    /* Layout orizzontale */
     display: flex;
     gap: 10px;
     align-items: center;
+
+    /* Occupa tutta la larghezza */
     width: 100%;
 }
 
-/* --- EFFETTO FOCUS SUL FIELDSET --- */
-/* Quando un input dentro il fieldset è attivo, il bordo del fieldset si illumina leggermente */
+/* Evidenziazione del fieldset quando un input è attivo */
 fieldset:focus-within {
     border-color: rgba(var(--primary-color), 0.4);
     background-color: rgba(0, 0, 0, 0.3);
     transition: all 0.3s ease;
 }
 
-/* --- LABEL E TESTI DI SUPPORTO --- */
-label {
-    color: var(--text-light);
-    font-size: 0.9rem;
-    margin-bottom: -0.8rem; /* Avvicina la label all'input */
-    margin-left: 0.2rem;
-    opacity: 0.8;
-}
-
-/* --- TITOLI DENTRO I FORM/FIELDSET --- */
-
-/* Se l'h2 è dentro un form o un fieldset, gli diamo uno stile specifico */
+/* Titoli all'interno di form e fieldset */
 form h2, fieldset h2 {
+    /* Spaziatura */
     width: 100%;
-    margin: 0 0 1.5rem 0; /* Spazio sotto il titolo */
+    margin: 0 0 1.5rem 0;
     padding-bottom: 0.5rem;
     
+    /* Stile del testo */
     color: var(--text-light);
     font-size: 1.4rem; /* Leggermente più piccolo del titolo di sezione principale */
     font-weight: 700;
+
+    /* Trasformazione e allineamento */
     text-transform: uppercase;
     letter-spacing: 1.5px;
     text-align: center;
 }
 
-/* Rimuoviamo eventuali margini di default che potrebbero rovinare l'allineamento */
+/* Rimuove il margine superiore del primo titolo nel fieldset */
 fieldset > h2:first-child {
     margin-top: 0;
 }

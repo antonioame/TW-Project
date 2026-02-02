@@ -11,6 +11,7 @@
     --primary-dark: #4f46e5; /* Variante scura del colore primario */
     --secondary-color: #ec4899; /* Colore secondario */
     --error-color: #ef4444; /* Colore errore/logout (rosso) */
+    --success-color: #00b040; /* Colore successo (verde) */
     
     /* === COLORI DEL TESTO === */
     --text-light: #ffffff; /* Testo chiaro/bianco */

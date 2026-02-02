@@ -1,38 +1,40 @@
-/* Rendering */
+/* Gestione della visibilità */
 .hidden {
     display: none !important;
 }
 
-/* Container */
+/* Contenitori flex verticali */
 .v-box {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
 
+/* Contenitori flex orizzontali */
 .h-box {
     display: flex;
     flex-direction: row;
     gap: 1rem;
 }
 
+/* Elemento che occupa lo spazio disponibile nel flex container */
 .expansive {
-    flex-grow: 1; /*Usabile solo in contenitori di tipo flex*/
+    flex-grow: 1;
 }
 
+/* Elementi che si dividono equamente lo spazio disponibile */
 .equal-expansive {
     flex-grow: 1;
     flex-basis: 0;
 }
 
+/* Occupa completamente larghezza e altezza del contenitore */
 .full {
     height: 100%;
     width: 100%;
 }
 
-/* Allineamento */
-
-/* Asse principale */
+/* Allineamento lungo l’asse principale del flex container */
 .justify-center {
     justify-content: center;
 }
@@ -53,7 +55,7 @@
     justify-content: space-between;
 }
 
-/* Asse incrociato */
+/* Allineamento lungo l’asse incrociato del flex container */
 .align-center {
     align-items: center;
 }

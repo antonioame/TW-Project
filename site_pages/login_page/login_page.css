@@ -1,53 +1,69 @@
 /*Importa le variabili CSS globali */
 @import "../common_resources/css/general_style.css";
-/*Importa le regole di base*/
-@import "../common_resources/css/base.css";
-/*Importa le classi di utilità*/
+
+/* Importa lo stile degli alert personalizzati */
+@import "../common_resources/css/alert.css";
+
+/* Importa le classi di utilità condivise */
 @import "../common_resources/css/utility.css";
-/*Importa gli stili dei controlli e dei form*/
+
+/* Importa gli stili dei controlli e dei form */
 @import "../common_resources/css/forms.css";
-/*Importa il font per nome e motto*/
+
+/* Importa il font utilizzato per nome e motto */
 @import "https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap";
 
-/* Nota: gli import seguono un ordine preciso, dal più generale al più specifico.
-A parità di valore di specificità verrebbe conservata l'ultima dichiarazione trovata
-ovvero la più semanticamente specifica*/
+/*
+    Gli import seguono un ordine preciso, dal più generale al più specifico.
+    In caso di conflitti a parità di specificità, prevale l'ultima dichiarazione.
+*/
 
 body{
-    /*Imposta la pagina come non scrollabile, impostando come dimensioni le dimensioni
-    della viewport e eliminando i margini di default*/
+    /* Impedisce lo scroll della pagina */
     overflow: hidden;
+
+    /* Imposta le dimensioni della pagina sulla viewport */
     height: 100vh;
     width: 100vw;
+
+    /* Rimuove i margini di default del browser */
     margin: 0;
 }
 
 p{
-    /*Elimina l'interlinea superiore e inferiore che hanno di default i paragrafi*/
+    /* Rimuove il margine verticale di default dei paragrafi */
     margin: 0;
 
-    /*Forza il colore del testo*/
+    /* Forza il colore del testo */
     color: var(--text-light);
 }
 
-/* Stile per il video */
+/* Video di sfondo a pieno schermo */
 #bg-video {
     position: fixed;
     right: 0;
     bottom: 0;
+
+    /* Assicura la copertura completa dello schermo */
     min-width: 100%;
     min-height: 100%;
-    z-index: -1; /* Lo mette dietro a tutto */
-    object-fit: cover; /* Fondamentale: evita che il video si deformi */
+
+    /* Posiziona il video dietro agli altri elementi */
+    z-index: -1;
+
+    /* Evita la deformazione del video */
+    object-fit: cover;
 }
 
 #main-container {
-    /* Rimuoviamo il pattern o lo rendiamo semitrasparente */
-    background: rgba(0, 0, 0, 0.8); /* Opzionale: scurisce un po' il video per leggere meglio i testi */
+    /* Sfondo semitrasparente per migliorare la leggibilità */
+    background: rgba(0, 0, 0, 0.8);
     
-    /* Assicurati che il contenitore occupi tutto lo spazio e sia sopra il video */
+    /* Occupa tutta l'altezza della viewport */
     width: 100%;
     height: 100vh;
+
+    /* Mantiene il contenitore sopra il video */
     position: relative;
     z-index: 1;
 }
@@ -55,74 +71,89 @@ p{
 /*---------------------------TITLE (CENTER)----------------------------*/
 
 #title-container{
-    /*Imposta il padding*/
+    /* Spaziatura interna della sezione titolo */
     padding: 2rem;
 }
 
 #logo-name-wrapper {
+    /* Spaziatura tra logo e nome */
     gap: 30px;
+
+    /* Margine inferiore */
     margin-bottom: 20px;
-    align-items: center; /* Allinea verticalmente logo e testo */
+
+    /* Forza l'allineamento verticale degli elementi */
+    align-items: center;
 }
 
 #main-logo {
-    width: 240px; /* Logo più grande e d'impatto */
+    /* Dimensioni del logo */
+    width: 240px;
     height: auto;
-    /* Rende il logo "nitido" se è una piccola immagine pixel art */
+
+    /* Mantiene l'effetto pixel-art */
     image-rendering: pixelated; 
 }
 
-/*---------------------------TITLE (CENTER)----------------------------*/
-
-/* Rimuove lo stile di default dei link */
+/* Link che avvolge logo e nome */
 #logo-link {
+    /* Rimuove lo stile predefinito dei link */
     text-decoration: none;
-    color: inherit; /* Mantiene i colori che hai già impostato per #name */
-    display: inline-block; /* Fondamentale per far sì che il link avvolga correttamente il contenuto */
+
+    /* Mantiene i colori ereditati */
+    color: inherit;
+
+    /* Consente al link di avvolgere correttamente il contenuto */
+    display: inline-block;
+
+    /* Indica interattività */
     cursor: pointer;
 }
 
-/* Effetto opzionale al passaggio del mouse sul logo */
+/* Effetto hover sul logo */
 #logo-link:hover {
     filter: brightness(1.2) drop-shadow(0 0 5px var(--primary-color));
     transition: all 0.3s ease;
 }
 
+/* Stato normale del link */
 #logo-link:not(:hover) {
     filter: brightness(1.2) drop-shadow(0 0 0 var(--primary-color));
     transition: all 0.3s ease;
 }
 
-/* Impedisce che il nome cambi colore se cliccato */
+/* Impedisce la variazione di colore dopo il click */
 #logo-link:visited {
     color: inherit;
 }
 
 #name {
-
+    /* Font e stile del nome del sito */
     font-family: 'Press Start 2P', cursive;
     font-size: 3rem;
     color: var(--primary-color);
     text-shadow: 5px 5px 0px #000;
     margin: 0;
 
-    /* Configurazione Layout */
+    /* Configurazione layout per l'animazione */
     display: inline-block;
     overflow: hidden;
     white-space: nowrap;
     border-right: 4px solid var(--primary-color);
     
-    /* Aggiungi qui il tuo letter-spacing */
+    /* Spaziatura tra i caratteri */
+    /* L'effetto funziona perché il font è di tipo monospace */
+    /* (ch è infatti la larghezza del carattere 0 nel font) */
     letter-spacing: 0.2ch;
 
-    /* L'animazione usa max-content per conoscere la larghezza reale finale */
+    /* Animazioni del testo */
     width: 0;
     animation: 
         typing 2s steps(12, end) forwards, 
         blink-caret 0.75s step-end infinite;
 }
 
-/* Rende il motto invisibile all'inizio e lo fa apparire dopo il nome */
+/* Motto visualizzato dopo l'animazione del nome */
 #motto {
     font-family: 'Press Start 2P', cursive;
     font-size: 1.2rem;
@@ -130,28 +161,34 @@ p{
     text-shadow: 3px 3px 0px #000;
     margin-top: 20px;
 
-    /*Per centrare il testo*/
+    /* Centra il testo */
     width: 100%;
     text-align: center;
 
+    /* Stato iniziale invisibile */
     opacity: 0;
+
+    /* Animazione di comparsa */
     animation: fadeInMotto 0.5s ease-out forwards;
     animation-delay: 2.2s; /* Parte subito dopo la fine della battitura */
 }
 
-/* --- ANIMAZIONI --- */
+/* --- ANIMAZIONI NOME E MOTTO --- */
 
+/* Animazione di scrittura del nome */
 @keyframes typing {
     from { width: 0; }
     /* max-content dice al browser: "prendi tutta la larghezza che ti serve" */
     to { width: 14.4ch; } 
 }
 
+/* Animazione del cursore lampeggiante */
 @keyframes blink-caret {
     from, to { border-color: transparent; }
     50% { border-color: var(--primary-color); }
 }
 
+/* Animazione di comparsa del motto */
 @keyframes fadeInMotto {
     from { 
         opacity: 0; 
@@ -166,17 +203,17 @@ p{
 /*---------------------------LOGIN (RIGHT)-----------------------------*/
 
 #login-container{
-    /*Imposta la spaziatura interna*/
+    /* Spaziatura interna del contenitore di login */
     padding: 2rem;
 
-    /*Imposta lo sfondo*/
+    /* Sfondo del pannello di login */
     background-color: var(--black-50);
 
-    /*Imposta la larghezza minima*/
+    /* Larghezza minima del contenitore */
     min-width: 30%;
 }
 
-/* Stile per i separatori */
+/* Stile dei separatori orizzontali */
 hr {
     border: 0;
     border-top: 1px solid var(--border-gray-light);

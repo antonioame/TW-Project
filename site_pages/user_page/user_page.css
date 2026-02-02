@@ -1,31 +1,49 @@
-/* Importa le regole di base */
-@import "../common_resources/css/base.css";
+/*Importa le variabili CSS globali */
+@import "../common_resources/css/general_style.css";
+
+/* Importa lo stile degli alert personalizzati */
+@import "../common_resources/css/alert.css";
+
 /* Importa le classi di utilità */
 @import "../common_resources/css/utility.css";
+
 /* Importa gli stili dei controlli e dei form */
 @import "../common_resources/css/forms.css";
 
 body {
-    /* Rimosso overflow: hidden per permettere lo scroll verticale delle sezioni */
+    /* Imposta l'altezza minima della pagina */
     min-height: 100vh;
+
+    /* Imposta la larghezza al 100% */
     width: 100%;
+
+    /* Rimuove i margini di default del browser */
     margin: 0;
 }
 
 p {
+    /* Rimuove il margine verticale dei paragrafi */
     margin: 0;
+
+    /* Forza il colore del testo */
     color: var(--text-light);
 }
 
 #main-container {
+    /* Spaziatura interna generale */
     padding: 2rem;
+
+    /* Assicura l'altezza minima della pagina */
     min-height: 100vh;
+
+    /* Colore di sfondo di fallback */
     background-color: var(--bg-dark);
 
-    /*Padding per non far sovrapporre l'header*/
+    /* Padding superiore per evitare la sovrapposizione con l'header */
     padding-top: 6rem;
 
-    /* Sintassi combinata: ImmaginePersonaggio Posizione / Dimensione Ripetizione Attachment, Pattern... */
+    /* Sfondo composto da più livelli */
+    /* Shorthand: Immagine Posizione / Dimensione Ripetizione Attachment, ... */
     background: 
         url("../../assets/site_media/user_page_image.webp") right bottom / 58% auto no-repeat local,
         url("../../assets/site_media/user_page_bg.webp") right top / 58% auto no-repeat local,
@@ -33,70 +51,92 @@ p {
         url("../../assets/site_media/pattern.jpeg") left top / auto repeat fixed;
 }
 
-/* Quando la larghezza dello schermo è inferiore a 1100px */
+/* Adattamento del layout per schermi più piccoli */
 @media (max-width: 1100px) {
     #main-container {
-        /* Sovrascriviamo l'immagine multipla lasciando solo il pattern */
+        /* Utilizza solo il pattern per migliorare le performance */
         background-image: url("../common_resources/images/pattern.jpeg");
         
-        /* Reset delle proprietà per il pattern singolo */
+        /* Ripristina le impostazioni del pattern */
         background-position: left top;
         background-size: auto;
         background-repeat: repeat;
-        background-attachment: scroll; /* Su mobile è più fluido lo scroll normale */
+
+        /* Scorrimento più fluido su dispositivi mobili */
+        background-attachment: scroll;
     }
 }
 
 /*------------------------------- HEADER (TOP) -------------------------------*/
 
 #username-container {
+    /* Spaziatura inferiore della sezione username */
     padding-bottom: 1rem;
-    /* Il bordo è ora gestito dall'HR nell'HTML, ma teniamo il margine */
+
+    /* Margine inferiore per separazione visiva */
     margin-bottom: 1rem;
 }
 
 #account {
+    /* Colore del testo */
     color: var(--text-light);
-    font-size: 2.5rem; /* Ridotto leggermente per armonia */
+
+    /* Dimensione del font dell'username */
+    font-size: 2.5rem;
+
+    /* Rimuove il margine di default */
     margin: 0;
 }
 
 /*------------------------------- SEZIONI (VERTICAL STACK) -------------------------------*/
 
-/* Seleziona sia la sezione dettagli che sicurezza */
+/* Sezioni dei dati personali e della sicurezza */
 #personal-details-section, 
 #account-security-section {
+    /* Spaziatura verticale delle sezioni */
     padding: 1.5rem 0;
+
+    /* Occupa tutta la larghezza disponibile */
     width: 100%;
 }
 
 .form-title {
+    /* Stile del titolo delle sezioni */
     color: var(--text-light);
     font-size: 1.8rem;
     margin-bottom: 1.5rem;
+
+    /* Trasformazione del testo */
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
 hr {
-    /* Rimuoviamo il bordo di default */
+    /* Rimuove il bordo di default */
     border: 0;
-    height: 1px; /* Spessore della linea */
+
+    /* Spessore della linea */
+    height: 1px;
     
-    /* Creiamo il gradiente: 
-       Parte dal colore del bordo (solid) e va verso il trasparente */
+    /* Gradiente che sfuma verso la trasparenza */
     background-image: linear-gradient(to right, 
         var(--border-color), 
         rgba(255, 255, 255, 0) 50%
     );
     
+    /* Spaziatura verticale */
     margin: 1.5rem 0;
+
+    /* Occupa tutta la larghezza */
     width: 100%;
 }
 
-/* Gestione dei form allineati a sinistra */
+/* Form allineati a sinistra con larghezza controllata */
 #personal-details-form, 
 #account-security-form {
-    max-width: 500px; /* Evita che gli input diventino troppo larghi su schermi grandi */
+    /* Limita la larghezza massima dei form */
+    max-width: 500px;
+
+    /* Spaziatura tra i campi */
     gap: 1rem;
 }
