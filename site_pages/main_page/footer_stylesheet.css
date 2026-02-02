@@ -89,6 +89,17 @@
     color: var(--text-ternary);
 }
 
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-team {
+    color: var(--text-ternary);
+    margin: 0;
+}
+
 .social-links {
     display: flex;
     gap: 1rem;
@@ -128,5 +139,10 @@
     .footer-bottom {
         flex-direction: column;
         text-align: center;
+    }
+
+    .footer-right {
+        flex-direction: column;
+        gap: 0.5rem;
     }
 }
