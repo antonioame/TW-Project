@@ -19,7 +19,10 @@
         <meta name="application-name" content="ByteTheGames">
         <meta name="copyright" content="Copyright 2026 - DIEM - UNISA">
         <meta name="language" content="Italian">
-        <meta name="robots" content="index, follow">
+        <meta name="robots" content="index, follow"> 
+        <!-- (Questi servono per dire se spider e crawler devono indicizzare la pagina. 
+        In generale vanno indicizzate solo la home il catalogo e il singolo gioco. 
+        Per le altre va noindex e nofollow) -->
 
         <link rel="icon" type="image/x-icon" href="../../assets/site_media/favicon.ico">
 

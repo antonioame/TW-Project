@@ -1,7 +1,4 @@
 <?php
-    // Avvia la sessione per poter accedere ai dati dell'utente
-    session_start();
-    
     include_once "./cart_service.php"; // carica i dati del gioco
 
     $pathToWorkingDirectory = "../../";
