@@ -108,7 +108,7 @@ function getTrailerPath($coverImagePath) {
 
     <!-- SEZIONE DEI GIOCHI IN EVIDENZA -->
     <section class="featured-games">
-        <h2 class="section-title">Giochi in evidenza</h2>
+        <h2 class="section-title">Giochi in Evidenza</h2>
         <div class="carousel-container">
             <!-- Bottone "Precedente" del carosello: muove la vista alla card precedente. -->
             <button class="carousel-btn prev" aria-label="Precedente">
@@ -181,7 +181,7 @@ function getTrailerPath($coverImagePath) {
     <!-- SEZIONE CATEGORIE -->
     <section class="browse-categories" id="browse-categories">
         <!-- id "browse-categories" permette l'ancoraggio dal footer -->
-        <h2 class="section-title">Sfoglia per categoria</h2>
+        <h2 class="section-title">Sfoglia per Categoria</h2>
         <div class="categories-grid">
             <a href="../products/index.php?genre=Action" class="category-card" style="background-image: url('../../assets/site_media/genre_covers/action.png');">
                 <div class="category-overlay"></div>
