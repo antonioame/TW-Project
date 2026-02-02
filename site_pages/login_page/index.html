@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="it">
     <head>
+        <!-- Titolo della pagina -->
         <title>Autenticazione | ByteTheGames</title>
 
+        <!-- Meta tag di base -->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+        <!-- Meta informazioni descrittive -->
         <meta name="description" content="Accedi o registrati">
         <meta name="author" content="Hermann Galluccio">
         <meta name="application-name" content="ByteTheGames">
@@ -13,59 +16,85 @@
         <meta name="language" content="Italian">
         <meta name="robots" content="noindex, nofollow">
 
+        <!-- Icona del sito -->
         <link rel="icon" type="image/x-icon" href="../../assets/site_media/favicon.ico">
+
+        <!-- Foglio di stile principale della pagina di login -->
         <link rel="stylesheet" href="login_page.css">
 
+        <!-- Script di inizializzazione (gestione form, validazioni, switch) -->
         <script type="module" src="init.js" defer></script>
     </head>
     <body>
+        <!-- Video di sfondo riprodotto automaticamente in loop -->
         <video autoplay muted loop id="bg-video">
             <source src="../../assets/site_media/main_page_video.mp4" type="video/mp4">
             Il tuo browser non supporta i video.
         </video>
+
+        <!-- Contenitore principale della pagina -->
         <div class="h-box full justify-end" id="main-container">
+
+            <!-- Sezione del logo e del motto -->
             <div class="v-box expansive justify-around align-start" id="title-container">
+                <!-- Link alla homepage -->
                 <a href="../main_page/index.php" id="logo-link">
                     <div class="h-box align-center" id="logo-name-wrapper">
+                        <!-- Logo dell'applicazione -->
                         <img src="../../assets/site_media/Byte_The_Games_Logo.png" alt="Logo" id="main-logo">
+                        <!-- Nome dell'applicazione -->
                         <h1 id="name">ByteTheGames</h1>
                     </div>
                 </a>
+                <!-- Motto del sito -->
                 <h2 id="motto">By Gamers, For Gamers</h2>
             </div>
+
+            <!-- Contenitore dei form di autenticazione -->
             <div class="v-box justify-center align-center" id="login-container">
+                <!-- Form di login -->
                 <form class="v-box justify-center align-center" id="login-form" method="post">
-                    <h2 class="form-title">Log in</h2> 
+                    <h2 class="form-title">Accedi</h2>
+                    <!-- Campo username -->
                     <input type="text" name="username" data-not-empty placeholder="username" class="control">
+                    <!-- Campo password -->
                     <input type="password" name="password" data-not-empty data-password-format placeholder="password" class="control">
                     <hr>
+                    <!-- Pulsante di invio del login -->
                     <button type="submit" name="login-button" class="control" id="login-button">Accedi</button>
+                    <!-- Link per passare al form di registrazione -->
                     <p>Nuovo? <a href="#" class="mode-switcher">Registrati</a></p>
                 </form>
 
+                <!-- Form di registrazione (nascosto di default) -->
                 <form class="v-box justify-center align-center hidden" id="signup-form" method="post">
-                    <h2 class="form-title">Sign up</h2>
+                    <h2 class="form-title">Registrati</h2>
                     <hr>
 
+                    <!-- Dati personali dell'utente -->
                     <fieldset class="v-box justify-center align-center" id="personal-details">
                         <input type="text" name="name" data-not-empty placeholder="name" class="control">
                         <input type="text" name="surname" data-not-empty placeholder="surname" class="control">
+                        <!-- Data di nascita con input dinamico -->
                         <input type="text" name="birthdate" data-date-in-range placeholder="birthdate" class="control" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                        <!-- Pulsante per passare allo step successivo -->
                         <button type="button" class="page-switcher control">Next</button>
                     </fieldset>
                     
+                    <!-- Dati dell'account -->
                     <fieldset class="v-box justify-center align-center hidden" id="account">
                         <input type="text" name="username" data-not-empty placeholder="username" class="control">
                         <input type="email" name="email" data-email-format placeholder="e-mail" class="control">
-                        
                         <input type="password" id="signup-pass" name="password" data-password-format placeholder="password" class="control">
-                        
+                        <!-- Conferma password -->
                         <input type="password" name="confirm-password" data-password-identical="signup-pass" placeholder="confirm password" class="control">
-                        
+                        <!-- Pulsante per tornare allo step precedente -->
                         <button type="button" class="page-switcher control">Back</button>
                     </fieldset>
                     <hr>
+                    <!-- Pulsante di invio della registrazione -->
                     <button type="submit" name="login-button" class="control" id="signup-button">Registrati</button>
+                    <!-- Link per tornare al form di login -->
                     <p>Hai già un account? <a href="#" class="mode-switcher">Accedi</a></p>
                 </form>
             </div>
