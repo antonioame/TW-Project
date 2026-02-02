@@ -66,14 +66,14 @@
                 
                 <!-- Sezione dati personali -->
                 <section id="personal-details-section" class="v-box full">
-                    <h2 class="form-title">Personal details</h2>
+                    <h2 class="form-title">Dettagli personali</h2>
                     <!-- Form per la modifica dei dati personali -->
                     <form id="personal-details-form" class="v-box align-start" method="post">
                         <!-- Campi informativi dell'utente -->
                         <div class="v-box full">
-                            <input disabled data-not-empty placeholder="name" id="name" name="name" class="control" type="text">
-                            <input disabled data-not-empty placeholder="surname" id="surname" name="surname" class="control" type="text">
-                            <input disabled data-not-empty data-date-in-range placeholder="birthdate" class="control" type="date" name="birthdate" id="birthdate" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                            <input disabled data-not-empty placeholder="nome" id="name" name="name" class="control" type="text">
+                            <input disabled data-not-empty placeholder="cognome" id="surname" name="surname" class="control" type="text">
+                            <input disabled data-not-empty data-date-in-range placeholder="data di nascita" class="control" type="date" name="birthdate" id="birthdate" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
                             <input disabled data-not-empty data-email-format placeholder="email" id="email" name="email" class="control" type="email">
                         </div>
                         <!-- Pulsanti di modifica e salvataggio -->
@@ -88,18 +88,18 @@
                 
                 <!-- Sezione sicurezza dell'account -->
                 <section id="account-security-section" class="v-box full">
-                    <h2 class="form-title">Account security</h2>
+                    <h2 class="form-title">Sicurezza account</h2>
                     <!-- Form per la modifica della password -->
                     <form id="account-security-form" class="v-box align-start" method="post">
                         <!-- Pulsante per abilitare il cambio password -->
                         <button id="change-password-enabler" class="control" type="button">Modifica password</button>
                         <!-- Contenitore del cambio password -->
                         <div class="v-box full hidden" id="change-password-container">
-                            <input data-not-empty data-password-format placeholder="old password" class="control" type="password" name="old-password" id="old-password">
-                            <input data-not-empty data-password-format placeholder="new password" class="control" type="password" name="new-password" id="new-password">
-                            <input data-not-empty data-password-format data-password-identical="new-password" placeholder="confirm new password" class="control" type="password" name="confirm-new-password" id="confirm-new-password">
+                            <input data-not-empty data-password-format placeholder="Vecchia password" class="control" type="password" name="old-password" id="old-password">
+                            <input data-not-empty data-password-format placeholder="Nuova password" class="control" type="password" name="new-password" id="new-password">
+                            <input data-not-empty data-password-format data-password-identical="new-password" placeholder="Conferma nuova password" class="control" type="password" name="confirm-new-password" id="confirm-new-password">
                             <!-- Pulsante di salvataggio della nuova password -->
-                            <button id="change-password-saver" class="control" type="submit">Save</button>
+                            <button id="change-password-saver" class="control" type="submit">Salva</button>
                         </div>
                     </form>
                 </section>

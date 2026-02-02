@@ -73,12 +73,12 @@
 
                     <!-- Dati personali dell'utente -->
                     <fieldset class="v-box justify-center align-center" id="personal-details">
-                        <input type="text" name="name" data-not-empty placeholder="name" class="control">
-                        <input type="text" name="surname" data-not-empty placeholder="surname" class="control">
+                        <input type="text" name="name" data-not-empty placeholder="nome" class="control">
+                        <input type="text" name="surname" data-not-empty placeholder="cognome" class="control">
                         <!-- Data di nascita con input dinamico -->
-                        <input type="text" name="birthdate" data-date-in-range placeholder="birthdate" class="control" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                        <input type="text" name="birthdate" data-date-in-range placeholder="data di nascita" class="control" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
                         <!-- Pulsante per passare allo step successivo -->
-                        <button type="button" class="page-switcher control">Next</button>
+                        <button type="button" class="page-switcher control">Prossimo</button>
                     </fieldset>
                     
                     <!-- Dati dell'account -->
@@ -87,9 +87,9 @@
                         <input type="email" name="email" data-email-format placeholder="e-mail" class="control">
                         <input type="password" id="signup-pass" name="password" data-password-format placeholder="password" class="control">
                         <!-- Conferma password -->
-                        <input type="password" name="confirm-password" data-password-identical="signup-pass" placeholder="confirm password" class="control">
+                        <input type="password" name="confirm-password" data-password-identical="signup-pass" placeholder="conferma password" class="control">
                         <!-- Pulsante per tornare allo step precedente -->
-                        <button type="button" class="page-switcher control">Back</button>
+                        <button type="button" class="page-switcher control">Indietro</button>
                     </fieldset>
                     <hr>
                     <!-- Pulsante di invio della registrazione -->
