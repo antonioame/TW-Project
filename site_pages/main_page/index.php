@@ -66,18 +66,18 @@ function getTrailerPath($coverImagePath) {
     <link rel="stylesheet" href="styles.css">
     <!-- Include il frammento HTML dell'header appropriato in base allo stato di login dell'utente (per la sessione corrente) -->
     <?php if (isset($_SESSION['username'])): ?>
-        <link rel="stylesheet" href="header_autenticated_stylesheet.css">
+        <link rel="stylesheet" href="header_authenticated_stylesheet.css">
     <?php else: ?>
-        <link rel="stylesheet" href="header_not_autenticated_stylesheet.css">
+        <link rel="stylesheet" href="header_not_authenticated_stylesheet.css">
     <?php endif; ?>
 </head>
 <body>
     <!-- HEADER -->
     <?php 
     if (isset($_SESSION['username'])) {
-        include_once "./header_autenticated.php";
+        include_once "./header_authenticated.php";
     } else {
-        include_once "./header_not_autenticated.html";
+        include_once "./header_not_authenticated.html";
     }
     ?>
 

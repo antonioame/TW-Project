@@ -64,9 +64,9 @@ $games = pg_fetch_all($result);
     <link rel="stylesheet" href="../common_resources/css/alert.css">
     <link rel="stylesheet" href="../common_resources/css/utility.css">
     <?php if (isset($_SESSION['username'])): ?>
-        <link rel="stylesheet" href="../main_page/header_autenticated_stylesheet.css">
+        <link rel="stylesheet" href="../main_page/header_authenticated_stylesheet.css">
     <?php else: ?>
-        <link rel="stylesheet" href="../main_page/header_not_autenticated_stylesheet.css">
+        <link rel="stylesheet" href="../main_page/header_not_authenticated_stylesheet.css">
     <?php endif; ?>
     <link rel="stylesheet" href="../main_page/footer_stylesheet.css">
     <link rel="stylesheet" href="products.css">
@@ -87,9 +87,9 @@ $games = pg_fetch_all($result);
     <?php 
     // Include il frammento HTML dell'header appropriato in base allo stato di login
     if (isset($_SESSION['username'])) {
-        include_once "../main_page/header_autenticated.php";
+        include_once "../main_page/header_authenticated.php";
     } else {
-        include_once "../main_page/header_not_autenticated.html";
+        include_once "../main_page/header_not_authenticated.html";
     }
     ?>
 

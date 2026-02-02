@@ -38,12 +38,12 @@
 
         <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_base_stylesheet.css" ?>">
         <?php if(!isset($_SESSION['username'])) : ?>
-            <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_not_autenticated_stylesheet.css" ?>">
+            <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_not_authenticated_stylesheet.css" ?>">
         <?php 
             endif;
             if(isset($_SESSION['username'])) :
         ?>
-            <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_autenticated_stylesheet.css" ?>">
+            <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_authenticated_stylesheet.css" ?>">
         <?php endif; ?>
 
         <link type="text/css" rel="stylesheet" href="./game_stylesheet.css">
@@ -60,9 +60,9 @@
             <!-- HEADER -->
             <?php # 
                 if(!isset($_SESSION['username'])) {
-                    include_once $pathToWorkingDirectory . "site_pages/main_page/header_not_autenticated.html"; 
+                    include_once $pathToWorkingDirectory . "site_pages/main_page/header_not_authenticated.html"; 
                 } else {
-                    include_once $pathToWorkingDirectory . "site_pages/main_page/header_autenticated.php";
+                    include_once $pathToWorkingDirectory . "site_pages/main_page/header_authenticated.php";
                 }
             ?>
 

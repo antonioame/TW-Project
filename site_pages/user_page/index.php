@@ -31,7 +31,7 @@
         <!-- Stili generali e variabili CSS (deve essere caricato prima degli altri CSS) -->
         <link rel="stylesheet" href="../common_resources/css/general_style.css">
         <link rel="stylesheet" href="../main_page/header_base_stylesheet.css">
-        <link rel="stylesheet" href="../main_page/header_autenticated_stylesheet.css">
+        <link rel="stylesheet" href="../main_page/header_authenticated_stylesheet.css">
         <link rel="stylesheet" href="../main_page/footer_stylesheet.css">
 
         <!-- Foglio di stile specifico della pagina account -->
@@ -46,7 +46,7 @@
 
     <body>
         <!-- Header per utenti autenticati -->
-        <?php include '../main_page/header_autenticated.php'; ?>
+        <?php include '../main_page/header_authenticated.php'; ?>
 
         <!-- Contenitore principale della pagina -->
         <div class="v-box full justify-start" id="main-container">

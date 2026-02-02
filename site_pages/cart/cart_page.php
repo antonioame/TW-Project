@@ -33,7 +33,7 @@
         tutte le icone sono che sono incluse in questa libreria vengono richiamate
         con la classe generale "fa" e poi un'altra classe come ad esempio "fa-cart-plus"-->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <link tyoe="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_autenticated_stylesheet.css" ?>">
+        <link tyoe="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/header_authenticated_stylesheet.css" ?>">
         <link type="text/css" rel="stylesheet" href="./cart_stylesheet.css">
         <link rel="stylesheet" href="../common_resources/css/alert.css">
         <link type="text/css" rel="stylesheet" href="<?php echo $pathToWorkingDirectory . "site_pages/main_page/footer_stylesheet.css" ?>">
@@ -43,7 +43,7 @@
 
         <div class="base-layer">
 
-            <?php include_once $pathToWorkingDirectory . "site_pages/main_page/header_autenticated.php" ?>
+            <?php include_once $pathToWorkingDirectory . "site_pages/main_page/header_authenticated.php" ?>
             <style> 
                 .btn-cart { display: none; }        /* Non serve che venga mostrato il bottone per andare al carrello */
             </style>

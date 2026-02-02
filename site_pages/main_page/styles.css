@@ -5,7 +5,7 @@
 @import url(./footer_stylesheet.css);
 
 /* HEADER */
-@import url(./header_not_autenticated_stylesheet.css);
+@import url(./header_not_authenticated_stylesheet.css);
 
 /* SEZIONE PRINCIPALE CON VIDEO IN BACKGROUND */
 .hero {
