@@ -30,7 +30,7 @@ p {
         url("../../assets/site_media/user_page_image.webp") right bottom / 58% auto no-repeat local,
         url("../../assets/site_media/user_page_bg.webp") right top / 58% auto no-repeat local,
         linear-gradient(var(--overlay-primary-dark), var(--overlay-primary-dark)),
-        url("../common_resources/images/pattern.jpeg") left top / auto repeat fixed;
+        url("../../assets/site_media/pattern.jpeg") left top / auto repeat fixed;
 }
 
 /* Quando la larghezza dello schermo è inferiore a 1100px */

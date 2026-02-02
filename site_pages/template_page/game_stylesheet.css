@@ -9,7 +9,7 @@
     /*Background*/
     background: 
         linear-gradient(var(--overlay-primary-dark), var(--overlay-primary-dark)),
-        url("../common_resources/images/pattern.jpeg") left top / auto repeat fixed;
+        url("../../assets/site_media/pattern.jpeg") left top / auto repeat fixed;
 }
 
 .body-section {
